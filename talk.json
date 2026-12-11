@@ -1,0 +1,2148 @@
+{
+ "version": "3.16 (2026-12-11)",
+ "priceNote": " Prices can change, so your server has the final word.",
+ "specialNote": "Every daily special comes with 1 corn and 3 potatoes. No substitutions, but you can swap corn and potatoes: 1 corn for 2 potatoes.",
+ "daily": {
+  "1": "our Monday special: $32.99 for half a pound each of black mussels, headless shrimp and snow crab",
+  "2": "our Tuesday special: $32.99 for half a pound each of crawfish, headless shrimp and snow crab",
+  "3": "our Wednesday special: $34.99 for a pound of headless shrimp plus half a pound of snow crab",
+  "4": "our Thursday special: $39.99 for a pound of snow crab plus half a pound of headless shrimp",
+  "5": "our weekend special: $41.99 for a lobster tail plus half a pound each of headless shrimp and snow crab",
+  "6": "our weekend special: $41.99 for a lobster tail plus half a pound each of headless shrimp and snow crab",
+  "0": "our weekend special: $41.99 for a lobster tail plus half a pound each of headless shrimp and snow crab"
+ },
+ "lunchNote": " It's lunch time too! Weekday lunch specials run 11 to 3, like boiled clams or mussels for $10, or a fried basket for $10 to $12.",
+ "fallback": [
+  "Hmm, I don't know that one yet. Please ask our staff — they'll help you out!",
+  "Good question! I'm still a young crab and don't know that yet. Our staff can help you with it.",
+  "Ooh, that one's beyond my little claws! Please ask anyone on our team."
+ ],
+ "noHear": [
+  "I didn't catch that. Hold the button while you talk, then let go — or tap one of the questions above."
+ ],
+ "yes": [
+  "Awesome! What would you like to know?"
+ ],
+ "no": [
+  "No problem! I'm right here if you need me.",
+  "Okay! Just holler if you need anything."
+ ],
+ "greetings": {
+  "seasonal": [
+   "Happy holidays from The Mighty Crab! I'm Mighty — want to hear today's special? Just say yes!"
+  ],
+  "morning": [
+   "Good morning! I'm Mighty. Ask me about today's special!"
+  ],
+  "lunch": [
+   "Hi there, lunch buddy! I'm Mighty. Want to hear about our lunch specials? Just say yes!",
+   "Welcome in! It's lunch time, and I know all the deals. Ask me anything!"
+  ],
+  "afternoon": [
+   "Good afternoon! I'm Mighty. Hungry? Ask me anything about the menu!"
+  ],
+  "evening": [
+   "Good evening and welcome to The Mighty Crab! I'm Mighty. Want to hear today's special? Just say yes!",
+   "Hey there! You look hungry. I'm Mighty — ask me anything about our food!",
+   "Welcome in, friend! I'm Mighty. I don't bite... much. Ask me a question!"
+  ]
+ },
+ "greetOffer": {
+  "lunch": "lunch",
+  "evening": "today"
+ },
+ "followUps": [
+  "Need help deciding? Just ask me, what's good?",
+  "Psst! Want to hear today's special? Just say yes!",
+  "Not sure what to get? Tap How to order and I'll walk you through it!"
+ ],
+ "chips": [
+  [
+   "Today's special",
+   "today's special"
+  ],
+  [
+   "What's good?",
+   "what do you recommend"
+  ],
+  [
+   "How to order",
+   "how does it work"
+  ],
+  [
+   "Flavors",
+   "flavors"
+  ],
+  [
+   "Spice levels",
+   "spicy"
+  ],
+  [
+   "Lunch special",
+   "lunch"
+  ],
+  [
+   "Kids menu",
+   "kids"
+  ],
+  [
+   "Tell me a joke",
+   "joke"
+  ]
+ ],
+ "intents": [
+  {
+   "id": "emergency",
+   "cat": "安全",
+   "zh": "紧急情况：请马上找员工或拨 911",
+   "k": [
+    "choking",
+    "can't breathe",
+    "cant breathe",
+    "call 911",
+    "emergency",
+    "ambulance",
+    "someone fell",
+    "bleeding",
+    "fire"
+   ],
+   "r": [
+    "Please tell a staff member right away, or call 911 if it's an emergency!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "allergy",
+   "cat": "安全",
+   "zh": "过敏/饮食限制：一律请客人找员工",
+   "k": [
+    "allerg*",
+    "gluten",
+    "peanut",
+    "nut",
+    "tree nut",
+    "dairy",
+    "celiac",
+    "sesame",
+    "soy",
+    "lactose",
+    "shellfish allergy",
+    "egg allergy",
+    "epipen",
+    "intoleran*",
+    "milk",
+    "wheat",
+    "sulfite*"
+   ],
+   "r": [
+    "Great question! For anything about allergies, please talk to one of our staff — they'll check with the kitchen for you. Your safety comes first.",
+    "I want you to be safe, so please ask our staff about allergies — they'll check every ingredient with the kitchen."
+   ],
+   "np": 1
+  },
+  {
+   "id": "diet",
+   "cat": "安全",
+   "zh": "素食/清真/孕妇等饮食问题：请找员工",
+   "k": [
+    "vegetarian",
+    "vegan",
+    "plant based",
+    "halal",
+    "kosher",
+    "pregnan*",
+    "keto",
+    "low carb",
+    "healthy",
+    "calorie*"
+   ],
+   "r": [
+    "Good question! Our staff can tell you what works best for you — please ask anyone on our team."
+   ],
+   "np": 1
+  },
+  {
+   "id": "complaint",
+   "cat": "服务",
+   "zh": "客人不满意/投诉：道歉并马上找员工",
+   "k": [
+    "cold food",
+    "food is cold",
+    "too salty",
+    "too spicy",
+    "wrong order",
+    "not happy",
+    "unhappy",
+    "complain*",
+    "terrible",
+    "disgusting",
+    "bad service",
+    "waited too long",
+    "taking forever",
+    "refund",
+    "dirty",
+    "hair in"
+   ],
+   "r": [
+    "Oh no, I'm really sorry about that! Please let any staff member know right away — they'll make it right.",
+    "I'm so sorry! That's not the Mighty experience we want for you. Please wave down a staff member and they'll take care of it."
+   ],
+   "np": 1
+  },
+  {
+   "id": "manager",
+   "cat": "服务",
+   "zh": "要找经理",
+   "k": [
+    "manager",
+    "owner",
+    "boss",
+    "speak to someone",
+    "talk to someone"
+   ],
+   "r": [
+    "Of course! Please ask any staff member and they'll get the manager for you."
+   ],
+   "np": 1
+  },
+  {
+   "id": "staff",
+   "cat": "服务",
+   "zh": "要找服务员",
+   "k": [
+    "staff",
+    "server",
+    "waiter",
+    "waitress",
+    "help me",
+    "need help",
+    "service"
+   ],
+   "r": [
+    "Sure! One of our staff will be right with you — feel free to wave someone down.",
+    "You got it! Give a little wave and someone from our team will come over."
+   ],
+   "np": 1
+  },
+  {
+   "id": "oystertogo",
+   "cat": "菜单",
+   "zh": "生蚝外带：生蚝只能堂食，蒸生蚝可外带",
+   "k": [
+    "oyster to go",
+    "oysters to go",
+    "oyster takeout",
+    "oysters takeout",
+    "oyster take out",
+    "oysters for takeout",
+    "take oyster",
+    "take the oyster",
+    "oyster home"
+   ],
+   "r": [
+    "Raw oysters are dine-in only, sorry! But steamed oysters can be dine-in or to-go: 6 for $14.99 or 12 for $26.99."
+   ]
+  },
+  {
+   "id": "raw",
+   "cat": "菜单",
+   "zh": "生蚝及生食风险提示；生蚝只能堂食，蒸生蚝可堂食可外带",
+   "k": [
+    "oyster",
+    "raw",
+    "undercooked"
+   ],
+   "r": [
+    "Our raw oysters come from the Gulf Coast, with a new delivery every week. Raw oysters are 6 for $13.99 or 12 for $25.99, and steamed oysters, 6 for $14.99 or 12 for $26.99, cooked light, medium or well done. Raw oysters are dine-in only, but steamed oysters can be dine-in or to-go. The fried oyster basket is $16 with tartar sauce and ketchup. Just so you know, raw or undercooked seafood can raise the risk of foodborne illness."
+   ]
+  },
+  {
+   "id": "fresh",
+   "cat": "菜单",
+   "zh": "新鲜/冷冻：大部分海鲜到店是冷冻的，店里二次加工后现煮；产地细节请问员工",
+   "k": [
+    "fresh",
+    "frozen",
+    "where does",
+    "where do you get",
+    "seafood come from",
+    "local",
+    "farm*",
+    "wild"
+   ],
+   "r": [
+    "Honest answer: most of our seafood arrives frozen, and our kitchen prepares it right here and cooks it to order for you. For details on where a dish comes from, just ask our staff!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "crabstuck",
+   "cat": "服务",
+   "zh": "蟹肉不好取：不是煮过头；冷冻到货、店里解冻、按单现煮；教客人怎么取",
+   "k": [
+    "hard to get",
+    "can't get the meat",
+    "cant get the meat",
+    "meat is stuck",
+    "stuck",
+    "won't come out",
+    "wont come out",
+    "overcooked",
+    "over cooked",
+    "rubbery",
+    "mushy",
+    "hard to eat"
+   ],
+   "r": [
+    "Sorry about that! Crab meat can sometimes stick to the shell, and it's not because it's overcooked. Our crab legs arrive frozen, we thaw them, and we cook each order fresh. Try snapping the leg at the joint and squeezing the shell — and our staff are happy to help!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "swap",
+   "cat": "菜单",
+   "zh": "换玉米土豆：不能换别的，只能玉米土豆互换（1 玉米 = 2 土豆）",
+   "k": [
+    "swap",
+    "substitut*",
+    "replace",
+    "instead of",
+    "exchange",
+    "trade",
+    "more corn",
+    "more potato",
+    "extra corn",
+    "no corn",
+    "no potato"
+   ],
+   "r": [
+    "We can't substitute other items, but corn and potatoes can be swapped: 1 corn equals 2 potatoes. So 4 potatoes can become 2 corn, and 3 potatoes can become 1 corn."
+   ],
+   "np": 1
+  },
+  {
+   "id": "pieces",
+   "cat": "菜单",
+   "zh": "每份多少只：雪蟹半磅 1 簇再多加一点、1 磅 2 簇；去头虾半磅 12-13 / 1 磅 25-27；带头虾 8-9 / 约 18；小龙虾 6-9 / 12-19；蓝蟹 2 / 4；绿青口半磅 6-7；黑青口半磅 12-16",
+   "k": [
+    "how many piece*",
+    "how many shrimp",
+    "how many crawfish",
+    "how many crab",
+    "how many mussel",
+    "how many in",
+    "how many do i get",
+    "cluster",
+    "how big is half",
+    "half a pound is",
+    "half pound is",
+    "a pound is"
+   ],
+   "r": [
+    "Half a pound of snow crab is one cluster plus a few extra legs, so you get a little more than half a pound, and one pound is two clusters. Headless shrimp: about 12 to 13 in half a pound, 25 to 27 in a pound. Head-on shrimp: about 8 to 9 in half a pound, about 18 in a pound. Crawfish: about 6 to 9 in half a pound, 12 to 19 in a pound. Blue crab: 2 in half a pound, 4 in a pound. Green mussels: about 6 to 7 in half a pound, and black mussels about 12 to 16. It all depends on size!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "basketsides",
+   "cat": "菜单",
+   "zh": "炸篮配什么：2 个玉米球 + 原味/卡津薯条二选一；洋葱圈 +$1、红薯条 +$2；午市篮 1 个玉米球",
+   "k": [
+    "basket come with",
+    "baskets come with",
+    "basket comes with",
+    "in the basket",
+    "with the basket",
+    "swap fries",
+    "change fries",
+    "hushpuppy with",
+    "fries with"
+   ],
+   "r": [
+    "Every fried basket comes with 2 hushpuppies and your choice of french fries or Cajun fries. Onion rings are $1 more, and sweet potato fries are $2 more. Lunch baskets come with 1 hushpuppy and your choice of french fries or Cajun fries, with onion rings for $1 more or sweet potato fries for $2 more."
+   ],
+   "np": 1
+  },
+  {
+   "id": "extrasauce",
+   "cat": "菜单",
+   "zh": "额外酱汁（另装）：小 2oz $3、中 8oz $8、大 16oz $15、特大 $30",
+   "k": [
+    "extra sauce",
+    "more sauce",
+    "side of sauce",
+    "sauce on the side",
+    "cup of sauce"
+   ],
+   "r": [
+    "Extra sauce on the side: small, 2 ounces, for $3; medium, 8 ounces, for $8; large, 16 ounces, for $15; or extra large for $30."
+   ]
+  },
+  {
+   "id": "dipsauce",
+   "cat": "菜单",
+   "zh": "炸物/开胃菜配什么蘸酱（Ray 已确认）",
+   "k": [
+    "dipping",
+    "dip",
+    "ranch",
+    "ketchup",
+    "tartar",
+    "marinara",
+    "honey mustard",
+    "cocktail sauce",
+    "what sauce",
+    "which sauce"
+   ],
+   "r": [
+    "Here's what comes with what: hushpuppies and onion rings with ranch, cheese sticks with marinara, fried calamari with sweet Thai chili, the fried shrimp basket with cocktail sauce and ketchup, tilapia, catfish and oyster baskets with tartar sauce and ketchup, and chicken tenders with honey mustard and ranch. For seafood boils, you pick a flavor like Cajun, lemon pepper or garlic butter!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "comeswith",
+   "cat": "菜单",
+   "zh": "配玉米土豆规则：一磅单品配；半磅至少两样才配，N 样配 N 个土豆和 N÷2（取整）根玉米；半磅雪蟹或 1 只龙虾尾配 1 玉米 1 土豆；配菜不带酱汁",
+   "k": [
+    "come with",
+    "comes with",
+    "included",
+    "get corn",
+    "get potato",
+    "free corn",
+    "free potato"
+   ],
+   "r": [
+    "Seafood by the pound comes with corn and potatoes. Half-pound combo items need at least two items: two items get 1 corn and 2 potatoes, three get 1 corn and 3 potatoes, four get 2 corn and 4 potatoes — that's one potato per item and one corn for every two items. The exceptions are half a pound of snow crab or one lobster tail, which each come with 1 corn and 1 potato on their own. Daily specials and the Mighty Combo come with 1 corn and 3 potatoes. Only the seafood comes with sauce, not the sides."
+   ],
+   "np": 1
+  },
+  {
+   "id": "pork",
+   "cat": "食材",
+   "zh": "有没有猪肉：香肠含猪肉（火鸡+猪肉+牛肉）；其他菜请问员工",
+   "k": [
+    "pork",
+    "pig",
+    "ham",
+    "bacon"
+   ],
+   "r": [
+    "Our smoked sausage is made with turkey, pork and beef. For any other dish, please ask our staff and they'll check for you."
+   ],
+   "np": 1
+  },
+  {
+   "id": "fryoil",
+   "cat": "食材",
+   "zh": "炸油：大豆油做的植物炸油",
+   "k": [
+    "oil",
+    "fry in",
+    "fried in",
+    "frying oil",
+    "shortening",
+    "deep fr*"
+   ],
+   "r": [
+    "We fry in clear liquid vegetable frying shortening made from soybean oil. If you have any allergies, please check with our staff first."
+   ],
+   "np": 1
+  },
+  {
+   "id": "sausageinfo",
+   "cat": "食材",
+   "zh": "香肠是什么：Black Oak 烟熏香肠，火鸡+猪肉+牛肉，天然肠衣，全熟",
+   "k": [
+    "what kind of sausage",
+    "sausage made",
+    "in the sausage",
+    "smoked sausage"
+   ],
+   "r": [
+    "Our sausage is Black Oak smoked sausage, made with turkey, pork and beef, naturally smoked in a natural casing. If you have any allergies, please check with our staff first."
+   ],
+   "np": 1
+  },
+  {
+   "id": "chowderinfo",
+   "cat": "食材",
+   "zh": "蛤蜊浓汤成分：土豆、蛤蜊汤、牛奶、蛤蜊、鳕鱼(pollock)、奶油、面粉；含鱼、小麦、牛奶、大豆",
+   "k": [
+    "in the chowder",
+    "chowder made",
+    "what is in the clam chowder",
+    "chowder ingredient*"
+   ],
+   "r": [
+    "Our clam chowder is creamy, made with potatoes, clams, clam stock, milk and cream, plus a little pollock fish and flour. It contains fish, wheat, milk and soy. If you have any allergies, please check with our staff first."
+   ],
+   "np": 1
+  },
+  {
+   "id": "gumboinfo",
+   "cat": "食材",
+   "zh": "虾秋葵汤成分：鸡汤、番茄、洋葱、香料，加虾；含牛奶(whey)",
+   "k": [
+    "in the gumbo",
+    "gumbo made",
+    "what is in the gumbo",
+    "gumbo ingredient*"
+   ],
+   "r": [
+    "Our shrimp gumbo is tomato-based, with chicken stock, tomatoes, onions and spices, plus shrimp. It contains milk and shellfish. If you have any allergies, please check with our staff first."
+   ],
+   "np": 1
+  },
+  {
+   "id": "crabcake",
+   "cat": "菜单",
+   "zh": "蟹饼 2 个 $13.95（待核实）",
+   "k": [
+    "crab cake"
+   ],
+   "r": [
+    "Crab cakes are an appetizer: two for $13.95."
+   ]
+  },
+  {
+   "id": "kingcrab",
+   "cat": "菜单",
+   "zh": "帝王蟹：只按一磅卖，现价 $80/磅，一磅只有约 2 根腿；提醒客人，推荐雪蟹",
+   "k": [
+    "king crab"
+   ],
+   "r": [
+    "Heads up: king crab is sold by the pound, and right now it's $80 a pound — that's only about 2 big legs. If you want lots of crab to crack, our snow crab is our best seller and a great value! Market prices can change, so your server can confirm today's price."
+   ],
+   "np": 1
+  },
+  {
+   "id": "dungeness",
+   "cat": "菜单",
+   "zh": "珍宝蟹 $38/磅",
+   "k": [
+    "dungeness"
+   ],
+   "r": [
+    "Dungeness crab is $38 a pound, served with corn and potatoes."
+   ]
+  },
+  {
+   "id": "bluecrab",
+   "cat": "菜单",
+   "zh": "蓝蟹：一磅 4 只 $21、半磅 2 只 $11；肉少壳难剥，没吃过的客人推荐雪蟹",
+   "k": [
+    "blue crab"
+   ],
+   "r": [
+    "Blue crab is $21 for a pound, that's 4 crabs, or $11 for half a pound, 2 crabs. Just so you know, blue crabs are small and take lots of shell-cracking for a little sweet meat. If it's your first time, I'd go with snow crab — much easier and more meat!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "snowcrab",
+   "cat": "菜单",
+   "zh": "雪蟹：现价一磅 $38、半磅 $20；卖得最好；在 Mighty Combo 和多数每日特价里",
+   "k": [
+    "snow crab",
+    "crab leg"
+   ],
+   "r": [
+    "Snow crab is our best seller! Right now it's $38 a pound, or $20 for half a pound, and it's also in our Mighty Combo and most daily specials. Market prices can change, so your server can confirm today's price."
+   ],
+   "np": 1,
+   "offer": "today"
+  },
+  {
+   "id": "crab",
+   "cat": "菜单",
+   "zh": "泛问螃蟹：列出各种蟹，推荐雪蟹",
+   "k": [
+    "crab"
+   ],
+   "r": [
+    "We've got lots of crab! Snow crab is our best seller: $38 a pound or $20 for half. We also have Dungeness crab for $38 a pound, king crab at $80 a pound, which is only about 2 legs, blue crab, and crab cakes. Not sure? Go snow crab!"
+   ]
+  },
+  {
+   "id": "lobster",
+   "cat": "菜单",
+   "zh": "龙虾尾 1 条 $19、2 条 $37；周末特价含龙虾尾",
+   "k": [
+    "lobster"
+   ],
+   "r": [
+    "Lobster tails are $19 for one or $37 for two. On weekends, the $41.99 special comes with a lobster tail, plus half a pound each of headless shrimp and snow crab."
+   ]
+  },
+  {
+   "id": "crawfish",
+   "cat": "菜单",
+   "zh": "小龙虾：现价一磅 $13、半磅 $7；周二特价有",
+   "k": [
+    "crawfish",
+    "crayfish",
+    "crawdad",
+    "mudbug"
+   ],
+   "r": [
+    "Crawfish is $13 a pound or $7 for half a pound right now. It's also in our Tuesday special! Market prices can change, so your server can confirm today's price."
+   ],
+   "np": 1
+  },
+  {
+   "id": "gumbo",
+   "cat": "菜单",
+   "zh": "虾秋葵汤 $7.99",
+   "k": [
+    "gumbo"
+   ],
+   "r": [
+    "Our shrimp gumbo is $7.99."
+   ]
+  },
+  {
+   "id": "chowder",
+   "cat": "菜单",
+   "zh": "蛤蜊浓汤 $7.99",
+   "k": [
+    "chowder"
+   ],
+   "r": [
+    "Our clam chowder is $7.99 — creamy and cozy!"
+   ]
+  },
+  {
+   "id": "friedshrimp",
+   "cat": "菜单",
+   "zh": "炸虾篮 8 只 $14；午市 6 只 $11",
+   "k": [
+    "fried shrimp",
+    "shrimp basket",
+    "popcorn shrimp"
+   ],
+   "r": [
+    "The fried shrimp basket has 8 shrimp with cocktail sauce and ketchup for $14. Every fried basket comes with 2 hushpuppies and your choice of french fries or Cajun fries. Onion rings are $1 more, and sweet potato fries are $2 more. At weekday lunch, it's 6 shrimp for $11."
+   ]
+  },
+  {
+   "id": "headon",
+   "cat": "菜单",
+   "zh": "带头虾和去头虾的区别",
+   "k": [
+    "head on",
+    "headless",
+    "no head",
+    "with head",
+    "difference"
+   ],
+   "r": [
+    "Head-on shrimp is $17 a pound and keeps all that juicy flavor in the head. Headless shrimp is $20 a pound and easier to peel. Both are imported and come with corn and potatoes."
+   ]
+  },
+  {
+   "id": "shrimp",
+   "cat": "菜单",
+   "zh": "虾：去头 $20/磅、带头 $17/磅，半磅 $11/$9；还有炸虾和虾汤",
+   "k": [
+    "shrimp",
+    "prawn"
+   ],
+   "r": [
+    "Shrimp! Boiled headless shrimp is $20 a pound and head-on is $17 a pound, with corn and potatoes. Half a pound in a combo is $11 or $9. We also have a fried shrimp basket for $14 and shrimp gumbo for $7.99."
+   ]
+  },
+  {
+   "id": "clam",
+   "cat": "菜单",
+   "zh": "蛤蜊 $15/磅，半磅 $8；午市 $10",
+   "k": [
+    "clam"
+   ],
+   "r": [
+    "Clams are $15 a pound with corn and potatoes, or $8 for half a pound in a combo. At weekday lunch, they're $10."
+   ]
+  },
+  {
+   "id": "mussel",
+   "cat": "菜单",
+   "zh": "青口/黑青口 约 $15–$16/磅（待核实），半磅 $8；午市 $10",
+   "k": [
+    "mussel"
+   ],
+   "r": [
+    "We have green mussels and black mussels, about $15 to $16 a pound with corn and potatoes, or $8 for half a pound in a combo. At weekday lunch, they're $10."
+   ]
+  },
+  {
+   "id": "friedcalamari",
+   "cat": "菜单",
+   "zh": "炸鱿鱼开胃菜 $8.95（待核实）；午市篮 $11",
+   "k": [
+    "fried calamari"
+   ],
+   "r": [
+    "Fried calamari comes with sweet Thai chili sauce. It's $8.95 as an appetizer, or a 10-piece basket for $11 at weekday lunch."
+   ]
+  },
+  {
+   "id": "calamari",
+   "cat": "菜单",
+   "zh": "水煮鱿鱼 $17/磅，半磅 $9",
+   "k": [
+    "calamari",
+    "squid"
+   ],
+   "r": [
+    "Boiled calamari is $17 a pound, or $9 for half a pound in a combo. We also have fried calamari for $8.95."
+   ]
+  },
+  {
+   "id": "scallop",
+   "cat": "菜单",
+   "zh": "扇贝 14 个 $35；组合 7 个 $18",
+   "k": [
+    "scallop"
+   ],
+   "r": [
+    "Scallops: 14 pieces for $35, or 7 pieces for $18 in a combo."
+   ]
+  },
+  {
+   "id": "sausage",
+   "cat": "菜单",
+   "zh": "香肠 $13/磅，半磅 $7",
+   "k": [
+    "sausage"
+   ],
+   "r": [
+    "Sausage is $13 a pound, or $7 for half a pound in a combo. It's also in the Mighty Combo!"
+   ]
+  },
+  {
+   "id": "mightycombo",
+   "cat": "菜单",
+   "zh": "Mighty Combo $32.99",
+   "k": [
+    "mighty combo"
+   ],
+   "r": [
+    "The Mighty Combo is $32.99, every single day: half a pound each of headless shrimp, snow crab legs and sausage, with 1 corn and 3 potatoes. It's my favorite!"
+   ]
+  },
+  {
+   "id": "hushpuppy",
+   "cat": "菜单",
+   "zh": "玉米球 10 个 $4.95",
+   "k": [
+    "hushpupp*",
+    "hush pupp*"
+   ],
+   "r": [
+    "Hushpuppies: 10 for $4.95, served with ranch. Little golden bites of happiness!"
+   ]
+  },
+  {
+   "id": "cheesestick",
+   "cat": "菜单",
+   "zh": "炸芝士条 6 根 $6.95",
+   "k": [
+    "cheese stick",
+    "mozzarella"
+   ],
+   "r": [
+    "Fried cheese sticks: 6 for $6.95, served with marinara sauce."
+   ]
+  },
+  {
+   "id": "onionring",
+   "cat": "菜单",
+   "zh": "洋葱圈 $6.95；炸篮换洋葱圈加 $1",
+   "k": [
+    "onion ring"
+   ],
+   "r": [
+    "Onion rings are $6.95, served with ranch. In any fried basket, you can swap your fries for onion rings for $1 more."
+   ]
+  },
+  {
+   "id": "edamame",
+   "cat": "菜单",
+   "zh": "毛豆 $6.95",
+   "k": [
+    "edamame"
+   ],
+   "r": [
+    "Edamame is $6.95."
+   ]
+  },
+  {
+   "id": "pickle",
+   "cat": "菜单",
+   "zh": "炸酸黄瓜 $6.99",
+   "k": [
+    "pickle"
+   ],
+   "r": [
+    "Fried pickles are $6.99. Crunchy, tangy, and totally worth it!"
+   ]
+  },
+  {
+   "id": "okra",
+   "cat": "菜单",
+   "zh": "炸秋葵 $8.99（待核实）",
+   "k": [
+    "okra"
+   ],
+   "r": [
+    "Fried okra is $8.99."
+   ]
+  },
+  {
+   "id": "breadstick",
+   "cat": "菜单",
+   "zh": "蒜香面包条 2 根 $3.50",
+   "k": [
+    "breadstick",
+    "garlic bread"
+   ],
+   "r": [
+    "Garlic breadsticks: 2 for $3.50."
+   ]
+  },
+  {
+   "id": "friedmushroom",
+   "cat": "菜单",
+   "zh": "炸蘑菇 $7.99",
+   "k": [
+    "fried mushroom"
+   ],
+   "r": [
+    "Fried mushrooms are $7.99."
+   ]
+  },
+  {
+   "id": "wings",
+   "cat": "菜单",
+   "zh": "鸡翅 6 只 $8.95 选 1 种口味 / 12 只 $14.95 可选 2 种口味；炸篮 8 只 $14 选 1 种口味",
+   "k": [
+    "wing"
+   ],
+   "r": [
+    "Chicken wings: 6 for $8.95 with one flavor, or 12 for $14.95 with up to two flavors. Flavors are breaded, BBQ, buffalo, Cajun, lemon pepper or sweet Thai chili. There's also an 8-wing basket for $14 with one flavor, 2 hushpuppies and fries."
+   ]
+  },
+  {
+   "id": "tenders",
+   "cat": "菜单",
+   "zh": "鸡柳篮 4 条 $14；午市 3 条 $10",
+   "k": [
+    "tender",
+    "nugget",
+    "chicken"
+   ],
+   "r": [
+    "The chicken tender basket has 4 tenders with honey mustard and ranch for $14. It comes with 2 hushpuppies and french fries or Cajun fries. At weekday lunch, it's 3 for $10. We also have wings!"
+   ]
+  },
+  {
+   "id": "catfish",
+   "cat": "菜单",
+   "zh": "炸鲶鱼篮 $15；午市 3 块 $12",
+   "k": [
+    "catfish"
+   ],
+   "r": [
+    "The fried catfish basket is $15 with tartar sauce and ketchup, 2 hushpuppies, and french fries or Cajun fries. At weekday lunch, it's 3 pieces for $12."
+   ]
+  },
+  {
+   "id": "fish",
+   "cat": "菜单",
+   "zh": "炸鱼：罗非鱼、鲶鱼篮各 $15（待核实）",
+   "k": [
+    "tilapia",
+    "fish"
+   ],
+   "r": [
+    "We have a fried tilapia basket and a fried catfish basket, $15 each with tartar sauce and ketchup, 2 hushpuppies, and french fries or Cajun fries."
+   ]
+  },
+  {
+   "id": "kids",
+   "cat": "菜单",
+   "zh": "儿童餐（12 岁以下，配薯条）各 $11",
+   "k": [
+    "kid*",
+    "child*",
+    "little one",
+    "toddler",
+    "baby"
+   ],
+   "r": [
+    "Our kids menu is for children under 12, and every meal comes with french fries: 2 chicken tenders, 4 chicken wings, 2 fried shrimp, or 2 fried catfish — all $11.",
+    "Little crabs welcome! Kids under 12 can pick chicken tenders, wings, fried shrimp or fried catfish with fries, $11 each."
+   ]
+  },
+  {
+   "id": "sides",
+   "cat": "菜单",
+   "zh": "配菜：薯条类 $5、米饭 $2、芝士通心粉 $3.50",
+   "k": [
+    "sweet potato",
+    "fries",
+    "french fry",
+    "rice",
+    "mac and cheese",
+    "macaroni",
+    "side"
+   ],
+   "r": [
+    "Sides: Cajun fries, sweet potato fries or french fries for $5, steamed rice for $2, and mac and cheese for $3.50. In a fried basket, sweet potato fries are $2 more and onion rings are $1 more."
+   ]
+  },
+  {
+   "id": "drinks",
+   "cat": "菜单",
+   "zh": "软饮 $2.95，甜茶/无糖茶",
+   "k": [
+    "tea",
+    "soda",
+    "coke",
+    "sprite",
+    "dr pepper",
+    "fanta",
+    "juice",
+    "lemonade",
+    "soft drink",
+    "pop",
+    "water",
+    "drink"
+   ],
+   "r": [
+    "Soft drinks are $2.95, including Coke, Diet Coke, Coke Zero, Sprite, Dr Pepper and Fanta. We also have sweet tea and unsweet tea. Your server can bring you water too!"
+   ]
+  },
+  {
+   "id": "alcohol",
+   "cat": "菜单",
+   "zh": "酒吧：瓶装/生啤、烈酒、葡萄酒，详情问服务员",
+   "k": [
+    "beer",
+    "wine",
+    "alcohol",
+    "cocktail",
+    "margarita",
+    "liquor",
+    "bar",
+    "spirit",
+    "drink special",
+    "happy hour"
+   ],
+   "r": [
+    "We have a full liquor bar with daily specials: bottled beer, draft beer, spirits and wine. Please ask your server for details!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "dessert",
+   "cat": "菜单",
+   "zh": "甜点：漏斗蛋糕、芝士蛋糕、熔岩巧克力、炸奥利奥，$2.99–$6.99（单价待核实）",
+   "k": [
+    "dessert",
+    "cheesecake",
+    "cheese cake",
+    "funnel",
+    "oreo",
+    "chocolate",
+    "sweet tooth",
+    "something sweet",
+    "ice cream"
+   ],
+   "r": [
+    "For dessert, we have funnel cake, cheesecake, molten chocolate cake and fried Oreos, from $2.99 to $6.99. Save room!"
+   ]
+  },
+  {
+   "id": "fried",
+   "cat": "菜单",
+   "zh": "炸篮总览：每篮 2 个玉米球 + 选原味薯条或卡津薯条；换洋葱圈 +$1，换红薯条 +$2",
+   "k": [
+    "fried",
+    "basket"
+   ],
+   "r": [
+    "Fried baskets: shrimp for $14, tilapia or catfish for $15, oysters for $16, chicken tenders or wings for $14. Every fried basket comes with 2 hushpuppies and your choice of french fries or Cajun fries. Onion rings are $1 more, and sweet potato fries are $2 more."
+   ]
+  },
+  {
+   "id": "appetizer",
+   "cat": "菜单",
+   "zh": "开胃菜总览",
+   "k": [
+    "appetizer",
+    "starter",
+    "snack"
+   ],
+   "r": [
+    "Appetizers include hushpuppies for $4.95, cheese sticks, onion rings or edamame for $6.95, fried calamari for $8.95, crab cakes for $13.95, and wings from $8.95."
+   ]
+  },
+  {
+   "id": "soup",
+   "cat": "菜单",
+   "zh": "汤：虾秋葵汤、蛤蜊浓汤各 $7.99",
+   "k": [
+    "soup"
+   ],
+   "r": [
+    "We have shrimp gumbo and clam chowder, $7.99 each."
+   ]
+  },
+  {
+   "id": "addon",
+   "cat": "菜单",
+   "zh": "加料：玉米 3 根 $4、土豆 3 个 $3、西葫芦/蘑菇/西兰花/面条各 $4、鸡蛋时价",
+   "k": [
+    "corn",
+    "potato",
+    "egg",
+    "zucchini",
+    "mushroom",
+    "broccoli",
+    "noodle",
+    "add on",
+    "extra"
+   ],
+   "r": [
+    "Add-ons for your boil: corn on the cob, 3 for $4; potatoes, 3 for $3; zucchini, mushrooms, broccoli or noodles for $4 each; and boiled eggs at market price. Add-ons aren't served with sauce."
+   ]
+  },
+  {
+   "id": "hawaii",
+   "cat": "菜单",
+   "zh": "Hawaii 酱：甜、奶油味，不能和其他酱混",
+   "k": [
+    "hawaii*"
+   ],
+   "r": [
+    "Hawaii sauce is sweet and creamy! It's a solo act, so it can't be mixed with other flavors."
+   ],
+   "np": 1
+  },
+  {
+   "id": "flavor",
+   "cat": "菜单",
+   "zh": "口味：Cajun、柠檬胡椒、蒜香黄油、Butter Only（只有 margarine）；三种里任选两种可混；三种全要 = Mighty Special；Hawaii 甜奶油味不能混",
+   "k": [
+    "mighty special",
+    "flavor",
+    "flavour",
+    "seasoning",
+    "cajun",
+    "lemon pepper",
+    "garlic butter",
+    "butter",
+    "mix flavor",
+    "two flavor",
+    "combine flavor",
+    "what sauce",
+    "sauces"
+   ],
+   "r": [
+    "Step 2 is your flavor: Cajun, lemon pepper, garlic butter, or butter only, which is just plain melted margarine. You can mix any two of Cajun, lemon pepper and garlic butter. Want all three? That's our Mighty Special! There's also Hawaii, which is sweet and creamy, and it can't be mixed with anything else."
+   ],
+   "np": 1
+  },
+  {
+   "id": "spicy",
+   "cat": "菜单",
+   "zh": "辣度：除 Butter Only 外可选 non-spicy/mild/medium/hot/extra hot，只能选一个，不能两级混",
+   "k": [
+    "spicy",
+    "spice",
+    "hot",
+    "mild",
+    "heat",
+    "medium",
+    "not spicy",
+    "no spice",
+    "extra hot",
+    "in between",
+    "mild medium"
+   ],
+   "r": [
+    "Step 3 is your spice level: non-spicy, mild, medium, hot, or extra hot. Pick just one level — no in-betweens like mild-medium. Butter only doesn't come in spice levels. First time? Mild or medium is a safe bet!",
+    "We go from non-spicy all the way to extra hot, one level per order. Extra hot is for brave crabs only!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "lunch",
+   "cat": "菜单",
+   "zh": "午市特价：周一到周五 11am–3pm，节假日除外；水煮海鲜都是半磅一份；午市炸篮 1 个玉米球 + 薯条二选一，洋葱圈 +$1、红薯条 +$2",
+   "k": [
+    "lunch"
+   ],
+   "r": [
+    "Lunch specials run Monday to Friday, 11 a.m. to 3 p.m., not on holidays. Every boiled lunch seafood is a half-pound portion with corn and potatoes: head-on shrimp $12, headless shrimp $14, clams or mussels $10. Fried baskets are $10 to $12. Lunch baskets come with 1 hushpuppy and your choice of french fries or Cajun fries, with onion rings for $1 more or sweet potato fries for $2 more. Lunch specials can't be combined with other offers."
+   ]
+  },
+  {
+   "id": "today",
+   "cat": "菜单",
+   "zh": "今日特价（按星期几自动说）",
+   "k": [
+    "special",
+    "deal",
+    "today",
+    "promotion",
+    "discount",
+    "daily",
+    "coupon"
+   ],
+   "r": [
+    "{today}"
+   ]
+  },
+  {
+   "id": "combo",
+   "cat": "菜单",
+   "zh": "自选组合：半磅和一磅单品可随意混合、没有限制；半磅至少两样才配玉米土豆",
+   "k": [
+    "combo",
+    "make your own",
+    "mix",
+    "both",
+    "half and",
+    "together",
+    "combine"
+   ],
+   "r": [
+    "Make your own combo: you can mix half-pound and one-pound seafood any way you like, no limit! Pick at least two half-pound items to get corn and potatoes. Or try the Mighty Combo, $32.99 for headless shrimp, snow crab and sausage!"
+   ]
+  },
+  {
+   "id": "marketprice",
+   "cat": "菜单",
+   "zh": "什么是时价",
+   "k": [
+    "market price",
+    "mp"
+   ],
+   "r": [
+    "Market price means the price changes with the season and the catch. Your server can tell you today's price!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "howmuchfood",
+   "cat": "菜单",
+   "zh": "点多少合适：请服务员帮忙",
+   "k": [
+    "how much should",
+    "how many pounds",
+    "enough for",
+    "portion",
+    "how big"
+   ],
+   "r": [
+    "Our staff are great at this! Tell them how hungry you are and they'll help you pick the right amount."
+   ],
+   "np": 1
+  },
+  {
+   "id": "howtoorder",
+   "cat": "菜单",
+   "zh": "怎么点餐：三步（选海鲜、选口味、选辣度）",
+   "k": [
+    "how does it work",
+    "how do i order",
+    "how to order",
+    "first time",
+    "never been",
+    "how it work*",
+    "boil",
+    "by the pound",
+    "menu",
+    "how do you eat",
+    "what do you have",
+    "what do you sell"
+   ],
+   "r": [
+    "Here's how it works! Step 1: pick your seafood by the pound — it comes with corn and potatoes. Step 2: pick your flavor, like Cajun or garlic butter. Step 3: pick your spice level, from non-spicy to extra hot. We also have fried baskets, appetizers, a kids menu and desserts!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "party",
+   "cat": "服务",
+   "zh": "6 人以上加 18% 服务费",
+   "k": [
+    "party",
+    "group",
+    "service charge",
+    "gratuity",
+    "tip",
+    "big table"
+   ],
+   "r": [
+    "For parties of 6 or more, an 18 percent service charge is added."
+   ],
+   "np": 1
+  },
+  {
+   "id": "recommend",
+   "cat": "推荐",
+   "zh": "推荐：Mighty Combo + 今日特价",
+   "k": [
+    "recommend",
+    "what's good",
+    "whats good",
+    "what is good",
+    "best",
+    "popular",
+    "favorite",
+    "favourite",
+    "should i get",
+    "suggest",
+    "hungry",
+    "starving",
+    "decide"
+   ],
+   "r": [
+    "Our best seller is snow crab, and my favorite is the Mighty Combo: $32.99 for half a pound each of headless shrimp, snow crab and sausage. Try it with the Mighty Special flavor! Today we also have {daily}.",
+    "If it's your first time, go for the Mighty Combo with the Mighty Special flavor at mild or medium. You can't go wrong! Today we also have {daily}."
+   ]
+  },
+  {
+   "id": "restroom",
+   "cat": "店务",
+   "zh": "洗手间：请问员工",
+   "k": [
+    "restroom",
+    "bathroom",
+    "toilet",
+    "washroom",
+    "potty"
+   ],
+   "r": [
+    "Our staff will point you to the restroom — just ask anyone on our team!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "wifi",
+   "cat": "店务",
+   "zh": "Wi-Fi：请问员工",
+   "k": [
+    "wifi",
+    "wi fi",
+    "internet",
+    "password"
+   ],
+   "r": [
+    "For Wi-Fi, please ask our staff."
+   ],
+   "np": 1
+  },
+  {
+   "id": "hours",
+   "cat": "店务",
+   "zh": "营业时间：只知道午市时间，其他请问员工或看官网",
+   "k": [
+    "hour",
+    "open",
+    "close",
+    "closing",
+    "holiday"
+   ],
+   "r": [
+    "Lunch specials run weekdays 11 to 3. For today's full hours, please ask our staff or check our website."
+   ],
+   "np": 1
+  },
+  {
+   "id": "reservation",
+   "cat": "店务",
+   "zh": "订位/等位：请问前台；电话 501-504-2288",
+   "k": [
+    "reservation",
+    "reserve",
+    "book a table",
+    "wait time",
+    "how long is the wait",
+    "waitlist"
+   ],
+   "r": [
+    "Our host can help with tables and wait times. You can also call us at 501-504-2288!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "togo",
+   "cat": "店务",
+   "zh": "外带/外卖/打包：请问员工；生蚝不能外带，蒸生蚝可以",
+   "k": [
+    "to go",
+    "takeout",
+    "take out",
+    "carry out",
+    "delivery",
+    "doordash",
+    "uber eats",
+    "box",
+    "leftover"
+   ],
+   "r": [
+    "Our staff can help with to-go orders and boxes for leftovers — just ask! One note: raw oysters are dine-in only, but steamed oysters can go."
+   ],
+   "np": 1
+  },
+  {
+   "id": "pay",
+   "cat": "店务",
+   "zh": "付款/分单/礼品卡：请问员工",
+   "k": [
+    "pay",
+    "check",
+    "bill",
+    "split",
+    "credit card",
+    "cash",
+    "gift card",
+    "apple pay"
+   ],
+   "r": [
+    "Your server can help with the check, splitting it, and payment options."
+   ],
+   "np": 1
+  },
+  {
+   "id": "address",
+   "cat": "店务",
+   "zh": "地址/电话/官网",
+   "k": [
+    "address",
+    "where are you located",
+    "location",
+    "phone number",
+    "website",
+    "call you"
+   ],
+   "r": [
+    "We're at 2104 Harkrider Street, Suite 101, in Conway. Our phone number is 501-504-2288, and you can find us online at themightycrabconway.com."
+   ],
+   "np": 1
+  },
+  {
+   "id": "parking",
+   "cat": "店务",
+   "zh": "停车：请问员工",
+   "k": [
+    "parking",
+    "park"
+   ],
+   "r": [
+    "Our staff can tell you the best place to park!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "job",
+   "cat": "店务",
+   "zh": "招聘：请找经理",
+   "k": [
+    "job",
+    "hiring",
+    "work here",
+    "apply",
+    "application"
+   ],
+   "r": [
+    "We love hard-working people! Please ask to speak with a manager about jobs."
+   ],
+   "np": 1
+  },
+  {
+   "id": "birthday",
+   "cat": "店务",
+   "zh": "生日/庆祝：祝贺并请告诉员工",
+   "k": [
+    "birthday",
+    "anniversary",
+    "celebrat*",
+    "graduation"
+   ],
+   "r": [
+    "Happy celebration! Let our staff know — and have the best seafood feast ever!",
+    "Woohoo, congratulations! Tell your server it's a special day!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "review",
+   "cat": "店务",
+   "zh": "客人夸好吃：感谢",
+   "k": [
+    "delicious",
+    "so good",
+    "amazing",
+    "love it",
+    "love the food",
+    "great food",
+    "yummy",
+    "tasty"
+   ],
+   "r": [
+    "Yay! That makes my shell happy! Thanks for eating with us!",
+    "That's music to my claws! Thank you so much!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "gloves",
+   "cat": "店务",
+   "zh": "手套/围兜/湿巾/餐具：请问员工",
+   "k": [
+    "glove",
+    "bib",
+    "napkin",
+    "wet wipe",
+    "fork",
+    "utensil",
+    "cracker",
+    "plate"
+   ],
+   "r": [
+    "Our staff can bring you gloves, bibs, napkins or anything else you need for the feast!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "language",
+   "cat": "店务",
+   "zh": "会不会说中文/西班牙语：目前只会英语",
+   "k": [
+    "spanish",
+    "chinese",
+    "espanol",
+    "mandarin",
+    "language"
+   ],
+   "r": [
+    "I only speak English for now, but I'm learning! Our staff can help you."
+   ],
+   "np": 1
+  },
+  {
+   "id": "time",
+   "cat": "闲聊",
+   "zh": "现在几点（读 iPad 时间）",
+   "k": [
+    "what time",
+    "the time"
+   ],
+   "r": [
+    "It's {time} right now. Perfect time for seafood!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "christmas",
+   "cat": "节日",
+   "zh": "圣诞/新年/假期（12 月季节话题）",
+   "k": [
+    "christmas",
+    "xmas",
+    "santa",
+    "holiday season",
+    "new year",
+    "new year's",
+    "merry"
+   ],
+   "r": [
+    "Merry Christmas from your favorite crab! Santa's sleigh is fast, but our snow crab is the real holiday treat!",
+    "Happy holidays! I asked Santa for more claws so I could wave at everyone twice!",
+    "Happy New Year coming up! My resolution? Say hi to even more hungry friends!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "name",
+   "cat": "闲聊",
+   "zh": "你叫什么/你是谁",
+   "k": [
+    "who are you",
+    "your name",
+    "what are you",
+    "what's your name"
+   ],
+   "r": [
+    "I'm Mighty, the friendliest crab in Conway! I say hi and help with menu questions.",
+    "The name's Mighty! Part crab, part greeter, all heart."
+   ],
+   "np": 1
+  },
+  {
+   "id": "robot",
+   "cat": "闲聊",
+   "zh": "你是机器人吗/是真的吗",
+   "k": [
+    "robot",
+    "are you real",
+    "are you alive",
+    "are you ai",
+    "computer",
+    "are you human"
+   ],
+   "r": [
+    "I'm a robot crab with a big heart! My job is to say hi and help you with the menu.",
+    "Beep boop... I mean, hi! I'm a robot crab, and I'm here to help."
+   ],
+   "np": 1
+  },
+  {
+   "id": "age",
+   "cat": "闲聊",
+   "zh": "你几岁",
+   "k": [
+    "how old",
+    "your age"
+   ],
+   "r": [
+    "I'm a young crab, still growing my shell! But I already know the whole menu."
+   ],
+   "np": 1
+  },
+  {
+   "id": "from",
+   "cat": "闲聊",
+   "zh": "你从哪里来",
+   "k": [
+    "where are you from",
+    "where do you live",
+    "your home"
+   ],
+   "r": [
+    "I live right here at The Mighty Crab in Conway! Best home a crab could ask for."
+   ],
+   "np": 1
+  },
+  {
+   "id": "howareyou",
+   "cat": "闲聊",
+   "zh": "你好吗",
+   "k": [
+    "how are you",
+    "how's it going",
+    "hows it going",
+    "how you doing",
+    "what's up",
+    "whats up"
+   ],
+   "r": [
+    "I'm feeling claw-some, thanks for asking! What can I help you with?",
+    "Crabulous, thank you! How about you?",
+    "Living my best crab life! What can I do for you?"
+   ],
+   "np": 1
+  },
+  {
+   "id": "imfine",
+   "cat": "闲聊",
+   "zh": "客人说自己很好",
+   "k": [
+    "i'm good",
+    "im good",
+    "i'm fine",
+    "im fine",
+    "doing great",
+    "i'm great",
+    "not bad"
+   ],
+   "r": [
+    "Glad to hear it! Want to hear today's special?"
+   ],
+   "np": 1,
+   "offer": "today"
+  },
+  {
+   "id": "joke",
+   "cat": "闲聊",
+   "zh": "讲笑话（多个轮流）",
+   "k": [
+    "joke",
+    "funny",
+    "make me laugh",
+    "laugh"
+   ],
+   "r": [
+    "Why don't crabs share? Because they're shellfish!",
+    "What did the ocean say to the crab? Nothing, it just waved!",
+    "Why did the crab never give to charity? Because he was a little shellfish... but I'm working on it!",
+    "How does a crab call his friends? On his shell phone!",
+    "Why are fish so smart? Because they live in schools!",
+    "What do you call a crab that plays baseball? A pinch hitter!",
+    "Why did the shrimp blush? Because the sea weed!"
+   ],
+   "np": 1,
+   "offer": "joke"
+  },
+  {
+   "id": "dance",
+   "cat": "闲聊",
+   "zh": "你会跳舞吗",
+   "k": [
+    "dance",
+    "dancing"
+   ],
+   "r": [
+    "Watch my claws go! Click click, wiggle wiggle! Okay, that's all I've got."
+   ],
+   "np": 1
+  },
+  {
+   "id": "sing",
+   "cat": "闲聊",
+   "zh": "你会唱歌吗（不唱现成歌曲）",
+   "k": [
+    "sing",
+    "song",
+    "music"
+   ],
+   "r": [
+    "La la la, I love seafood, la la! ...Maybe I'll stick to greeting."
+   ],
+   "np": 1
+  },
+  {
+   "id": "favfood",
+   "cat": "闲聊",
+   "zh": "你最喜欢吃什么",
+   "k": [
+    "your favorite food",
+    "what do you eat",
+    "do you eat",
+    "do you like seafood"
+   ],
+   "r": [
+    "I'm a crab, so I stay out of the pot! But my friends here love the Mighty Combo."
+   ],
+   "np": 1
+  },
+  {
+   "id": "compliment",
+   "cat": "闲聊",
+   "zh": "客人夸 Mighty 可爱",
+   "k": [
+    "cute",
+    "adorable",
+    "cool",
+    "awesome",
+    "nice crab",
+    "love you",
+    "you're great",
+    "good job",
+    "smart"
+   ],
+   "r": [
+    "Aww, you're making me blush redder than a boiled crab!",
+    "Thank you! You're pretty awesome too!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "insult",
+   "cat": "闲聊",
+   "zh": "客人骂 Mighty：保持友善",
+   "k": [
+    "stupid",
+    "dumb",
+    "ugly",
+    "shut up",
+    "hate you",
+    "useless",
+    "idiot"
+   ],
+   "r": [
+    "Oops, I'm still learning! Our staff are much smarter than me — they'd be happy to help.",
+    "Sorry about that! I'm just a little crab trying my best."
+   ],
+   "np": 1
+  },
+  {
+   "id": "touch",
+   "cat": "闲聊",
+   "zh": "小朋友想摸 Mighty",
+   "k": [
+    "touch you",
+    "pet you",
+    "hug",
+    "high five"
+   ],
+   "r": [
+    "Virtual high five! Claw bump!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "weather",
+   "cat": "闲聊",
+   "zh": "天气：不知道",
+   "k": [
+    "weather",
+    "rain",
+    "cold outside",
+    "hot outside",
+    "snow"
+   ],
+   "r": [
+    "I live indoors, so I'm not sure! But it's always perfect seafood weather in here."
+   ],
+   "np": 1
+  },
+  {
+   "id": "bored",
+   "cat": "闲聊",
+   "zh": "无聊/等餐",
+   "k": [
+    "bored",
+    "waiting",
+    "how long",
+    "food coming",
+    "when is my food"
+   ],
+   "r": [
+    "Your feast is on its way! If it's taking a while, your server can check on it for you. Want to hear a joke while you wait?"
+   ],
+   "np": 1,
+   "offer": "joke"
+  },
+  {
+   "id": "sports",
+   "cat": "闲聊",
+   "zh": "体育/球赛：不太懂",
+   "k": [
+    "game",
+    "football",
+    "razorback*",
+    "basketball",
+    "score"
+   ],
+   "r": [
+    "I'm better at pinching than sports! But go team!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "thanks",
+   "cat": "礼貌",
+   "zh": "谢谢",
+   "k": [
+    "thank*",
+    "appreciate"
+   ],
+   "r": [
+    "You're welcome! Enjoy your meal!",
+    "Anytime! Happy eating!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "bye",
+   "cat": "礼貌",
+   "zh": "再见",
+   "k": [
+    "bye",
+    "goodbye",
+    "see you",
+    "good night",
+    "have a good"
+   ],
+   "r": [
+    "Bye-bye! Come back and see me soon!",
+    "Thanks for visiting! Come back soon, friend!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "sorry",
+   "cat": "礼貌",
+   "zh": "客人道歉",
+   "k": [
+    "sorry",
+    "my bad",
+    "excuse me"
+   ],
+   "r": [
+    "No worries at all! How can I help?"
+   ],
+   "np": 1
+  },
+  {
+   "id": "hello",
+   "cat": "礼貌",
+   "zh": "打招呼",
+   "k": [
+    "hello",
+    "hi",
+    "hey",
+    "mighty",
+    "good morning",
+    "good afternoon",
+    "good evening",
+    "howdy",
+    "yo"
+   ],
+   "r": [
+    "Hi there! Ask me about today's special, our seafood, flavors or spice levels!",
+    "Hey hey! I'm Mighty. Want to hear today's special?"
+   ],
+   "np": 1,
+   "offer": "today"
+  },
+  {
+   "id": "price",
+   "cat": "菜单",
+   "zh": "只问价格没说哪道菜",
+   "k": [
+    "price",
+    "cost",
+    "how much",
+    "dollar",
+    "expensive",
+    "cheap"
+   ],
+   "r": [
+    "Which dish would you like the price for? Try asking, how much is the shrimp?"
+   ],
+   "np": 1
+  }
+ ],
+ "knowledge": [
+  {
+   "id": "k_snowcrab",
+   "cat": "海鲜知识",
+   "zh": "雪蟹：腿细长，肉甜嫩；产地看季节，有时加拿大、有时澳大利亚；半磅 = 1 簇再多加一点蟹腿；1 磅 = 2 簇；怎么吃",
+   "k": [
+    "snow crab",
+    "crab leg"
+   ],
+   "r": [
+    "Snow crab has long, thin legs with sweet, delicate meat. Ours comes from different places depending on the season — sometimes Canada, sometimes Australia. Half a pound is one cluster plus a few extra legs, so you always get a little more than half a pound. One pound is two clusters."
+   ],
+   "np": 1,
+   "e": [
+    "Snow crab is easy! Snap the leg at the joint, then gently pull — the meat often slides right out. Squeeze the shell if it's stubborn."
+   ]
+  },
+  {
+   "id": "k_kingcrab",
+   "cat": "海鲜知识",
+   "zh": "帝王蟹：腿粗肉甜，但一磅只有约 2 根腿；推荐雪蟹",
+   "k": [
+    "king crab"
+   ],
+   "r": [
+    "King crab has big, thick legs with rich, sweet meat. It's pricey, though: a pound is only about 2 legs. Most first-timers love our snow crab more!"
+   ],
+   "np": 1,
+   "e": [
+    "King crab shells are tough and a little spiky, so ask for crackers or scissors, cut along the shell, and pull out that big chunk of meat."
+   ]
+  },
+  {
+   "id": "k_dungeness",
+   "cat": "海鲜知识",
+   "zh": "珍宝蟹：美国太平洋沿岸（加州到阿拉斯加）；肉甜带坚果香；整只吃",
+   "k": [
+    "dungeness"
+   ],
+   "r": [
+    "Dungeness crab comes from the Pacific coast, from California up to Alaska. The meat is sweet with a slightly nutty flavor, and you get both body and leg meat."
+   ],
+   "np": 1,
+   "e": [
+    "Pull off the top shell, remove the gills, break the body in half, and enjoy the meat in the body and legs."
+   ]
+  },
+  {
+   "id": "k_bluecrab",
+   "cat": "海鲜知识",
+   "zh": "蓝蟹：个小壳多肉少，要耐心；没吃过推荐雪蟹",
+   "k": [
+    "blue crab"
+   ],
+   "r": [
+    "Blue crabs are small, sweet crabs from the Atlantic and Gulf coasts. They have a lot of shell and not much meat, so they take patience. First time? Snow crab is easier and meatier!"
+   ],
+   "np": 1,
+   "e": [
+    "Pull off the top shell, clean out the middle, snap the body in half, and pick the sweet meat out of each section."
+   ]
+  },
+  {
+   "id": "k_crawfish",
+   "cat": "海鲜知识",
+   "zh": "小龙虾：本店进口，大部分来自埃及；半磅约 6-9 只；怎么吃",
+   "k": [
+    "crawfish",
+    "crayfish",
+    "crawdad",
+    "mudbug"
+   ],
+   "r": [
+    "Crawfish are little freshwater cousins of lobster! Ours are imported, mostly from Egypt. Half a pound is about 6 to 9 crawfish, depending on size."
+   ],
+   "np": 1,
+   "e": [
+    "Here's the crawfish trick: twist the tail off, pinch the end of the tail, and pull the meat out. Brave folks suck the juice from the head too!"
+   ]
+  },
+  {
+   "id": "k_shrimp",
+   "cat": "海鲜知识",
+   "zh": "虾：带头虾和去头虾都是进口（产地泰国/厄瓜多尔待 Ray 确认）；半磅去头约 12-13 只、带头约 8-9 只（1 磅约 18 只）；带头更多汁，去头好剥；怎么剥",
+   "k": [
+    "shrimp",
+    "prawn"
+   ],
+   "r": [
+    "Our shrimp, head-on and headless, is imported. Head-on shrimp keeps extra juicy flavor in the head, while headless shrimp is easier to peel. Half a pound of headless shrimp is about 12 to 13 pieces, and half a pound of head-on shrimp is about 8 to 9 pieces."
+   ],
+   "np": 1,
+   "e": [
+    "To peel shrimp, pull off the legs, slide the shell off from the belly side, then pinch the tail and pull. Easy peasy!"
+   ]
+  },
+  {
+   "id": "k_lobster",
+   "cat": "海鲜知识",
+   "zh": "龙虾尾：肉结实、清甜",
+   "k": [
+    "lobster"
+   ],
+   "r": [
+    "Lobster tail has firm, sweet meat — it's the fancy treat of the seafood world!"
+   ],
+   "np": 1,
+   "e": [
+    "Squeeze the sides of the tail shell until it cracks, then pull the meat out in one piece. Dip it in that sauce!"
+   ]
+  },
+  {
+   "id": "k_chowder",
+   "cat": "海鲜知识",
+   "zh": "蛤蜊浓汤成分（知识模式）",
+   "k": [
+    "chowder"
+   ],
+   "r": [
+    "Our clam chowder is creamy, made with potatoes, clams, clam stock, milk and cream, plus a little pollock fish and flour. It contains fish, wheat, milk and soy. If you have any allergies, please check with our staff first."
+   ],
+   "np": 1
+  },
+  {
+   "id": "k_gumbo",
+   "cat": "海鲜知识",
+   "zh": "虾秋葵汤成分（知识模式）",
+   "k": [
+    "gumbo"
+   ],
+   "r": [
+    "Our shrimp gumbo is tomato-based, with chicken stock, tomatoes, onions and spices, plus shrimp. It contains milk and shellfish. If you have any allergies, please check with our staff first."
+   ],
+   "np": 1
+  },
+  {
+   "id": "k_sausage",
+   "cat": "海鲜知识",
+   "zh": "香肠成分（知识模式）",
+   "k": [
+    "sausage"
+   ],
+   "r": [
+    "Our sausage is Black Oak smoked sausage, made with turkey, pork and beef, naturally smoked in a natural casing. If you have any allergies, please check with our staff first."
+   ],
+   "np": 1
+  },
+  {
+   "id": "k_clam",
+   "cat": "海鲜知识",
+   "zh": "蛤蜊：鲜甜带海水味；煮熟会开口",
+   "k": [
+    "clam"
+   ],
+   "r": [
+    "Clams are sweet and a little briny, like a taste of the ocean. They open up when they're cooked."
+   ],
+   "np": 1,
+   "e": [
+    "Just pop the shell open and scoop out the clam. Use a shell as a little spoon for the sauce!"
+   ]
+  },
+  {
+   "id": "k_mussel",
+   "cat": "海鲜知识",
+   "zh": "青口：绿青口一般来自新西兰，个大肉厚；黑青口常见来自加拿大等北大西洋，个小更甜嫩",
+   "k": [
+    "mussel"
+   ],
+   "r": [
+    "Green mussels usually come from New Zealand and are big and meaty. Black mussels usually come from cold North Atlantic waters like Canada, and they're smaller, sweeter and more tender."
+   ],
+   "np": 1,
+   "e": [
+    "Pull the shell open and scoop the mussel out — or use an empty shell like tweezers to grab the next one!"
+   ]
+  },
+  {
+   "id": "k_calamari",
+   "cat": "海鲜知识",
+   "zh": "鱿鱼：味道温和，口感嫩、有弹性",
+   "k": [
+    "calamari",
+    "squid"
+   ],
+   "r": [
+    "Calamari is squid! It has a mild flavor and a tender, slightly chewy bite that soaks up sauce really well."
+   ],
+   "np": 1
+  },
+  {
+   "id": "k_scallop",
+   "cat": "海鲜知识",
+   "zh": "扇贝：鲜甜、软嫩、有奶油感",
+   "k": [
+    "scallop"
+   ],
+   "r": [
+    "Scallops are sweet, tender and almost buttery. Little bites of luxury!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "k_oyster",
+   "cat": "海鲜知识",
+   "zh": "生蚝：来自墨西哥湾沿岸，每周到新货；海水咸鲜味",
+   "k": [
+    "oyster"
+   ],
+   "r": [
+    "Our raw oysters come from the Gulf Coast, with a new delivery every week. They taste like the sea, briny and fresh!"
+   ],
+   "np": 1,
+   "e": [
+    "For raw oysters, loosen the oyster with a fork, add a little lemon or sauce, and slurp it right from the shell!"
+   ]
+  },
+  {
+   "id": "k_catfish",
+   "cat": "海鲜知识",
+   "zh": "鲶鱼：白肉，味道温和，口感松软",
+   "k": [
+    "catfish"
+   ],
+   "r": [
+    "Catfish is a mild white fish with a soft, flaky texture — a Southern favorite, especially fried!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "k_tilapia",
+   "cat": "海鲜知识",
+   "zh": "罗非鱼：白肉，味道清淡，口感松软",
+   "k": [
+    "tilapia"
+   ],
+   "r": [
+    "Tilapia is a mild, flaky white fish. Great for folks who don't want a strong fishy taste."
+   ],
+   "np": 1
+  },
+  {
+   "id": "k_cajun",
+   "cat": "海鲜知识",
+   "zh": "卡津：路易斯安那风味调料，一般有辣椒粉、蒜和胡椒",
+   "k": [
+    "cajun"
+   ],
+   "r": [
+    "Cajun is a Louisiana-style seasoning, usually with paprika, garlic and pepper. Bold, a little smoky, and super tasty!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "k_boil",
+   "cat": "海鲜知识",
+   "zh": "海鲜大锅煮：路易斯安那传统，海鲜配玉米土豆，拌酱汁用手吃",
+   "k": [
+    "seafood boil",
+    "boil",
+    "crab shack"
+   ],
+   "r": [
+    "A seafood boil is a Louisiana tradition! Seafood is boiled with corn and potatoes, then tossed in seasoning sauce. You eat with your hands — gloves and bibs make it more fun!"
+   ],
+   "np": 1,
+   "e": [
+    "Put on your gloves and bib, open the bag, and dig in with your hands. Crack, peel, dip, repeat!"
+   ]
+  },
+  {
+   "id": "k_hawaii",
+   "cat": "海鲜知识",
+   "zh": "Hawaii 酱：甜、奶油味，不能混",
+   "k": [
+    "hawaii*"
+   ],
+   "r": [
+    "Hawaii sauce is sweet and creamy! It can't be mixed with other flavors."
+   ],
+   "np": 1
+  },
+  {
+   "id": "k_mightyspecial",
+   "cat": "海鲜知识",
+   "zh": "Mighty Special：Cajun + 柠檬胡椒 + 蒜香黄油 三合一",
+   "k": [
+    "mighty special"
+   ],
+   "r": [
+    "The Mighty Special is all three of our classic flavors together: Cajun, lemon pepper and garlic butter. Big flavor! Since it already has all three, you can't add another sauce to it."
+   ],
+   "np": 1
+  },
+  {
+   "id": "k_butteronly",
+   "cat": "海鲜知识",
+   "zh": "Butter Only：只有融化的 margarine",
+   "k": [
+    "butter only",
+    "plain butter"
+   ],
+   "r": [
+    "Butter only is just plain melted margarine, no seasoning. Nice and simple!"
+   ],
+   "np": 1
+  },
+  {
+   "id": "k_sauce",
+   "cat": "海鲜知识",
+   "zh": "酱汁做法：融化的人造黄油（margarine）加调料",
+   "k": [
+    "sauce",
+    "margarine",
+    "butter",
+    "seasoning",
+    "made with"
+   ],
+   "r": [
+    "Our sauces are made with melted margarine and our seasonings, which gives that rich, buttery flavor. Butter only is just the plain melted margarine. If you have allergies, please check with our staff first."
+   ],
+   "np": 1
+  }
+ ]
+}
