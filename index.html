@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mighty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#0b3d5c;--deep:#062538;--crab:#ff5a36;--crab2:#d63c1c;--sand:#ffe7b8;--ink:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 30%,var(--sea),var(--deep));color:var(--ink);font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100%;display:grid;grid-template-rows:auto 1fr auto auto;align-items:center;justify-items:center;padding:24px 24px 32px}
+#top{font-size:clamp(22px,3vw,32px);color:var(--sand);opacity:.9;text-align:center}
+#face{width:min(70vw,52vh);height:auto}
+#bubble{min-height:3.4em;max-width:900px;width:100%;text-align:center;font-size:clamp(22px,3.2vw,36px);line-height:1.25;padding:10px 16px}
+#heard{display:block;font-size:.6em;opacity:.7;margin-bottom:6px;min-height:1.2em}
+#talk{width:min(80vw,520px);height:120px;border:0;border-radius:60px;background:var(--crab);color:#fff;font:700 clamp(26px,3.6vw,40px) Fredoka,system-ui,sans-serif;box-shadow:0 10px 0 var(--crab2);touch-action:none}
+#talk.on{transform:translateY(6px);box-shadow:0 4px 0 var(--crab2);background:#ff7a5c}
+#talk:disabled{opacity:.5}
+#note{font-size:14px;opacity:.55;margin-top:14px;text-align:center}
+#corner{position:fixed;left:0;top:0;width:90px;height:90px;z-index:5}
+.eye{transition:transform .12s}
+.blink .eye{transform:scaleY(.1)}
+#mouth{transition:d .1s}
+#crab{transform-origin:200px 220px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.claw{transform-origin:center;animation:wave 2.4s ease-in-out infinite}
+.wave .claw{animation:wave .4s ease-in-out 4}
+@keyframes wave{50%{transform:rotate(-10deg)}}
+.overlay{position:fixed;inset:0;background:rgba(3,20,32,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:10;padding:24px;text-align:center}
+.overlay[hidden]{display:none}
+.big{border:0;border-radius:20px;background:var(--crab);color:#fff;font:700 30px Fredoka,system-ui,sans-serif;padding:24px 48px}
+#panel{justify-content:flex-start;overflow:auto;font-size:18px}
+#panel h2{margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;width:100%;max-width:640px}
+.row label{min-width:200px;text-align:left}
+.row input[type=range]{flex:1;min-width:200px}
+.sm{border:0;border-radius:12px;background:#1d5f86;color:#fff;font:500 18px Fredoka,system-ui,sans-serif;padding:12px 18px;min-height:44px}
+#ask{font-size:18px;padding:12px;border-radius:10px;border:0;flex:1;min-width:220px;-webkit-user-select:text;user-select:text}
+#cam{width:160px;height:120px;border-radius:10px;background:#000;transform:scaleX(-1)}
+#meter{height:12px;background:#ffffff22;border-radius:6px;width:100%;max-width:640px;overflow:hidden}
+#meter i{display:block;height:100%;width:0;background:var(--sand)}
+#status{font-size:15px;opacity:.75;max-width:640px}
+</style>
+</head>
+<body>
+<div id="corner" aria-hidden="true"></div>
+<div id="app">
+  <div id="top">The Mighty Crab Conway</div>
+  <svg id="face" viewBox="0 0 400 340" aria-label="Mighty the crab">
+    <g id="crab">
+      <!-- legs -->
+      <g stroke="#d63c1c" stroke-width="12" stroke-linecap="round" fill="none">
+        <path d="M110 250 L60 285"/><path d="M115 270 L75 315"/><path d="M290 250 L340 285"/><path d="M285 270 L325 315"/>
+      </g>
+      <!-- claws -->
+      <g class="claw" style="transform-origin:80px 170px">
+        <path d="M95 200 L70 150" stroke="#d63c1c" stroke-width="16" stroke-linecap="round"/>
+        <path d="M70 150 C20 140 25 80 65 85 L72 118 L95 92 C115 115 100 150 70 150Z" fill="#ff5a36"/>
+      </g>
+      <g class="claw" style="transform-origin:320px 170px">
+        <path d="M305 200 L330 150" stroke="#d63c1c" stroke-width="16" stroke-linecap="round"/>
+        <path d="M330 150 C380 140 375 80 335 85 L328 118 L305 92 C285 115 300 150 330 150Z" fill="#ff5a36"/>
+      </g>
+      <!-- eye stalks -->
+      <path d="M165 150 L155 95 M235 150 L245 95" stroke="#d63c1c" stroke-width="12" stroke-linecap="round"/>
+      <!-- body -->
+      <ellipse cx="200" cy="215" rx="125" ry="85" fill="#ff5a36"/>
+      <ellipse cx="200" cy="200" rx="95" ry="50" fill="#ff7a5c" opacity=".55"/>
+      <!-- eyes -->
+      <g id="eyes">
+        <g class="eye" style="transform-origin:155px 82px"><circle cx="155" cy="82" r="26" fill="#fff"/><circle id="p1" cx="158" cy="85" r="12" fill="#13222c"/><circle cx="163" cy="79" r="4" fill="#fff"/></g>
+        <g class="eye" style="transform-origin:245px 82px"><circle cx="245" cy="82" r="26" fill="#fff"/><circle id="p2" cx="248" cy="85" r="12" fill="#13222c"/><circle cx="253" cy="79" r="4" fill="#fff"/></g>
+      </g>
+      <!-- cheeks -->
+      <circle cx="140" cy="225" r="14" fill="#ffb199" opacity=".7"/><circle cx="260" cy="225" r="14" fill="#ffb199" opacity=".7"/>
+      <!-- mouth -->
+      <path id="mouth" d="M170 225 Q200 250 230 225" stroke="#7a1a08" stroke-width="8" fill="#7a1a08" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg>
+  <div id="bubble"><span id="heard"></span><span id="say">Hi! I'm Mighty.</span></div>
+  <div>
+    <button id="talk" disabled>Hold to talk</button>
+    <div id="note">Hold the button, ask your question, then let go.</div>
+  </div>
+</div>
+
+<div class="overlay" id="start">
+  <svg viewBox="0 0 400 340" width="200" aria-hidden="true"><ellipse cx="200" cy="215" rx="125" ry="85" fill="#ff5a36"/><circle cx="155" cy="82" r="26" fill="#fff"/><circle cx="245" cy="82" r="26" fill="#fff"/><circle cx="158" cy="85" r="12" fill="#13222c"/><circle cx="248" cy="85" r="12" fill="#13222c"/></svg>
+  <h1 style="margin:0;font-size:44px">Mighty</h1>
+  <button class="big" id="go">Start Mighty</button>
+  <div style="opacity:.7;max-width:520px">Staff: tap once when opening. When asked, allow the microphone and camera. The camera only notices when someone walks up — nothing is recorded or saved.</div>
+</div>
+
+<div class="overlay" id="panel" hidden>
+  <h2>Staff settings</h2>
+  <div class="row"><video id="cam" playsinline muted autoplay></video><div id="status">Sensor: off</div></div>
+  <div id="meter"><i id="lvl"></i></div>
+  <div class="row"><label><input type="checkbox" id="sOn" checked> Greet when someone walks up</label></div>
+  <div class="row"><label for="sens">Sensor sensitivity <b id="sensV"></b></label><input type="range" id="sens" min="1" max="10"></div>
+  <div class="row"><label for="cool">Wait between greetings <b id="coolV"></b></label><input type="range" id="cool" min="10" max="180" step="5"></div>
+  <div class="row"><label for="vol">Voice volume <b id="volV"></b></label><input type="range" id="vol" min="0.2" max="1" step="0.1"></div>
+  <div class="row"><label for="voice">Voice</label><select id="voice" class="sm"></select></div>
+  <div class="row"><button class="sm" id="tGreet">Test greeting</button><button class="sm" id="tSpeak">Say "Welcome in!"</button></div>
+  <div class="row"><input id="ask" placeholder="Type a question to test answers"><button class="sm" id="tAsk">Ask</button></div>
+  <div class="row"><button class="big" id="close">Done</button></div>
+  <div style="opacity:.6;font-size:14px">Open this panel: tap the top-left corner 5 times quickly.</div>
+</div>
+
+<script>
+{
+/* ========= EDIT HERE: what Mighty says ========= */
+const GREETINGS=[
+  "Hey there! I'm Mighty, the crab in charge of saying hi. Want to know what's good today? Hold the red button and ask me!",
+  "Welcome to The Mighty Crab! I'm Mighty. Got a question about the menu? Hold the button and talk to me!",
+  "Oh hi! You look hungry. I'm Mighty — hold the button and ask me anything about our food!",
+  "Hello, friend! I'm Mighty. I don't bite... much. Hold the button and ask me a question!"
+];
+// Each rule: words to listen for -> answer. First match wins, so allergy and price stay at the top.
+const RULES=[
+  {k:["allerg","gluten","peanut","nut","shellfish allergy","dairy","celiac","sesame","soy","egg allergy","lactose"],
+   a:"Great question to ask! For anything about allergies, please talk to one of our staff — they'll check with the kitchen for you. Your safety comes first."},
+  {k:["price","cost","how much","dollar","expensive","cheap","pound"],
+   a:"Prices can change, so our staff or the menu will have today's prices. I'm just the crab with the smile!"},
+  {k:["recommend","what's good","whats good","what is good","best","popular","favorite","special","should i get","suggest"],
+   a:"Our seafood is the star here! Ask our staff about today's favorites — they'll point you to something great."},
+  {k:["spicy","spice","hot","mild"],
+   a:"If you're not sure how spicy to go, ask our staff — they'll help you pick a heat level you'll enjoy."},
+  {k:["kid","child","children"],
+   a:"Little ones are welcome! Our staff can tell you about options for kids."},
+  {k:["restroom","bathroom","toilet","washroom"],
+   a:"Our staff will point you to the restroom — just ask anyone in a Mighty Crab shirt!"},
+  {k:["wifi","wi-fi","internet","password"],
+   a:"For Wi-Fi, please ask our staff."},
+  {k:["hour","open","close","closing"],
+   a:"Our staff can tell you today's hours, and they're on our website too."},
+  {k:["who are you","your name","what are you"],
+   a:"I'm Mighty, the friendliest crab in Conway! I say hi and help with menu questions."},
+  {k:["joke","funny"],
+   a:"Why don't crabs share? Because they're shellfish! ...I'll be here all night."},
+  {k:["how are you","how's it going","hows it going"],
+   a:"I'm feeling claw-some, thanks for asking! How can I help you?"},
+  {k:["thank","thanks"],
+   a:"You're welcome! Enjoy your meal!"},
+  {k:["bye","goodbye","see you"],
+   a:"Bye-bye! Come back and see me soon!"},
+  {k:["hello","hi","hey","mighty"],
+   a:"Hi there! Ask me about the menu, or say 'tell me a joke'."},
+  {k:["staff","server","waiter","help","manager"],
+   a:"Sure! One of our staff will be right with you — feel free to wave someone down."}
+];
+const FALLBACK="Hmm, I'm still a young crab and don't know that one yet. Please ask our staff — they'll help you out!";
+const NO_HEAR="I didn't catch that. Hold the button while you talk, then let go.";
+/* ============================================== */
+
+const $=id=>document.getElementById(id);
+const say=$('say'),heard=$('heard'),talk=$('talk'),mouth=$('mouth'),crab=$('crab'),face=$('face');
+const store={get(k,d){try{const v=localStorage.getItem('mighty_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mighty_'+k,JSON.stringify(v))}catch(e){}}};
+const cfg={on:store.get('on',true),sens:store.get('sens',5),cool:store.get('cool',30),vol:store.get('vol',1),voice:store.get('voice','')};
+
+/* ---- face animation ---- */
+const M_CLOSED="M170 225 Q200 250 230 225",M_OPEN="M170 222 Q200 275 230 222 Q200 232 170 222";
+let talking=false,mouthT=null;
+function mouthAnim(on){talking=on;clearInterval(mouthT);if(on){let o=false;mouthT=setInterval(()=>{o=!o;mouth.setAttribute('d',o?M_OPEN:M_CLOSED)},140)}else mouth.setAttribute('d',M_CLOSED)}
+setInterval(()=>{face.classList.add('blink');setTimeout(()=>face.classList.remove('blink'),150)},3800);
+function wave(){face.classList.remove('wave');void face.getBBox();face.classList.add('wave');setTimeout(()=>face.classList.remove('wave'),1800)}
+
+/* ---- speaking ---- */
+const synth=window.speechSynthesis;let voices=[];
+function loadVoices(){voices=(synth?synth.getVoices():[]).filter(v=>/^en/i.test(v.lang));const sel=$('voice');sel.innerHTML='';voices.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});if(cfg.voice)sel.value=cfg.voice}
+if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
+let speaking=false;
+function speak(text,cb){
+  say.textContent=text;
+  if(!synth){cb&&cb();return}
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=voices.find(v=>v.name===cfg.voice)||voices.find(v=>v.lang==='en-US')||voices[0];
+  if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
+  u.volume=cfg.vol;u.rate=1;u.pitch=1.15;
+  speaking=true;mouthAnim(true);
+  const done=()=>{speaking=false;mouthAnim(false);lastActive=Date.now();cb&&cb()};
+  u.onend=done;u.onerror=done;
+  synth.speak(u);
+}
+
+/* ---- answers ---- */
+function answer(q){
+  const t=' '+q.toLowerCase().replace(/[^a-z0-9' -]/g,' ')+' ';
+  for(const r of RULES){for(const k of r.k){
+    const short=k.length<=3; // short words must match as whole words
+    if(short?new RegExp('\\b'+k+'\\b').test(t):t.includes(k))return r.a;
+  }}
+  return FALLBACK;
+}
+
+/* ---- listening (hold to talk) ---- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,finalText='',listening=false;
+function startListen(){
+  if(!SR){speak("Sorry, voice isn't available on this device. Please ask our staff!");return}
+  if(synth)synth.cancel();mouthAnim(false);speaking=false;
+  finalText='';heard.textContent='Listening…';say.textContent='';
+  rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+  rec.onresult=e=>{let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;finalText=s;heard.textContent='“'+s+'”'};
+  rec.onerror=e=>{if(e.error==='not-allowed'){heard.textContent='';say.textContent='Microphone is blocked. Staff: allow the microphone in Safari settings.'}};
+  rec.onend=()=>{if(listening)return;finish()};
+  try{rec.start();listening=true;talk.classList.add('on');talk.textContent='Listening… let go when done'}catch(e){}
+}
+function stopListen(){
+  if(!listening)return;listening=false;talk.classList.remove('on');talk.textContent='Hold to talk';
+  try{rec.stop()}catch(e){finish()}
+  setTimeout(()=>{if(rec){rec=null;finish()}},1500); // safety if onend never fires
+}
+let finishing=false;
+function finish(){
+  if(finishing)return;finishing=true;setTimeout(()=>finishing=false,600);
+  rec=null;const q=finalText.trim();
+  if(!q){heard.textContent='';speak(NO_HEAR);return}
+  heard.textContent='“'+q+'”';speak(answer(q));
+}
+talk.addEventListener('pointerdown',e=>{e.preventDefault();try{talk.setPointerCapture(e.pointerId)}catch(_){}startListen()});
+['pointerup','pointercancel'].forEach(ev=>talk.addEventListener(ev,stopListen));
+talk.addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ---- sensor: camera notices someone walking up (nothing saved) ---- */
+const cam=$('cam'),cv=document.createElement('canvas');cv.width=64;cv.height=48;
+const cx=cv.getContext('2d',{willReadFrequently:true});
+let prev=null,hits=0,lastGreet=0,lastActive=0,quietSince=Date.now(),sensorOK=false;
+async function startCam(){
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:320,height:240},audio:false});
+    cam.srcObject=s;await cam.play();sensorOK=true;$('status').textContent='Sensor: on';
+    setInterval(tick,200);
+  }catch(e){$('status').textContent='Sensor: camera not allowed — greeting by sensor is off. ('+e.name+')'}
+}
+function tick(){
+  if(!sensorOK||cam.readyState<2)return;
+  cx.drawImage(cam,0,0,64,48);const d=cx.getImageData(0,0,64,48).data;
+  const g=new Uint8Array(64*48);for(let i=0;i<g.length;i++)g[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/3;
+  if(prev){
+    let ch=0;for(let i=0;i<g.length;i++)if(Math.abs(g[i]-prev[i])>25)ch++;
+    const pct=ch/g.length*100;$('lvl').style.width=Math.min(100,pct*4)+'%';
+    const need=12-cfg.sens; // sens 1..10 -> need 11%..2% of the picture changing
+    if(pct>need)hits++;else{hits=0}
+    if(pct<1){if(!quietSince)quietSince=Date.now()}else quietSince=0;
+    const now=Date.now();
+    const busy=speaking||listening||(now-lastActive<8000);
+    if(cfg.on&&hits>=3&&!busy&&now-lastGreet>cfg.cool*1000){greet();hits=0}
+  }
+  prev=g;
+}
+let gi=0;
+function greet(){lastGreet=Date.now();wave();heard.textContent='';speak(GREETINGS[gi++%GREETINGS.length])}
+
+/* ---- keep screen awake ---- */
+let lock=null;async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
+
+/* ---- start ---- */
+$('go').addEventListener('click',()=>{
+  if(synth){const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u)} // unlock audio
+  $('start').hidden=true;talk.disabled=false;wake();startCam();
+  setTimeout(()=>{wave();speak("Hi! I'm Mighty. I'm ready to say hello!")},400);
+});
+
+/* ---- staff panel: tap top-left corner 5 times ---- */
+let taps=[];$('corner').addEventListener('pointerdown',()=>{const n=Date.now();taps=taps.filter(t=>n-t<2000);taps.push(n);if(taps.length>=5){taps=[];$('panel').hidden=false}});
+$('close').addEventListener('click',()=>$('panel').hidden=true);
+function bind(id,key,fmt){const el=$(id),lab=$(id+'V');el.value=cfg[key];const show=()=>{if(lab)lab.textContent=fmt(cfg[key])};show();el.addEventListener('input',()=>{cfg[key]=Number(el.value);store.set(key,cfg[key]);show()})}
+bind('sens','sens',v=>v+' / 10');bind('cool','cool',v=>v+' sec');bind('vol','vol',v=>Math.round(v*100)+'%');
+$('sOn').checked=cfg.on;$('sOn').addEventListener('change',e=>{cfg.on=e.target.checked;store.set('on',cfg.on)});
+$('voice').addEventListener('change',e=>{cfg.voice=e.target.value;store.set('voice',cfg.voice)});
+$('tGreet').addEventListener('click',greet);
+$('tSpeak').addEventListener('click',()=>speak('Welcome in!'));
+$('tAsk').addEventListener('click',()=>{const q=$('ask').value.trim();if(!q)return;heard.textContent='“'+q+'”';speak(answer(q))});
+}
+</script>
+</body>
+</html>
