@@ -28,13 +28,42 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle
 #talk:disabled{opacity:.5}
 #note{font-size:14px;opacity:.55;margin-top:12px;text-align:center}
 #corner{position:fixed;left:0;top:0;width:90px;height:90px;z-index:5}
-.eye{transition:transform .12s}
-.blink .eye{transform:scaleY(.1)}
-.crab{transform-origin:200px 220px;animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.claw{transform-origin:center;animation:wave 2.4s ease-in-out infinite}
-.wave .claw{animation:wave .4s ease-in-out 4}
-@keyframes wave{50%{transform:rotate(-10deg)}}
+.eye{transition:transform .25s}
+.open{transition:transform .1s}
+.blink .open{transform:scaleY(.08)}
+.eye .shut,.eye .heart,.eye .lid,.eye .star,.eye .brow{display:none}
+.m-grumpy .eye .brow{display:inline}.m-grumpy #body2{animation:shake .12s ease-in-out 6}
+.crab{transform-origin:200px 300px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) scale(1.01,.99)}}
+#clawL,#clawR{transition:transform .25s}
+.wave #clawL,.wave #clawR{animation:wave .35s ease-in-out 5}
+@keyframes wave{50%{transform:rotate(-18deg)}}
+.snapL #clawL{animation:snap .18s ease-in-out 4}.snapR #clawR{animation:snap .18s ease-in-out 4}
+@keyframes snap{50%{transform:rotate(14deg)}}
+#body2{transform-origin:200px 300px}
+.hop #body2{animation:hop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{30%{transform:translateY(-34px) scale(.97,1.04)}60%{transform:translateY(0) scale(1.05,.95)}}
+.m-laugh #body2{animation:shake .25s ease-in-out infinite}
+@keyframes shake{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.m-excited #body2{animation:dance .5s ease-in-out infinite}
+@keyframes dance{25%{transform:translateX(-10px) rotate(-4deg)}75%{transform:translateX(10px) rotate(4deg)}}
+.m-excited #clawL{animation:wave .25s ease-in-out infinite}.m-excited #clawR{animation:wave .25s ease-in-out .12s infinite}
+.m-happy .eye .open,.m-laugh .eye .open,.m-excited .eye .open{display:none}
+.m-happy .eye .shut,.m-laugh .eye .shut,.m-excited .eye .shut{display:inline}
+.m-love .eye .open{display:none}.m-love .eye .heart{display:inline;animation:pulse .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.m-wink #eyeR .open{display:none}.m-wink #eyeR .shut{display:inline}
+.m-sleepy .eye .lid{display:inline}
+.m-surprised .eye{transform:scale(1.22)}.m-listen .eye{transform:scale(1.1)}
+#cheeks circle{transition:opacity .3s,r .3s}
+.m-love #cheeks circle,.m-happy #cheeks circle,.m-laugh #cheeks circle{opacity:1}
+.fx{opacity:0;transition:opacity .3s}
+.m-think #qmark,.m-sleepy #zzz,.m-excited #spark,.m-love #spark{opacity:1}
+#zzz text{animation:zz 2.4s ease-in-out infinite}#zzz text:nth-child(2){animation-delay:.8s}#zzz text:nth-child(3){animation-delay:1.6s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}40%{opacity:1}100%{opacity:0;transform:translate(14px,-30px)}}
+#spark path{animation:tw 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}#spark path:nth-child(2){animation-delay:.33s}#spark path:nth-child(3){animation-delay:.66s}
+@keyframes tw{50%{transform:scale(.4) rotate(45deg);opacity:.4}}
+#qmark{animation:qb 1.2s ease-in-out infinite}@keyframes qb{50%{transform:translateY(-6px)}}
 .overlay{position:fixed;inset:0;background:rgba(3,20,32,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:10;padding:24px;text-align:center}
 .overlay[hidden]{display:none}
 .big{border:0;border-radius:20px;background:var(--crab);color:#fff;font:700 30px Fredoka,system-ui,sans-serif;padding:24px 48px}
@@ -49,6 +78,39 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle
 #meter{height:12px;background:#ffffff22;border-radius:6px;width:100%;max-width:640px;overflow:hidden}
 #meter i{display:block;height:100%;width:0;background:var(--sand)}
 #status,#vlog{font-size:15px;opacity:.75;max-width:640px}
+#photo{position:fixed;inset:0;pointer-events:none;z-index:4;display:none;border:16px solid #ffd166;border-radius:28px}
+#photo.on{display:block}
+#photo .tag{position:absolute;left:50%;transform:translateX(-50%);background:#ffd166;color:#13222c;font:700 clamp(22px,3.4vw,36px) Fredoka,system-ui,sans-serif;padding:8px 22px;border-radius:999px;white-space:nowrap}
+#photo .t1{top:14px}#photo .t2{bottom:14px}
+#count{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font:700 160px Fredoka,system-ui,sans-serif;color:#fff;text-shadow:0 6px 24px #000a}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6;transition:opacity .5s}
+#flash.on{opacity:.9;transition:none}
+#corner2{position:fixed;right:0;top:0;width:90px;height:90px;z-index:5}
+#langBtn{position:fixed;right:max(18px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:3;border:3px solid #ffd166;border-radius:22px;background:#0b3a55ee;color:#fff;font:600 clamp(20px,2.6vw,30px) Fredoka,system-ui,sans-serif;padding:16px 20px;line-height:1.15;text-align:center;box-shadow:0 0 0 0 #ffd16688;animation:lpulse 2.4s infinite}
+#langBtn small{display:block;font-size:.6em;font-weight:500;opacity:.85}
+#langBtn:active{background:#ffd16655}
+#langBtn[hidden]{display:none}
+@keyframes lpulse{0%{box-shadow:0 0 0 0 #ffd16688}70%{box-shadow:0 0 0 16px #ffd16600}100%{box-shadow:0 0 0 0 #ffd16600}}
+#report{white-space:pre-wrap;text-align:left;font:15px/1.4 ui-monospace,Menlo,monospace;background:#0006;padding:12px;border-radius:10px;max-width:640px;width:100%;max-height:340px;overflow:auto}
+#order{justify-content:flex-start;gap:10px;padding:16px;background:rgba(3,20,32,.97)}
+.oTop{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:820px}
+.oTop h2{margin:0;font-size:30px}
+#oBody{flex:1;overflow:auto;width:100%;max-width:820px;text-align:left}
+.oSec{font-size:22px;font-weight:700;margin:14px 0 6px;color:#ffd166}
+.oRow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#ffffff12;border-radius:14px;padding:12px 14px;margin:6px 0}
+.oRow .nm{font-size:21px}.oRow .pr{font-size:15px;opacity:.7}
+.ob{border:0;border-radius:12px;background:#ff5a36;color:#fff;font:700 19px Fredoka,system-ui,sans-serif;padding:12px 16px;min-width:70px}
+.ob.alt{background:#1d5f86}.ob.sel{background:#ffd166;color:#13222c}.ob:disabled{opacity:.35}
+.oBar{width:100%;max-width:820px;display:flex;gap:12px;align-items:flex-end}
+#oCart{flex:1;font-size:16px;max-height:150px;overflow:auto;background:#ffffff10;border-radius:12px;padding:8px 10px;text-align:left}
+#oCart div{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+#oCart button{border:0;background:none;color:#ff8a70;font-size:18px}
+.oIn{font-size:24px;padding:14px;border-radius:12px;border:0;width:100%;margin:6px 0 14px;-webkit-user-select:text;user-select:text}
+.ticket{background:#fff;color:#111;font:16px/1.35 ui-monospace,Menlo,monospace;padding:16px;border-radius:8px;white-space:pre-wrap;max-width:420px;margin:0 auto}
+.ticket b.warn{display:block;text-align:center;border:3px solid #111;padding:4px;margin-bottom:6px}
+.ticket .al{font-weight:700;background:#111;color:#fff;padding:0 4px}
+#oNum{font:700 120px Fredoka,system-ui,sans-serif;color:#ffd166;text-align:center}
+.oPhoto{font:600 clamp(22px,3vw,32px) Fredoka,system-ui,sans-serif;color:#fff;background:#ff5a3655;border:2px solid #ff8a65;border-radius:18px;padding:12px 18px;text-align:center;margin:6px 0 10px}
 </style>
 </head>
 <body>
@@ -71,38 +133,62 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle
   </symbol>
 </svg>
 <div id="corner" aria-hidden="true"></div>
+<div id="corner2" aria-hidden="true"></div>
+<div id="photo"><div class="tag t1">The Mighty Crab Conway</div><div id="count"></div><div class="tag t2">#MightyCrabConway</div></div>
+<div id="flash"></div>
 <div id="app">
   <div id="top">The Mighty Crab Conway</div>
   <svg id="face" viewBox="0 0 400 340" aria-label="Mighty the crab">
-    <g class="crab">
+    <g class="crab"><g id="body2">
       <g stroke="#d63c1c" stroke-width="12" stroke-linecap="round" fill="none">
         <path d="M110 250 L60 285"/><path d="M115 270 L75 315"/><path d="M290 250 L340 285"/><path d="M285 270 L325 315"/>
       </g>
-      <g class="claw" style="transform-origin:80px 170px">
+      <g id="clawL" style="transform-origin:95px 200px">
         <path d="M95 200 L70 150" stroke="#d63c1c" stroke-width="16" stroke-linecap="round"/>
         <path d="M70 150 C20 140 25 80 65 85 L72 118 L95 92 C115 115 100 150 70 150Z" fill="#ff5a36"/>
       </g>
-      <g class="claw" style="transform-origin:320px 170px">
+      <g id="clawR" style="transform-origin:305px 200px">
         <path d="M305 200 L330 150" stroke="#d63c1c" stroke-width="16" stroke-linecap="round"/>
         <path d="M330 150 C380 140 375 80 335 85 L328 118 L305 92 C285 115 300 150 330 150Z" fill="#ff5a36"/>
       </g>
       <path d="M165 150 L155 95 M235 150 L245 95" stroke="#d63c1c" stroke-width="12" stroke-linecap="round"/>
       <ellipse cx="200" cy="215" rx="125" ry="85" fill="#ff5a36"/>
       <ellipse cx="200" cy="200" rx="95" ry="50" fill="#ff7a5c" opacity=".55"/>
-      <g class="eye" style="transform-origin:155px 82px"><circle cx="155" cy="82" r="26" fill="#fff"/><circle cx="158" cy="85" r="12" fill="#13222c"/><circle cx="163" cy="79" r="4" fill="#fff"/></g>
-      <g class="eye" style="transform-origin:245px 82px"><circle cx="245" cy="82" r="26" fill="#fff"/><circle cx="248" cy="85" r="12" fill="#13222c"/><circle cx="253" cy="79" r="4" fill="#fff"/></g>
-      <circle cx="140" cy="225" r="14" fill="#ffb199" opacity=".7"/><circle cx="260" cy="225" r="14" fill="#ffb199" opacity=".7"/>
+      <g class="eye" id="eyeL" style="transform-origin:155px 82px">
+        <path class="brow" d="M131 46 L175 60" stroke="#13222c" stroke-width="8" stroke-linecap="round"/>
+        <g class="open" style="transform-origin:155px 82px"><circle cx="155" cy="82" r="26" fill="#fff"/><g class="pupil"><circle cx="158" cy="85" r="12" fill="#13222c"/><circle cx="163" cy="79" r="4" fill="#fff"/></g></g>
+        <path class="shut" d="M135 88 Q155 62 175 88" stroke="#13222c" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path class="heart" d="M155 102 C121 80 133 56 155 72 C177 56 189 80 155 102Z" fill="#ff2d55"/>
+        <g class="lid"><path d="M128 82 A27 27 0 0 1 182 82 Z" fill="#ff5a36"/><path d="M128 82 L182 82" stroke="#d63c1c" stroke-width="5"/></g>
+      </g>
+      <g class="eye" id="eyeR" style="transform-origin:245px 82px">
+        <path class="brow" d="M225 60 L269 46" stroke="#13222c" stroke-width="8" stroke-linecap="round"/>
+        <g class="open" style="transform-origin:245px 82px"><circle cx="245" cy="82" r="26" fill="#fff"/><g class="pupil"><circle cx="248" cy="85" r="12" fill="#13222c"/><circle cx="253" cy="79" r="4" fill="#fff"/></g></g>
+        <path class="shut" d="M225 88 Q245 62 265 88" stroke="#13222c" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path class="heart" d="M245 102 C211 80 223 56 245 72 C267 56 279 80 245 102Z" fill="#ff2d55"/>
+        <g class="lid"><path d="M218 82 A27 27 0 0 1 272 82 Z" fill="#ff5a36"/><path d="M218 82 L272 82" stroke="#d63c1c" stroke-width="5"/></g>
+      </g>
+      <g id="cheeks"><circle cx="140" cy="225" r="14" fill="#ffb199" opacity=".6"/><circle cx="260" cy="225" r="14" fill="#ffb199" opacity=".6"/></g>
       <path id="mouth" d="M170 225 Q200 250 230 225" stroke="#7a1a08" stroke-width="8" fill="#7a1a08" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+      <g id="qmark" class="fx"><text x="285" y="60" font-size="56" font-weight="700" fill="#ffd166" font-family="Fredoka,system-ui">?</text></g>
+      <g id="zzz" class="fx" fill="#cfe8ff" font-family="Fredoka,system-ui" font-weight="700"><text x="280" y="70" font-size="26">z</text><text x="296" y="52" font-size="32">z</text><text x="314" y="32" font-size="38">Z</text></g>
+      <g id="spark" class="fx" fill="#ffd166"><path d="M60 40 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/><path d="M340 30 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z"/><path d="M355 230 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/></g>
+    </g></g>
   </svg>
   <div id="bubble"><span id="heard"></span><span id="say">Hi! I'm Mighty.</span></div>
   <div id="chips"></div>
+  <button id="langBtn" hidden></button>
   <div style="text-align:center">
-    <button id="talk" disabled>Hold to talk</button>
-    <div id="note">Tap a question above, or hold the button and ask me.</div>
+    <button id="talk" disabled>Tap to talk</button>
+    <div id="note">Tap a question above, or tap the button and ask me.</div>
   </div>
 </div>
 
+<div class="overlay" id="order" hidden>
+  <div class="oTop"><h2 id="oTitle">Your order</h2><button class="sm" id="oCancel">✕</button></div>
+  <div id="oBody"></div>
+  <div class="oBar"><div id="oCart"></div><button class="big" id="oNext">Next</button></div>
+</div>
 <div class="overlay" id="start">
   <svg viewBox="0 0 400 340" width="260" aria-hidden="true"><use href="#crabart"/></svg>
   <h1 style="margin:0;font-size:44px">Mighty</h1>
@@ -124,8 +210,18 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle
   <div class="row"><input id="ask" placeholder="Type a question to test answers"><button class="sm" id="tAsk">Ask</button></div>
   <div id="vlog">Voice check: not used yet</div>
   <div id="libinfo" style="font-size:15px;opacity:.75">Conversation library: loading…</div>
+  <div id="vinfo" style="font-size:15px;opacity:.75">Voice: not loaded yet</div>
+  <div class="row"><button class="sm" id="tFaces">Test faces</button><button class="sm" id="tPhoto">Test photo mode</button></div>
+  <div class="row"><button class="sm" id="bStop" style="background:#b3261e">Stop now + pause greetings 10 min</button><button class="sm" id="bResume">Resume greetings</button></div>
+  <h2>Orders</h2>
+  <div class="row"><label>Printer</label><select id="printer" class="sm"><option value="none">No printer (show number on screen)</option><option value="browser">iPad print dialog (AirPrint)</option></select></div>
+  <div class="row"><label>Cashier alerts (ntfy topic)</label><input id="ntfyTopic" class="sm" style="min-width:330px"><button class="sm" id="bNtfyTest">Send test alert</button></div>
+  <div class="row"><button class="sm" id="bOrders">Today's orders</button><button class="sm" id="bOrdExport">Export orders (CSV)</button></div>
+  <h2>Guest log</h2>
+  <div class="row"><button class="sm" id="bReport">Today's report</button><button class="sm" id="bExport">Export log (CSV)</button><button class="sm" id="bClear">Clear log on iPad</button></div>
+  <div id="report">Tap "Today's report".</div>
   <div class="row"><button class="big" id="close">Done</button></div>
-  <div style="opacity:.6;font-size:14px">Version 3 · Open this panel: tap the top-left corner 5 times quickly.</div>
+  <div style="opacity:.6;font-size:14px">Version 3.7 · Open this panel: tap the top-left corner 5 times quickly.</div>
 </div>
 
 <script>
@@ -155,88 +251,393 @@ const YES=/^(yes|yeah|yep|yup|sure|ok|okay|please|of course|why not|absolutely|g
 const NO=/^(no|nope|nah|no thanks|no thank you|not now|maybe later|i'm good|im good)$/;
 let pendingOffer=null;
 function byId(id){return T.intents.find(x=>x.id===id)}
-function reply(it,t){let a=fill(pick(it.id,it.r));if(!it.np&&PRICE_Q.test(t))a+=T.priceNote;pendingOffer=it.offer||null;return a}
+function reply(it,t){lastId=it.id;let a=fill(pick(it.id,it.r));if(!it.np&&PRICE_Q.test(t))a+=T.priceNote;pendingOffer=it.offer||null;return a}
 function answer(q){
+  if(LANG==='es'&&T.es)return answerES(q);
   const t=q.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
   if(pendingOffer&&YES.test(t)){const it=byId(pendingOffer);if(it)return reply(it,t)}
-  if(YES.test(t)){pendingOffer=null;return pick('yes',T.yes)}
-  if(NO.test(t)){pendingOffer=null;return pick('no',T.no)}
+  if(YES.test(t)){pendingOffer=null;lastId='yes';return pick('yes',T.yes)}
+  if(NO.test(t)){pendingOffer=null;lastId='no';return pick('no',T.no)}
   const p=' '+t+' ';
   for(const it of T.intents){if(it.cat==='安全'&&it.k.some(k=>hit(p,k)))return reply(it,p)}
   if(T.knowledge&&KNOW_Q.test(p)&&!PRICE_Q.test(p)){
-    for(const it of T.knowledge){if(it.k.some(k=>hit(p,k))){pendingOffer=null;const eat=EAT_Q.test(p)&&it.e;return fill(pick(it.id+(eat?'_e':''),eat?it.e:it.r))}}
+    for(const it of T.knowledge){if(it.k.some(k=>hit(p,k))){pendingOffer=null;lastId='k';const eat=EAT_Q.test(p)&&it.e;return fill(pick(it.id+(eat?'_e':''),eat?it.e:it.r))}}
   }
   for(const it of T.intents){if(it.k.some(k=>hit(p,k)))return reply(it,p)}
-  pendingOffer=null;return pick('fallback',T.fallback);
+  pendingOffer=null;lastId='fallback';return pick('fallback',T.fallback);
 }
 
-/* ---- face ---- */
-const M_CLOSED="M170 225 Q200 250 230 225",M_OPEN="M170 222 Q200 275 230 222 Q200 232 170 222";
-let mouthT=null;
-function mouthAnim(on){clearInterval(mouthT);if(on){let o=false;mouthT=setInterval(()=>{o=!o;mouth.setAttribute('d',o?M_OPEN:M_CLOSED)},140)}else mouth.setAttribute('d',M_CLOSED)}
-setInterval(()=>{face.classList.add('blink');setTimeout(()=>face.classList.remove('blink'),150)},3800);
-function wave(){face.classList.remove('wave');void face.getBBox();face.classList.add('wave');setTimeout(()=>face.classList.remove('wave'),1800)}
+/* ---- face: moods, gaze, mouth ---- */
+const MOODS=['happy','laugh','love','wink','surprised','listen','think','sleepy','excited','grumpy'];
+let mood='idle',moodT=null,speakLevel=0,simTalk=false;
+function setMood(m,ms){MOODS.forEach(x=>face.classList.remove('m-'+x));mood=m||'idle';if(MOODS.includes(mood))face.classList.add('m-'+mood);clearTimeout(moodT);if(ms)moodT=setTimeout(()=>setMood('idle'),ms)}
+function act(cls,ms){face.classList.remove(cls);void face.getBBox();face.classList.add(cls);setTimeout(()=>face.classList.remove(cls),ms||900)}
+function wave(){act('wave',1900)}
+function mouthD(a){const w=a>0.85?40:30;return `M${200-w} 222 Q200 ${244+34*a} ${200+w} 222 Q200 ${228+3*a} ${200-w} 222`}
+function restMouth(){
+  if(mood==='surprised')return 'M186 232 a14 16 0 1 0 28 0 a14 16 0 1 0 -28 0';
+  if(mood==='think')return 'M176 234 Q200 226 224 230';
+  if(mood==='grumpy')return 'M175 240 Q200 222 225 240';
+  if(mood==='sleepy')return 'M188 232 Q200 238 212 232';
+  if(mood==='listen')return 'M190 230 a10 9 0 1 0 20 0 a10 9 0 1 0 -20 0';
+  if(mood==='laugh'||mood==='excited')return mouthD(1);
+  if(mood==='happy'||mood==='love'||mood==='wink')return mouthD(.45);
+  return 'M170 225 Q200 250 230 225';
+}
+function blink(){if(mood==='sleepy')return;face.classList.add('blink');setTimeout(()=>face.classList.remove('blink'),140)}
+(function blinkLoop(){blink();if(Math.random()<.2)setTimeout(blink,260);setTimeout(blinkLoop,2500+Math.random()*3500)})();
+/* gaze: pupils follow the guest (camera) or wander */
+const pupils=[...document.querySelectorAll('.pupil')];
+let gx=0,gy=0,tx=0,ty=0,guestX=null,guestAt=0,wanderAt=0;
+function frame(t){
+  const now=Date.now();
+  if(mood==='think'){tx=-.8;ty=-.9}
+  else if(mood==='sleepy'){tx=0;ty=.9}
+  else if(guestX!==null&&now-guestAt<2500){tx=guestX;ty=.1}
+  else if(now>wanderAt){wanderAt=now+1500+Math.random()*3500;tx=Math.random()<.4?0:(Math.random()*2-1)*.8;ty=(Math.random()*2-1)*.4}
+  gx+=(tx-gx)*.15;gy+=(ty-gy)*.15;
+  const tr=`translate(${(gx*8).toFixed(1)} ${(gy*6).toFixed(1)})`;pupils.forEach(p=>p.setAttribute('transform',tr));
+  if(speaking){
+    let a;
+    if(analyser&&!simTalk){analyser.getByteTimeDomainData(abuf);let m=0;for(let i=0;i<abuf.length;i+=4){const v=Math.abs(abuf[i]-128);if(v>m)m=v}a=Math.min(1,m/45)}
+    else a=.25+.45*Math.abs(Math.sin(t/85))*(.6+.4*Math.sin(t/230));
+    speakLevel+=(a-speakLevel)*.5;mouth.setAttribute('d',mouthD(speakLevel));
+  }else mouth.setAttribute('d',restMouth());
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+/* little idle life: snaps, hops, looks; nap when nobody is around */
+setInterval(()=>{
+  if(!started||speaking||listening)return;
+  const now=Date.now(),quiet=now-Math.max(lastActive,lastMotion);
+  if(quiet>90000&&LANG==='es')setLang('en',true);
+  if(quiet>90000){if(mood!=='sleepy')setMood('sleepy');return}
+  if(mood!=='idle')return;
+  if(Math.random()<.18){const r=Math.random();if(r<.3)act('snapL',800);else if(r<.6)act('snapR',800);else if(r<.8)act('hop',600);else{setMood('wink',900)}}
+},2000);
+function wakeUp(){if(mood==='sleepy'){setMood('surprised',700);act('hop',600)}}
+/* which face fits the answer */
+let lastId='';
+const MOOD_OF={joke:'laugh',dance:'excited',sing:'excited',birthday:'excited',christmas:'excited',compliment:'love',thanks:'love',today:'love',combo:'love',mightycombo:'love',recommend:'love',snowcrab:'love',favfood:'love',hello:'happy',bye:'happy',howareyou:'happy',imfine:'happy',name:'happy',robot:'wink',age:'wink',from:'happy',touch:'surprised',insult:'think',sorry:'happy',fallback:'think',yes:'happy',bored:'wink',weather:'happy',sports:'happy',dessert:'love',kids:'happy'};
+function moodFor(id){if(/^(emergency|allergy|diet|complaint|manager|staff)$/.test(id))return 'idle';return MOOD_OF[id]||'happy'}
 
 /* ---- speaking ---- */
 const synth=window.speechSynthesis;let voices=[];
 function rank(v){let s=0;if(v.lang==='en-US')s+=10;if(/enhanced|premium/i.test(v.name))s+=20;if(v.localService)s+=1;return s}
-function loadVoices(){voices=(synth?synth.getVoices():[]).filter(v=>/^en/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a));const sel=$('voice');sel.innerHTML='';voices.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});if(cfg.voice)sel.value=cfg.voice}
+function loadVoices(){voices=(synth?synth.getVoices():[]).filter(v=>/^(en|es)/i.test(v.lang)).sort((a,b)=>rank(b)-rank(a));const sel=$('voice');sel.innerHTML='';voices.forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});if(cfg.voice)sel.value=cfg.voice}
 if(synth){loadVoices();synth.onvoiceschanged=loadVoices}
 let speaking=false,lastActive=0;
 function show(text){say.textContent=text;bubble.classList.toggle('long',text.length>150);bubble.scrollTop=0}
-function speak(text,delay){
+/* recorded voice (Mark). Same sentence rules as voice/make_sentences.py */
+function splitSentences(t){return t.replace(/\s+/g,' ').trim().split(/(?<=[.!?])(?<!\.\.\.)\s+/).map(x=>x.trim()).filter(Boolean)}
+function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
+let AC=null,gainN=null,analyser=null,abuf=null,VBUF=null,VIDX=null,srcs=[],endT=null;
+function audioInit(){
+  if(AC)return;
+  try{
+    AC=new (window.AudioContext||window.webkitAudioContext)();
+    const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;
+    gainN=AC.createGain();analyser=AC.createAnalyser();analyser.fftSize=512;abuf=new Uint8Array(analyser.fftSize);
+    gainN.connect(comp);comp.connect(analyser);analyser.connect(AC.destination);setGain();
+    const b=AC.createBuffer(1,1,22050),x=AC.createBufferSource();x.buffer=b;x.connect(AC.destination);x.start(0);
+    loadVoice();
+  }catch(e){AC=null;vlog('audio init failed: '+e.message)}
+}
+function setGain(){if(gainN)gainN.gain.value=cfg.vol*1.8}
+async function loadVoice(){
+  try{
+    const j=await (await fetch('voice.json',{cache:'no-store'})).json();
+    const ab=await (await fetch('voice.mp3?v='+encodeURIComponent(j.version||''))).arrayBuffer();
+    VBUF=await new Promise((ok,no)=>AC.decodeAudioData(ab,ok,no));VIDX=j.clips;
+    $('vinfo').textContent='Voice: '+(j.voice||'recorded')+' · '+Object.keys(VIDX).length+' lines';
+  }catch(e){VBUF=VIDX=null;$('vinfo').textContent='Voice: iPad voice (no recordings found)'}
+}
+function stopAudio(){clearTimeout(endT);srcs.forEach(x=>{try{x.stop()}catch(_){}});srcs=[]}
+function playRecorded(text,done){
+  if(!VBUF||!VIDX)return false;
+  const parts=splitSentences(text),clips=parts.map(x=>VIDX[fnv(x)]);
+  const miss=parts.filter((x,i)=>!clips[i]);
+  if(miss.length){vlog('no recording for: '+miss[0].slice(0,50));return false}
+  if(AC.state!=='running')AC.resume();
+  stopAudio();simTalk=false;
+  let t=AC.currentTime+0.06;
+  clips.forEach(([st,du])=>{const x=AC.createBufferSource();x.buffer=VBUF;x.connect(gainN);x.start(t,st,du+0.05);srcs.push(x);t+=du+0.15});
+  speaking=true;endT=setTimeout(done,(t-AC.currentTime)*1000);
+  return true;
+}
+function speak(text,delay,m){
   show(text);lastActive=Date.now();
-  if(!synth)return;
-  synth.cancel();
+  if(synth)synth.cancel();stopAudio();
   const go=()=>{
+    setMood(m||'idle');
+    const done=()=>{speaking=false;lastActive=Date.now();if(mood!=='sleepy')setMood(mood,1600)};
+    if(playRecorded(text,done))return;
+    if(!synth)return;
     const u=new SpeechSynthesisUtterance(text);
-    const v=voices.find(v=>v.name===cfg.voice)||voices[0];
-    if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';
+    const v=LANG==='es'?(voices.find(v=>/^es/i.test(v.lang))):(voices.find(v=>v.name===cfg.voice)||voices.find(v=>/^en/i.test(v.lang)));
+    if(v){u.voice=v;u.lang=v.lang}else u.lang=LANG==='es'?'es-US':'en-US';
     u.volume=cfg.vol;u.rate=cfg.rate;u.pitch=1.1;
-    speaking=true;mouthAnim(true);
-    const done=()=>{speaking=false;mouthAnim(false);lastActive=Date.now()};
+    speaking=true;simTalk=true;
     u.onend=done;u.onerror=done;synth.speak(u);
   };
   delay?setTimeout(go,delay):go();
 }
-function ask(q,shown){interacted=true;heard.textContent='“'+(shown||q)+'”';speak(answer(q))}
+function ask(q,shown){interacted=true;heard.textContent='“'+(shown||q)+'”';const a=answer(q);logEv('chip',shown||q,lastId);speak(a,0,moodFor(lastId))}
+
+/* ---- Spanish ---- */
+let LANG='en';
+const ES=()=>T.es;
+function todayES(){const E=ES(),d=new Date().getDay();return "Hoy tenemos "+E.daily[d]+". "+E.specialNote+(isLunch()?E.lunchNote:'')}
+function fillES(x){const E=ES();return x.replace('{today}',todayES()).replace('{daily}',E.daily[new Date().getDay()]||'')}
+const PRICE_ES=/\b(precio|cuanto|cuesta|costo)/;
+function answerES(q){
+  const E=ES(),t=q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(),p=' '+t+' ';
+  const pickR=it=>{lastId=it.id;pendingOffer=null;let a=fillES(pick('es_'+it.id,it.r));if(PRICE_ES.test(p)&&it.id!=='price')a+=E.priceNote;return a};
+  for(const it of E.intents){if(it.cat==='安全'&&it.k.some(k=>hit(p,k)))return pickR(it)}
+  for(const it of E.intents){if(it.k.some(k=>hit(p,k)))return pickR(it)}
+  lastId='fallback';return pick('es_fb',E.fallback);
+}
+function setLang(l,silent){
+  if(l==='es'&&!T.es)return;LANG=l;buildChips();logEv('lang','',l);
+  if(!silent)speak(l==='es'?pick('es_hi',T.es.hello):"Hi! I'm Mighty. Ask me anything!",0,'happy');
+}
+/* ---- guest log (stays on this iPad; staff export it to the drive) ---- */
+const LOGK='mighty_log';
+function scrub(x){return String(x).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'[email]').replace(/\d[\d\s().-]{3,}\d/g,'#')}
+try{const _o=JSON.parse(localStorage.getItem(LOGK)||'[]');let _c=0;_o.forEach(e=>{if(e.type==='voice'&&e.q){e.q='';_c++}});if(_c)localStorage.setItem(LOGK,JSON.stringify(_o))}catch(e){}
+function logEv(type,q,id){try{const arr=JSON.parse(localStorage.getItem(LOGK)||'[]');arr.push({t:new Date().toISOString(),type,lang:LANG,q:scrub(q||''),id:id||''});if(arr.length>20000)arr.splice(0,arr.length-20000);localStorage.setItem(LOGK,JSON.stringify(arr))}catch(e){}}
+function readLog(){try{return JSON.parse(localStorage.getItem(LOGK)||'[]')}catch(e){return []}}
+function report(){
+  const day=new Date().toDateString(),all=readLog(),L=all.filter(e=>new Date(e.t).toDateString()===day);
+  const cnt=(arr,f)=>{const m={};arr.forEach(e=>{const k=f(e);if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const hrs=cnt(L,e=>String(new Date(e.t).getHours()).padStart(2,'0')+':00').sort();
+  const lines=['Today: '+L.length+' events   (whole log on iPad: '+all.length+')',
+    'By type: '+cnt(L,e=>e.type).map(([k,v])=>k+' '+v).join(', '),
+    'By hour: '+hrs.map(([k,v])=>k+' '+v).join(' | '),
+    '','Top topics (voice + buttons):',...cnt(L.filter(e=>e.type==='voice'||e.type==='chip'),e=>e.id||'?').slice(0,12).map(([k,v])=>'  '+v+'×  '+k),
+    '','Mighty could NOT answer: '+L.filter(e=>e.id==='fallback').length+' times (guest words are not saved — ask staff what guests asked)',
+    '','Spanish used: '+L.filter(e=>e.lang==='es').length+'   Photos: '+L.filter(e=>e.type==='photo').length+'   Touches: '+L.filter(e=>e.type==='touch').length,
+    'Last export: '+(store.get('lastExport','never'))];
+  $('report').textContent=lines.join('\n');
+}
+function exportLog(){
+  const L=readLog();if(!L.length){$('report').textContent='Log is empty.';return}
+  const esc=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const csv='time,type,lang,question,answer_topic\n'+L.map(e=>[e.t,e.type,e.lang,e.q,e.id].map(esc).join(',')).join('\n');
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');
+  a.href=url;a.download='mighty-log-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  store.set('lastExport',new Date().toLocaleString());
+  $('report').textContent='Exported '+L.length+' rows. Save the file to the USB drive (Files app). After it is saved, tap "Clear log on iPad".';
+}
+/* ---- touch the crab ---- */
+let touches=[],grumpyUntil=0;
+face.addEventListener('pointerdown',()=>{
+  if(!started||listening)return;
+  const n=Date.now();if(n<grumpyUntil)return;touches=touches.filter(x=>n-x<4000);touches.push(n);lastActive=n;wakeUp();
+  const k=touches.length,E=LANG==='es'&&T.es?T.es.touch:(T.touch||{});logEv('touch','',String(k));
+  if(k>=5){touches=[];grumpyUntil=n+3500;speak(pick('t_g'+LANG,E.grumpy||['Hey!']),0,'grumpy');return}
+  if(speaking){act('hop',600);return}
+  if(k>=3){speak(pick('t_w'+LANG,E.wow||['Whoa!']),0,'surprised');return}
+  speak(pick('t_t'+LANG,E.tickle||['Hehe!']),0,'laugh');act('hop',600);
+});
+/* ---- photo mode ---- */
+let photoT=[];
+function photoEnd(now){photoT.forEach(clearTimeout);photoT=[];$('photo').classList.remove('on');$('count').textContent='';$('flash').classList.remove('on')}
+function photoMode(){
+  if(!started)return;photoEnd();interacted=true;logEv('photo');
+  const P=LANG==='es'&&T.es?T.es.photo:(T.photo||{start:['Photo time! 3, 2, 1, say crab!'],end:['Looking good!']});
+  $('photo').classList.add('on');heard.textContent='';speak(pick('p_s'+LANG,P.start),0,'excited');
+  const at=(ms,f)=>photoT.push(setTimeout(f,ms));
+  at(1700,()=>$('count').textContent='3');at(2500,()=>$('count').textContent='2');at(3300,()=>$('count').textContent='1');
+  at(4100,()=>{$('count').textContent='';$('flash').classList.add('on');setTimeout(()=>$('flash').classList.remove('on'),120);setMood('love')});
+  at(7000,()=>speak(pick('p_e'+LANG,P.end),0,'happy'));at(11000,()=>photoEnd());
+}
+/* ---- staff stop ---- */
+let pauseUntil=0;
+function stopAll(){
+  if(synth)synth.cancel();stopAudio();speaking=false;
+  if(rec){try{rec.abort()}catch(_){}}rec=null;listening=false;idleLabel();audioMode('playback');
+  photoEnd();if(typeof orderClose==='function')orderClose();setMood('idle');['wave','hop','snapL','snapR'].forEach(c=>face.classList.remove(c));
+  pauseUntil=Date.now()+600000;show('(Paused by staff)');logEv('stop');
+}
+let taps2=[];$('corner2').addEventListener('pointerdown',()=>{const n=Date.now();taps2=taps2.filter(t=>n-t<1500);taps2.push(n);if(taps2.length>=3){taps2=[];stopAll()}});
+
+/* ---- ORDER (麦尼点餐 v1): build order -> name/phone -> review -> print ticket -> cashier ---- */
+const OK='mighty_orders';let cart=[],oStep='menu',oInfo={name:'',phone:'',optIn:false},oIdle=null,oDoneT=null;
+const money=n=>'$'+Number(n).toFixed(2);
+const OL=()=>LANG==='es'?{title:'Su orden',special:'Especial de hoy',combo:'Mighty Combo',sea:'Mariscos por libra',drinks:'Bebidas',add:'Agregar',next:'Siguiente',back:'Atrás',confirm:'Confirmar e imprimir',flavor:'Sabor',spice:'Picante',allergy:'⚠ Alguien en mi grupo tiene alergia a este platillo',qty:'Cantidad',name:'Su nombre',phone:'Su teléfono',market:'Precio del mercado',empty:'Toque algo para agregarlo.',edit:'Editar',total:'Total estimado',done:'Su número de orden',cancel:'Cancelar'}
+  :{title:'Your order',special:"Today's special",combo:'Mighty Combo',sea:'Seafood by the pound',drinks:'Drinks',add:'Add',next:'Next',back:'Back',confirm:'Confirm & print',flavor:'Flavor',spice:'Spice level',allergy:'⚠ Someone in my party has an allergy for this dish',qty:'Qty',name:'Your name',phone:'Your phone number',market:'Market price',empty:'Tap something to add it.',edit:'Edit',total:'Est. total',done:'Your order number',cancel:'Cancel'};
+function oSay(k){const S=(T.order&&T.order.say&&T.order.say[LANG==='es'?'es':'en'])||{};if(S[k])speak(S[k],0,k==='done'?'happy':'love')}
+function oKick(){clearTimeout(oIdle);oIdle=setTimeout(()=>orderClose(),120000)}
+function orderOpen(){if(!started||!T.order)return;interacted=true;cart=[];oInfo={name:'',phone:'',optIn:false};oStep='menu';$('order').hidden=false;logEv('order_start');oRender();oSay('start');oKick()}
+function orderClose(){clearTimeout(oIdle);clearTimeout(oDoneT);$('order').hidden=true;cart=[];oInfo={name:'',phone:'',optIn:false};$('oBody').innerHTML=''}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function btn(txt,cls,fn){const b=el('button','ob'+(cls?' '+cls:''),txt);b.addEventListener('click',fn);return b}
+function lineText(it){const L=OL();let t=it.qty+'× '+it.name+(it.size?' '+it.size:'');const o=[it.flavor,it.spice].filter(Boolean).join(', ');if(o)t+=' — '+o;return t}
+function linePrice(it){return it.price!=null?money(it.price*it.qty)+(it.market?'*':''):OL().market}
+function oRenderCart(){
+  const c=$('oCart');c.innerHTML='';const L=OL();
+  if(!cart.length){c.textContent=L.empty;return}
+  let tot=0,mk=false;cart.forEach((it,i)=>{const r=el('div');r.appendChild(el('span','',lineText(it)+(it.allergy?' ⚠':'')));const rt=el('span','',linePrice(it)+' ');if(oStep==='menu'){const x=el('button','','✕');x.addEventListener('click',()=>{cart.splice(i,1);oRenderCart()});rt.appendChild(x)}r.appendChild(rt);c.appendChild(r);if(it.price!=null)tot+=it.price*it.qty;if(it.market||it.price==null)mk=true});
+  const t=el('div');t.appendChild(el('b','',L.total+': '+money(tot)+(mk?' + *':'')));c.appendChild(t);
+}
+function oOptions(base){
+  const L=OL(),B=$('oBody');B.innerHTML='';const it=Object.assign({qty:1,flavor:'',spice:'',allergy:false},base);
+  B.appendChild(el('div','oSec',it.name+(it.size?' · '+it.size:'')));
+  const needSauce=it.kind!=='drink';
+  if(needSauce){
+    B.appendChild(el('div','oSec',L.flavor));const fr=el('div');T.order.flavors.forEach(f=>{const b=btn(f,'alt',()=>{it.flavor=f;if(f==='Butter Only')it.spice='';draw()});b.dataset.v=f;fr.appendChild(b);fr.appendChild(document.createTextNode(' '))});B.appendChild(fr);
+    B.appendChild(el('div','oSec',L.spice));const sr=el('div');T.order.spice.forEach(x=>{const b=btn(x,'alt',()=>{it.spice=x;draw()});b.dataset.v=x;sr.appendChild(b);sr.appendChild(document.createTextNode(' '))});B.appendChild(sr);
+    const al=btn(L.allergy,'alt',()=>{it.allergy=!it.allergy;draw()});al.style.marginTop='16px';al.style.width='100%';B.appendChild(al);
+    var draw=()=>{fr.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.v===it.flavor));sr.querySelectorAll('button').forEach(b=>{b.classList.toggle('sel',b.dataset.v===it.spice);b.disabled=it.flavor==='Butter Only'});al.classList.toggle('sel',it.allergy);addB.disabled=!it.flavor||(!it.spice&&it.flavor!=='Butter Only')};
+  }
+  const q=el('div','oRow');q.appendChild(el('span','nm',L.qty));const qv=el('b','',String(it.qty));const qd=el('div');qd.appendChild(btn('−','alt',()=>{if(it.qty>1)it.qty--;qv.textContent=it.qty}));qd.appendChild(qv);qd.appendChild(btn('+','alt',()=>{if(it.qty<20)it.qty++;qv.textContent=it.qty}));q.appendChild(qd);B.appendChild(q);
+  const row=el('div','oRow');row.appendChild(btn(L.back,'alt',()=>{oStep='menu';oRender()}));var addB=btn(L.add,'',()=>{cart.push(it);if(it.allergy)oSay('allergy');oStep='menu';oRender()});row.appendChild(addB);B.appendChild(row);
+  if(needSauce)draw();
+}
+function oMenu(){
+  const L=OL(),B=$('oBody'),es=LANG==='es',O=T.order,d=new Date().getDay();B.innerHTML='';
+  const sec=t=>B.appendChild(el('div','oSec',t));
+  const row=(nm,pr,btns)=>{const r=el('div','oRow');const l=el('div');l.appendChild(el('div','nm',nm));if(pr)l.appendChild(el('div','pr',pr));r.appendChild(l);const bx=el('div');btns.forEach(b=>{bx.appendChild(b);bx.appendChild(document.createTextNode(' '))});r.appendChild(bx);B.appendChild(r)};
+  sec(L.special);const sp=(es&&T.es?T.es.daily[d]:T.daily[d])||'';const spName=(es?'Especial del día':"Today's special");
+  row(sp.replace(/^our |^nuestro /,''),money(O.special[d]),[btn(L.add,'',()=>oOptions({kind:'special',id:'special'+d,name:spName,price:O.special[d]}))]);
+  sec(L.combo);row(es?O.combo.es:O.combo.en,money(O.combo.price),[btn(L.add,'',()=>oOptions({kind:'combo',id:O.combo.id,name:'Mighty Combo',price:O.combo.price}))]);
+  sec(L.sea);
+  O.seafood.forEach(f=>{const nm=es?f.es:f.en;
+    if(f.each){row(nm,money(f.each)+(es?' c/u':' each'),[btn(L.add,'',()=>oOptions({kind:'seafood',id:f.id,name:nm,price:f.each}))]);return}
+    const pr=f.lb?('1 lb '+money(f.lb)+(f.half?' · ½ lb '+money(f.half):''))+(f.market?' · '+L.market+'*':''):L.market;
+    const bs=[];if(!f.lbOnly)bs.push(btn('½ lb','',()=>oOptions({kind:'seafood',id:f.id,name:nm,size:'½ lb',price:f.half!=null?f.half:null,market:!!f.market})));
+    bs.push(btn('1 lb','',()=>oOptions({kind:'seafood',id:f.id,name:nm,size:'1 lb',price:f.lb!=null?f.lb:null,market:!!f.market})));row(nm,pr,bs)});
+  sec(L.drinks);O.drinks.list.forEach(x=>row(x,money(O.drinks.price),[btn(L.add,'',()=>{cart.push({kind:'drink',id:x,name:x,qty:1,price:O.drinks.price});oRenderCart()})]));
+}
+function oInfoForm(){
+  const L=OL(),B=$('oBody');B.innerHTML='';
+  B.appendChild(el('div','oSec',L.name));const n=el('input','oIn');n.value=oInfo.name;n.autocomplete='off';n.addEventListener('input',()=>{oInfo.name=n.value;oKick()});B.appendChild(n);
+  B.appendChild(el('div','oSec',L.phone));const ph=el('input','oIn');ph.type='tel';ph.inputMode='numeric';ph.value=oInfo.phone;ph.addEventListener('input',()=>{oInfo.phone=ph.value.replace(/\D/g,'').slice(0,10);ph.value=oInfo.phone;oKick()});B.appendChild(ph);
+  setTimeout(()=>n.focus(),300);
+}
+function ticketText(o){
+  const L=[],d=new Date(o.time);
+  L.push('The Mighty Crab Conway');L.push('Order #'+o.no+'   '+d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}));
+  L.push('Name: '+o.name);L.push('Phone: '+o.phone.replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2-$3'));if(o.lang==='es')L.push('Language: SPANISH');L.push('--------------------------------');
+  o.items.forEach(it=>{L.push(lineText(it)+'   '+(it.price!=null?money(it.price*it.qty)+(it.market?'*':''):'Market price'));if(it.allergy)L.push('   >>> ALLERGY – ASK GUEST <<<')});
+  L.push('--------------------------------');L.push('Est. total: '+money(o.est)+(o.market?'  (* market price)':''));L.push('Prices confirmed at cashier. Tax not included.');
+  if(o.items.some(i=>i.allergy))L.push('!! ALLERGY ON THIS ORDER – CONFIRM WITH GUEST !!');
+  return L.join('\n');
+}
+function ticketHTML(o,scr){const box=el('div','ticket');const w=el('b','warn',scr?'NOT PAID – NOT SENT TO KITCHEN\nSHOW THIS TO THE CASHIER':'NOT PAID – NOT SENT TO KITCHEN\nPLEASE BRING TO CASHIER');box.appendChild(w);box.appendChild(document.createTextNode(ticketText(o)));return box}
+
+/* ---- cashier alert via ntfy (no phone number is sent) ---- */
+const NTFY_DEFAULT='mightycrab-conway-orders-d3c2a99b0250';
+function ntfyTopic(){return (store.get('ntfyTopic','')||NTFY_DEFAULT).trim()}
+function alertText(o){const L=[];if(o.lang==='es')L.push('SPANISH speaker');
+  o.items.forEach(it=>{L.push('• '+lineText(it)+(it.price!=null?'  '+money(it.price*it.qty)+(it.market?'*':''):'  market price'));if(it.allergy)L.push('   ⚠ ALLERGY – ASK GUEST')});
+  L.push('Est. '+money(o.est)+' + tax'+(o.market?' (* market price)':''));L.push('Not paid. Enter in MenuSifu.');return L.join('\n')}
+async function ntfyPost(title,message,prio,tags){
+  const r=await fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:ntfyTopic(),title,message,priority:prio,tags})});
+  if(!r.ok)throw new Error('HTTP '+r.status);return true}
+async function sendAlert(o,tries=0){
+  const allergy=o.items.some(i=>i.allergy);
+  try{await ntfyPost('Mighty order #'+o.no+' – '+o.name,alertText(o),allergy?5:4,allergy?['crab','warning']:['crab']);markSent(o.no,true);logEv('alert','#'+o.no,'sent')}
+  catch(e){if(tries<3)setTimeout(()=>sendAlert(o,tries+1),3000*(tries+1));else{markSent(o.no,false);logEv('alert','#'+o.no,'FAILED')}}}
+function markSent(no,ok){try{const all=JSON.parse(localStorage.getItem(OK)||'[]');const today=new Date().toDateString();for(let i=all.length-1;i>=0;i--){if(all[i].no===no&&new Date(all[i].time).toDateString()===today){all[i].alert=ok;break}}localStorage.setItem(OK,JSON.stringify(all))}catch(e){}}
+function nextNo(){const today=new Date().toDateString();let c=store.get('ordno',{d:'',n:0});if(c.d!==today)c={d:today,n:0};c.n++;store.set('ordno',c);return c.n}
+function oReview(){
+  const B=$('oBody');B.innerHTML='';const est=cart.reduce((a,it)=>a+(it.price!=null?it.price*it.qty:0),0);
+  const o={no:'—',time:new Date().toISOString(),name:oInfo.name.trim(),phone:oInfo.phone,lang:LANG,items:cart,est,market:cart.some(i=>i.market||i.price==null)};
+  B.appendChild(ticketHTML(o));oSay('review');
+}
+function printTicket(o){
+  const mode=store.get('printer','none');if(mode!=='browser')return false;
+  try{const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(f);
+    const doc=f.contentWindow.document;doc.open();doc.write('<html><head><style>body{font:14px/1.3 monospace;margin:4mm;width:72mm}pre{white-space:pre-wrap;margin:0}.w{border:2px solid #000;text-align:center;font-weight:bold;padding:2mm;margin-bottom:2mm}</style></head><body><div class="w">NOT PAID – NOT SENT TO KITCHEN<br>PLEASE BRING TO CASHIER</div><pre></pre></body></html>');doc.close();
+    doc.querySelector('pre').textContent=ticketText(o);setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000)},300);return true}catch(e){vlog('print failed: '+e.message);return false}
+}
+function oConfirm(){
+  const est=cart.reduce((a,it)=>a+(it.price!=null?it.price*it.qty:0),0);
+  const o={no:nextNo(),time:new Date().toISOString(),name:oInfo.name.trim(),phone:oInfo.phone,lang:LANG,items:cart.slice(),est,market:cart.some(i=>i.market||i.price==null)};
+  try{const all=JSON.parse(localStorage.getItem(OK)||'[]');all.push(o);if(all.length>20000)all.splice(0,all.length-20000);localStorage.setItem(OK,JSON.stringify(all))}catch(e){}
+  logEv('order','#'+o.no,o.items.length+' items');const printed=printTicket(o);
+  sendAlert(o);
+  oStep='done';const B=$('oBody'),L=OL();B.innerHTML='';B.appendChild(el('div','oSec',L.done));B.appendChild(el('div','',null)).id='oNum';$('oNum').textContent='#'+o.no;
+  B.appendChild(el('div','oPhoto',LANG==='es'?'📸 Tómele una foto a esta pantalla y muéstresela al cajero.':'📸 Take a photo of this screen and show it to the cashier.'));
+  B.appendChild(ticketHTML(o,true));$('oCart').innerHTML='';$('oNext').textContent='OK';
+  oSay('done');clearTimeout(oDoneT);oDoneT=setTimeout(orderClose,60000);
+}
+function oRender(){
+  const L=OL();$('oTitle').textContent=L.title;$('oNext').disabled=false;
+  if(oStep==='menu'){oMenu();$('oNext').textContent=L.next;$('oNext').disabled=!cart.length}
+  else if(oStep==='info'){oInfoForm();$('oNext').textContent=L.next}
+  else if(oStep==='review'){oReview();$('oNext').textContent=L.confirm}
+  oRenderCart();
+}
+$('oNext').addEventListener('click',()=>{oKick();
+  if(oStep==='menu'){if(cart.length){oStep='info';oRender()}}
+  else if(oStep==='info'){if(!oInfo.name.trim()){alertField(LANG==='es'?'Escriba su nombre.':'Please type your name.');return}if(oInfo.phone.length!==10){alertField(LANG==='es'?'Escriba un teléfono de 10 dígitos.':'Please type a 10-digit phone number.');return}oStep='review';oRender()}
+  else if(oStep==='review')oConfirm();
+  else if(oStep==='done')orderClose();
+});
+function alertField(m){const B=$('oBody');let w=$('oWarn');if(!w){w=el('div','oSec');w.id='oWarn';w.style.color='#ff8a70';B.prepend(w)}w.textContent=m}
+$('oCancel').addEventListener('click',()=>{if(oStep==='review'||oStep==='info'){oStep=oStep==='review'?'info':'menu';oRender()}else orderClose()});
+$('order').addEventListener('pointerdown',oKick);
+function ordersToday(){const day=new Date().toDateString();let all=[];try{all=JSON.parse(localStorage.getItem(OK)||'[]')}catch(e){}return {all,today:all.filter(o=>new Date(o.time).toDateString()===day)}}
 
 /* ---- chips ---- */
 let started=false;
-function buildChips(){const box=$('chips');box.innerHTML='';T.chips.forEach(([label,q])=>{const b=document.createElement('button');b.className='chip';b.textContent=label;b.addEventListener('click',()=>{if(started)ask(q,label)});box.appendChild(b)})}
+function buildChips(){const box=$('chips');box.innerHTML='';const es=LANG==='es'&&T.es;(es?T.es.chips:T.chips).forEach(([label,q])=>{const b=document.createElement('button');b.className='chip';b.textContent=label;b.addEventListener('click',()=>{if(started)ask(q,label)});box.appendChild(b)});
+  if(T.order){const od=document.createElement('button');od.className='chip lang';od.textContent=es?'🦀 Ordenar':'🦀 Order here';od.addEventListener('click',orderOpen);box.appendChild(od)}
+  const ph=document.createElement('button');ph.className='chip';ph.textContent=es?'📸 Foto':'📸 Photo';ph.addEventListener('click',photoMode);box.appendChild(ph);
+  $('note').textContent=es?'Toque una pregunta arriba, o toque el botón y pregúnteme.':'Tap a question above, or tap the button and ask me.';if(!listening)idleLabel();
+  const lb=$('langBtn');lb.hidden=!T.es;lb.innerHTML=es?'🇺🇸 English<small>Tap to switch</small>':'🇲🇽 Español<small>Toque aquí</small>';}
 
-/* ---- listening ---- */
+/* ---- listening: tap to talk (hold also works) ---- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec=null,finalText='',listening=false,lastErr='';
-const VERR={'not-allowed':'My microphone is blocked. Staff: please allow the microphone for this page.','service-not-allowed':'Voice typing is turned off on this iPad. Staff: please turn on Dictation in Settings.','audio-capture':"I can't reach the microphone right now.",'network':'I need internet to understand voice. Please check the Wi-Fi.'};
+const STANDALONE=!!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+let rec=null,finalText='',listening=false,lastErr='',downAt=0,maxT=null,stopT=null;
+const VERR={'not-allowed':'My microphone is blocked. Staff: please allow the microphone for this page.','service-not-allowed':'Voice is turned off on this iPad. Staff: turn on Siri and Dictation in Settings, and open me in Safari.','audio-capture':"I can't reach the microphone right now.",'network':'I need internet to understand voice. Please check the Wi-Fi.'};
+function audioMode(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(_){}}
+function idleLabel(){talk.classList.remove('on');talk.textContent=LANG==='es'?'Toque para hablar':'Tap to talk'}
 function startListen(){
   interacted=true;
-  if(!SR){speak("Sorry, voice isn't available here. Tap one of the questions above!");vlog('no speech recognition in this browser');return}
-  if(synth)synth.cancel();mouthAnim(false);speaking=false;
-  finalText='';lastErr='';heard.textContent='Listening…';say.textContent='';
+  if(!SR){speak("Sorry, voice isn't available here. Tap one of the questions above!",0,'think');vlog('no speech recognition in this browser');return}
+  if(synth)synth.cancel();stopAudio();speaking=false;setMood('listen');
+  finalText='';lastErr='';heard.textContent=LANG==='es'?'Escuchando…':'Listening…';say.textContent='';
+  audioMode('play-and-record');
   try{
-    rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
-    rec.onresult=e=>{let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;finalText=s;heard.textContent='“'+s+'”'};
+    rec=new SR();rec.lang=LANG==='es'?'es-US':'en-US';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+    const me=rec;
+    rec.onresult=e=>{if(me!==rec)return;let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;finalText=s;heard.textContent='“'+s+'”'};
     rec.onerror=e=>{lastErr=e.error||'unknown';vlog('error '+lastErr)};
-    rec.onend=()=>{if(listening){listening=false;talk.classList.remove('on');talk.textContent='Hold to talk'}finish()};
-    rec.start();listening=true;talk.classList.add('on');talk.textContent='Listening… let go when done';vlog('listening started');
-  }catch(e){vlog('could not start: '+e.message);speak(pick('noHear',T.noHear))}
+    rec.onend=()=>{if(me!==rec)return;listening=false;idleLabel();finish()};
+    rec.start();listening=true;talk.classList.add('on');talk.textContent=LANG==='es'?'Escuchando… toque al terminar':'Listening… tap when done';vlog('listening started'+(STANDALONE?' (Home Screen app)':' (Safari)'));
+    clearTimeout(maxT);maxT=setTimeout(()=>{if(listening)stopListen()},9000);
+  }catch(e){vlog('could not start: '+e.message);rec=null;listening=false;idleLabel();audioMode('playback');speak(pick('noHear',T.noHear))}
 }
 function stopListen(){
-  if(!listening)return;listening=false;talk.classList.remove('on');talk.textContent='Hold to talk';
-  setTimeout(()=>{try{rec&&rec.stop()}catch(e){finish()}},350);
-  setTimeout(()=>{if(rec)finish()},2500);
+  if(!listening)return;listening=false;idleLabel();clearTimeout(maxT);
+  const r=rec;
+  setTimeout(()=>{try{r&&r.stop()}catch(e){finish()}},350);
+  clearTimeout(stopT);stopT=setTimeout(()=>{if(rec===r&&r)finish()},2500);
 }
 let finishing=false;
 function finish(){
   if(finishing)return;finishing=true;setTimeout(()=>finishing=false,800);
-  rec=null;const q=finalText.trim();
-  if(!q){heard.textContent='';speak(VERR[lastErr]||pick('noHear',T.noHear),400);if(!lastErr)vlog('heard nothing');return}
-  vlog('heard “'+q+'”');heard.textContent='“'+q+'”';speak(answer(q),400);
+  rec=null;clearTimeout(maxT);clearTimeout(stopT);audioMode('playback');
+  const q=finalText.trim();
+  if(!q){heard.textContent='';logEv('nohear','',lastErr);speak(VERR[lastErr]||(LANG==='es'&&T.es?pick('es_nh',T.es.noHear):pick('noHear',T.noHear)),900,'think');if(!lastErr)vlog('heard nothing');return}
+  heard.textContent='“'+q+'”';const a=answer(q);vlog('heard a question → topic '+lastId);logEv('voice','',lastId);speak(a,900,moodFor(lastId));
 }
-talk.addEventListener('pointerdown',e=>{e.preventDefault();try{talk.setPointerCapture(e.pointerId)}catch(_){}startListen()});
-['pointerup','pointercancel'].forEach(ev=>talk.addEventListener(ev,stopListen));
+/* one tap = start (stops by itself after you finish talking); tap again = stop now; holding and letting go also stops */
+talk.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  if(listening){stopListen();downAt=0;return}
+  if(rec)return;            /* still finishing the last one */
+  downAt=Date.now();startListen();
+});
+talk.addEventListener('pointerup',e=>{e.preventDefault();if(downAt&&listening&&Date.now()-downAt>700)stopListen();downAt=0});
+['touchstart','touchend','touchmove'].forEach(ev=>talk.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 talk.addEventListener('contextmenu',e=>e.preventDefault());
+if(STANDALONE)setTimeout(()=>vlog('Note: running as Home Screen app — if voice fails, open the page in Safari instead'),1500);
 
 /* ---- sensor: greet, then follow up once if the guest stays ---- */
 const cam=$('cam'),cv=document.createElement('canvas');cv.width=64;cv.height=48;
@@ -253,25 +654,28 @@ function tick(){
   cx.drawImage(cam,0,0,64,48);const d=cx.getImageData(0,0,64,48).data;
   const g=new Uint8Array(64*48);for(let i=0;i<g.length;i++)g[i]=(d[i*4]+d[i*4+1]+d[i*4+2])/3;
   if(prev){
-    let ch=0;for(let i=0;i<g.length;i++)if(Math.abs(g[i]-prev[i])>25)ch++;
+    let ch=0,sx=0;for(let i=0;i<g.length;i++)if(Math.abs(g[i]-prev[i])>25){ch++;sx+=i%64}
+    if(ch>40){guestX=Math.max(-1,Math.min(1,-((sx/ch)/32-1)*1.3));guestAt=Date.now()}
     const pct=ch/g.length*100;$('lvl').style.width=Math.min(100,pct*4)+'%';
     const now=Date.now();
-    if(pct>12-cfg.sens){hits++;lastMotion=now}else hits=0;
+    if(pct>12-cfg.sens){hits++;lastMotion=now;wakeUp()}else hits=0;
     const busy=speaking||listening||(now-lastActive<8000);
-    if(cfg.on&&hits>=3&&!busy&&now-lastGreet>cfg.cool*1000){greet();hits=0}
+    if(cfg.on&&now>pauseUntil&&hits>=3&&!busy&&now-lastGreet>cfg.cool*1000){greet();hits=0}
     // follow-up: guest still around 20s after greeting and hasn't asked anything
-    if(cfg.on&&!followed&&!interacted&&!busy&&now-lastGreet>20000&&now-lastGreet<40000&&now-lastMotion<3000){followed=true;speak(pick('follow',T.followUps));if(/say yes/i.test(say.textContent))pendingOffer='today'}
+    if(cfg.on&&now>pauseUntil&&LANG==='en'&&!followed&&!interacted&&!busy&&now-lastGreet>20000&&now-lastGreet<40000&&now-lastMotion<3000){followed=true;speak(pick('follow',T.followUps),0,'wink');if(/say yes/i.test(say.textContent))pendingOffer='today'}
   }
   prev=g;
 }
 function greetSlot(){const h=new Date().getHours();if(isLunch())return'lunch';if(h<11)return'morning';if(h<17)return'afternoon';return'evening'}
 function greet(){
-  lastGreet=Date.now();interacted=false;followed=false;wave();heard.textContent='';
+  lastGreet=Date.now();interacted=false;followed=false;wave();act('hop',600);heard.textContent='';
+  logEv('greet');
+  if(LANG==='es'&&T.es){speak(pick('es_hi',T.es.hello),0,'happy');return}
   const G=T.greetings||{};let slot=greetSlot();
   if(new Date().getMonth()===11&&G.seasonal&&Math.random()<0.35)slot='seasonal';
   const arr=G[slot]||G.evening||['Hi!'];
   pendingOffer=(T.greetOffer&&T.greetOffer[slot])||(slot==='seasonal'?'today':null);
-  speak(pick('g_'+slot,arr));
+  speak(pick('g_'+slot,arr),0,slot==='seasonal'?'excited':'happy');
 }
 
 /* ---- keep screen awake ---- */
@@ -281,18 +685,28 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ---- start ---- */
 $('go').addEventListener('click',()=>{
   if(synth){const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u)}
-  $('start').hidden=true;talk.disabled=false;started=true;wake();startCam();
-  setTimeout(()=>{wave();speak("Hi! I'm Mighty. I'm ready to say hello!")},400);
+  $('start').hidden=true;talk.disabled=false;started=true;audioMode('playback');audioInit();wake();startCam();
+  setTimeout(()=>{wave();speak("Hi! I'm Mighty. I'm ready to say hello!",0,'happy')},1200);
 });
 
 /* ---- staff panel ---- */
 let taps=[];$('corner').addEventListener('pointerdown',()=>{const n=Date.now();taps=taps.filter(t=>n-t<2000);taps.push(n);if(taps.length>=5){taps=[];$('panel').hidden=false}});
 $('close').addEventListener('click',()=>$('panel').hidden=true);
 function bind(id,key,fmt){const el=$(id),lab=$(id+'V');el.value=cfg[key];const sh=()=>{lab.textContent=fmt(cfg[key])};sh();el.addEventListener('input',()=>{cfg[key]=Number(el.value);store.set(key,cfg[key]);sh()})}
-bind('sens','sens',v=>v+' / 10');bind('cool','cool',v=>v+' sec');bind('vol','vol',v=>Math.round(v*100)+'%');bind('rate','rate',v=>v.toFixed(2)+'x');
+bind('sens','sens',v=>v+' / 10');bind('cool','cool',v=>v+' sec');bind('vol','vol',v=>Math.round(v*100)+'%');$('vol').addEventListener('input',setGain);bind('rate','rate',v=>v.toFixed(2)+'x');
 $('sOn').checked=cfg.on;$('sOn').addEventListener('change',e=>{cfg.on=e.target.checked;store.set('on',cfg.on)});
 $('voice').addEventListener('change',e=>{cfg.voice=e.target.value;store.set('voice',cfg.voice)});
+window.mightyState=()=>({lastId,mood,LANG,paused:pauseUntil>Date.now(),speaking,cart:cart.length,oStep});
 $('tGreet').addEventListener('click',greet);
+$('tPhoto').addEventListener('click',()=>{$('panel').hidden=true;photoMode()});
+$('bStop').addEventListener('click',()=>{stopAll();$('panel').hidden=true});
+$('bResume').addEventListener('click',()=>{pauseUntil=0;show('Greetings are back on.')});
+$('printer').value=store.get('printer','none');$('printer').addEventListener('change',e=>store.set('printer',e.target.value));
+$('bOrders').addEventListener('click',()=>{const {today}=ordersToday();$('report').textContent=today.length?today.map(o=>'#'+o.no+'  '+new Date(o.time).toLocaleTimeString()+'  '+o.name+'  '+o.phone+'\n'+o.items.map(i=>'   '+lineText(i)+(i.allergy?'  [ALLERGY]':'')).join('\n')).join('\n\n'):'No orders today.'});
+$('bOrdExport').addEventListener('click',()=>{const {all}=ordersToday();if(!all.length){$('report').textContent='No orders saved.';return}const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv='order_no,time,name,phone,lang,item,size,qty,flavor,spice,allergy,unit_price,market\n'+all.flatMap(o=>o.items.map(i=>[o.no,o.time,o.name,o.phone,o.lang,i.name,i.size||'',i.qty,i.flavor||'',i.spice||'',i.allergy?'YES':'',i.price!=null?i.price:'',i.market?'yes':''].map(q).join(','))).join('\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download='mighty-orders-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();$('report').textContent='Exported '+all.length+' orders. Save the file to the USB drive.'});
+$('langBtn').addEventListener('click',()=>{if(started)setLang(LANG==='es'?'en':'es')});$('ntfyTopic').value=ntfyTopic();$('ntfyTopic').addEventListener('change',e=>store.set('ntfyTopic',e.target.value.trim()));$('bNtfyTest').addEventListener('click',async()=>{$('report').textContent='Sending test…';try{await ntfyPost('Mighty test alert','If you see this, cashier alerts work.',3,['crab']);$('report').textContent='Test sent to '+ntfyTopic()+'. Check the cashier phone.'}catch(e){$('report').textContent='Test FAILED: '+e.message+' (check Wi-Fi)'}});$('bReport').addEventListener('click',report);$('bExport').addEventListener('click',exportLog);
+$('bClear').addEventListener('click',()=>{if(confirm('Clear the guest log on this iPad? Export it to the drive first.')){localStorage.removeItem(LOGK);$('report').textContent='Log cleared.'}});
+$('tFaces').addEventListener('click',()=>{$('panel').hidden=true;const L=['happy','laugh','love','wink','surprised','think','sleepy','excited'];L.forEach((m,i)=>setTimeout(()=>{setMood(m,1400);show('Face: '+m)},i*1600));setTimeout(()=>setMood('idle'),L.length*1600)});
 $('tSpeak').addEventListener('click',()=>speak('Welcome in!'));
 $('tSpecial').addEventListener('click',()=>ask("today's special"));
 $('tAsk').addEventListener('click',()=>{const q=$('ask').value.trim();if(q)ask(q)});

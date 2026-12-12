@@ -1,5 +1,5 @@
 {
- "version": "3.16 (2026-12-11)",
+ "version": "3.40 (2026-12-11)",
  "priceNote": " Prices can change, so your server has the final word.",
  "specialNote": "Every daily special comes with 1 corn and 3 potatoes. No substitutions, but you can swap corn and potatoes: 1 corn for 2 potatoes.",
  "daily": {
@@ -18,7 +18,7 @@
   "Ooh, that one's beyond my little claws! Please ask anyone on our team."
  ],
  "noHear": [
-  "I didn't catch that. Hold the button while you talk, then let go — or tap one of the questions above."
+  "I didn't catch that. Tap the button, then talk — or tap one of the questions above."
  ],
  "yes": [
   "Awesome! What would you like to know?"
@@ -82,8 +82,8 @@
    "lunch"
   ],
   [
-   "Kids menu",
-   "kids"
+   "Drinks & bar",
+   "bar"
   ],
   [
    "Tell me a joke",
@@ -508,12 +508,12 @@
   {
    "id": "kingcrab",
    "cat": "菜单",
-   "zh": "帝王蟹：只按一磅卖，现价 $80/磅，一磅只有约 2 根腿；提醒客人，推荐雪蟹",
+   "zh": "帝王蟹：只按一磅卖，现价 $85/磅，一磅只有约 2 根腿；提醒客人，推荐雪蟹",
    "k": [
     "king crab"
    ],
    "r": [
-    "Heads up: king crab is sold by the pound, and right now it's $80 a pound — that's only about 2 big legs. If you want lots of crab to crack, our snow crab is our best seller and a great value! Market prices can change, so your server can confirm today's price."
+    "Heads up: king crab is sold by the pound, and right now it's $85 a pound — that's only about 2 big legs. If you want lots of crab to crack, our snow crab is our best seller and a great value! Market prices can change, so your server can confirm today's price."
    ],
    "np": 1
   },
@@ -562,7 +562,7 @@
     "crab"
    ],
    "r": [
-    "We've got lots of crab! Snow crab is our best seller: $38 a pound or $20 for half. We also have Dungeness crab for $38 a pound, king crab at $80 a pound, which is only about 2 legs, blue crab, and crab cakes. Not sure? Go snow crab!"
+    "We've got lots of crab! Snow crab is our best seller: $38 a pound or $20 for half. We also have Dungeness crab for $38 a pound, king crab at $85 a pound, which is only about 2 legs, blue crab, and crab cakes. Not sure? Go snow crab!"
    ]
   },
   {
@@ -941,7 +941,7 @@
     "happy hour"
    ],
    "r": [
-    "We have a full liquor bar with daily specials: bottled beer, draft beer, spirits and wine. Please ask your server for details!"
+    "We have a full liquor bar with daily drink specials: bottled beer, draft beer, spirits and wine — your server can tell you today's specials! Not drinking? Soft drinks are $2.95, and we have sweet tea and unsweet tea."
    ],
    "np": 1
   },
@@ -1445,7 +1445,7 @@
     "the time"
    ],
    "r": [
-    "It's {time} right now. Perfect time for seafood!"
+    "My claws can't wear a watch, but there's a clock on your phone! Either way, it's always a perfect time for seafood."
    ],
    "np": 1
   },
@@ -2144,5 +2144,471 @@
    ],
    "np": 1
   }
- ]
+ ],
+ "touch": {
+  "tickle": [
+   "Hehe, that tickles!",
+   "Claw five! Nice to meet you!",
+   "Ooh, a shell rub! I like that."
+  ],
+  "wow": [
+   "Whoa, that's a lot of tapping!",
+   "Okay, okay, I'm awake!"
+  ],
+  "grumpy": [
+   "Hey! My shell is ticklish, not a drum!",
+   "Pinch alert! Just kidding, but please be gentle!"
+  ]
+ },
+ "photo": {
+  "start": [
+   "Photo time! Get ready... 3, 2, 1, say crab!"
+  ],
+  "end": [
+   "Looking good! Share your photo with hashtag Mighty Crab Conway!"
+  ]
+ },
+ "order": {
+  "note": "Prices from the menu; market-price items say so. Cashier confirms all prices.",
+  "flavors": [
+   "Cajun",
+   "Lemon Pepper",
+   "Garlic Butter",
+   "Butter Only",
+   "Mighty Special",
+   "Hawaii",
+   "Cajun + Lemon Pepper",
+   "Cajun + Garlic Butter",
+   "Lemon Pepper + Garlic Butter"
+  ],
+  "spice": [
+   "Non-spicy",
+   "Mild",
+   "Medium",
+   "Hot",
+   "Extra Hot"
+  ],
+  "seafood": [
+   {
+    "id": "snowcrab",
+    "en": "Snow crab",
+    "es": "Cangrejo de nieve",
+    "lb": 38,
+    "half": 20,
+    "market": true
+   },
+   {
+    "id": "shrimp",
+    "en": "Headless shrimp",
+    "es": "Camarón sin cabeza",
+    "lb": 20,
+    "half": 11
+   },
+   {
+    "id": "headon",
+    "en": "Head-on shrimp",
+    "es": "Camarón con cabeza",
+    "lb": 17,
+    "half": 9
+   },
+   {
+    "id": "crawfish",
+    "en": "Crawfish",
+    "es": "Crawfish",
+    "lb": 13,
+    "half": 7,
+    "market": true
+   },
+   {
+    "id": "clams",
+    "en": "Clams",
+    "es": "Almejas",
+    "lb": 15,
+    "half": 8
+   },
+   {
+    "id": "blackmussel",
+    "en": "Black mussels",
+    "es": "Mejillones negros",
+    "market": true
+   },
+   {
+    "id": "greenmussel",
+    "en": "Green mussels",
+    "es": "Mejillones verdes",
+    "market": true
+   },
+   {
+    "id": "calamari",
+    "en": "Calamari",
+    "es": "Calamar",
+    "lb": 17,
+    "half": 9
+   },
+   {
+    "id": "sausage",
+    "en": "Sausage",
+    "es": "Salchicha",
+    "lb": 13,
+    "half": 7
+   },
+   {
+    "id": "bluecrab",
+    "en": "Blue crab",
+    "es": "Jaiba azul",
+    "lb": 21,
+    "half": 11,
+    "market": true
+   },
+   {
+    "id": "dungeness",
+    "en": "Dungeness crab",
+    "es": "Cangrejo Dungeness",
+    "lb": 38,
+    "lbOnly": true,
+    "market": true
+   },
+   {
+    "id": "kingcrab",
+    "en": "King crab",
+    "es": "Cangrejo real",
+    "lb": 85,
+    "lbOnly": true,
+    "market": true
+   },
+   {
+    "id": "lobster",
+    "en": "Lobster tail",
+    "es": "Cola de langosta",
+    "each": 19
+   }
+  ],
+  "combo": {
+   "id": "mightycombo",
+   "en": "Mighty Combo (½ lb shrimp, ½ lb snow crab, ½ lb sausage)",
+   "es": "Mighty Combo (½ lb camarón, ½ lb cangrejo de nieve, ½ lb salchicha)",
+   "price": 32.99
+  },
+  "special": {
+   "0": 41.99,
+   "1": 32.99,
+   "2": 32.99,
+   "3": 34.99,
+   "4": 39.99,
+   "5": 41.99,
+   "6": 41.99
+  },
+  "drinks": {
+   "price": 2.95,
+   "list": [
+    "Coke",
+    "Diet Coke",
+    "Coke Zero",
+    "Sprite",
+    "Dr Pepper",
+    "Fanta",
+    "Sweet tea",
+    "Unsweet tea"
+   ]
+  },
+  "say": {
+   "en": {
+    "start": "Let's build your order! Tap what you'd like.",
+    "review": "Please check your order on the screen. Is everything right?",
+    "done": "All set! Please take a photo of your order, then show it to the cashier to pay. Thank you!",
+    "allergy": "If anyone has a food allergy, please tell our cashier."
+   },
+   "es": {
+    "start": "¡Vamos a armar su orden! Toque lo que le gustaría.",
+    "review": "Por favor revise su orden en la pantalla. ¿Todo está bien?",
+    "done": "¡Listo! Tómele una foto a su orden y muéstresela al cajero para pagar. ¡Gracias!",
+    "allergy": "Si alguien tiene alergia a algún alimento, por favor avísele a nuestro cajero."
+   }
+  }
+ },
+ "es": {
+  "review": "待真人审核（Spanish text pending human review）",
+  "daily": {
+   "1": "nuestro especial del lunes: $32.99 por media libra de mejillones negros, media libra de camarón sin cabeza y media libra de cangrejo de nieve",
+   "2": "nuestro especial del martes: $32.99 por media libra de crawfish, media libra de camarón sin cabeza y media libra de cangrejo de nieve",
+   "3": "nuestro especial del miércoles: $34.99 por una libra de camarón sin cabeza más media libra de cangrejo de nieve",
+   "4": "nuestro especial del jueves: $39.99 por una libra de cangrejo de nieve más media libra de camarón sin cabeza",
+   "5": "nuestro especial de fin de semana: $41.99 por una cola de langosta, media libra de camarón sin cabeza y media libra de cangrejo de nieve",
+   "6": "nuestro especial de fin de semana: $41.99 por una cola de langosta, media libra de camarón sin cabeza y media libra de cangrejo de nieve",
+   "0": "nuestro especial de fin de semana: $41.99 por una cola de langosta, media libra de camarón sin cabeza y media libra de cangrejo de nieve"
+  },
+  "specialNote": "Cada especial del día incluye 1 elote y 3 papas. No se aceptan cambios, pero puede cambiar elote por papas: 1 elote por 2 papas.",
+  "lunchNote": " ¡También es hora del almuerzo! Los especiales de almuerzo son de lunes a viernes, de 11 a 3.",
+  "priceNote": " Los precios pueden cambiar; su mesero tiene la última palabra.",
+  "fallback": [
+   "Uy, todavía estoy aprendiendo español y no sé esa respuesta. Por favor pregunte a nuestro personal."
+  ],
+  "noHear": [
+   "No le entendí. Toque el botón y hable otra vez, o toque una pregunta de arriba."
+  ],
+  "hello": [
+   "¡Hola! Soy Mighty, el cangrejo de The Mighty Crab. Pregúnteme por el especial de hoy, los sabores o el nivel de picante."
+  ],
+  "touch": {
+   "tickle": [
+    "¡Jeje, me hace cosquillas!"
+   ],
+   "wow": [
+    "¡Uy, cuántos toquecitos!"
+   ],
+   "grumpy": [
+    "¡Oye! ¡Mi caparazón no es un tambor!"
+   ]
+  },
+  "photo": {
+   "start": [
+    "¡Hora de la foto! Prepárense... 3, 2, 1, ¡digan cangrejo!"
+   ],
+   "end": [
+    "¡Se ven muy bien! Compartan su foto con el hashtag Mighty Crab Conway."
+   ]
+  },
+  "chips": [
+   [
+    "Especial de hoy",
+    "especial"
+   ],
+   [
+    "¿Qué recomiendas?",
+    "recomienda"
+   ],
+   [
+    "Cómo ordenar",
+    "como ordenar"
+   ],
+   [
+    "Sabores",
+    "sabores"
+   ],
+   [
+    "Picante",
+    "picante"
+   ],
+   [
+    "Almuerzo",
+    "almuerzo"
+   ],
+   [
+    "Bebidas",
+    "bebidas"
+   ]
+  ],
+  "intents": [
+   {
+    "id": "allergy",
+    "cat": "安全",
+    "k": [
+     "alergi*",
+     "alergic*"
+    ],
+    "r": [
+     "¡Buena pregunta! Para cualquier alergia, por favor hable con nuestro personal; ellos lo revisan con la cocina. Su seguridad es primero."
+    ]
+   },
+   {
+    "id": "staff",
+    "cat": "安全",
+    "k": [
+     "mesero",
+     "mesera",
+     "personal",
+     "gerente",
+     "ayuda",
+     "encargado",
+     "queja"
+    ],
+    "r": [
+     "¡Claro! Alguien de nuestro personal vendrá enseguida; puede hacerle una seña."
+    ]
+   },
+   {
+    "id": "combo",
+    "k": [
+     "combo",
+     "mighty combo"
+    ],
+    "r": [
+     "El Mighty Combo cuesta $32.99 todos los días: media libra de camarón sin cabeza, media libra de patas de cangrejo de nieve y media libra de salchicha, con 1 elote y 3 papas. ¡Es mi favorito!"
+    ]
+   },
+   {
+    "id": "today",
+    "k": [
+     "especial",
+     "oferta",
+     "promocion",
+     "hoy",
+     "descuento"
+    ],
+    "r": [
+     "{today}"
+    ]
+   },
+   {
+    "id": "recommend",
+    "k": [
+     "recomiend*",
+     "recomienda*",
+     "bueno",
+     "mejor",
+     "favorito",
+     "sugier*"
+    ],
+    "r": [
+     "Lo más vendido es el cangrejo de nieve, y mi favorito es el Mighty Combo: $32.99 por media libra de camarón sin cabeza, cangrejo de nieve y salchicha. ¡Pruébelo con el sabor Mighty Special! Hoy también tenemos {daily}."
+    ]
+   },
+   {
+    "id": "howtoorder",
+    "k": [
+     "como ordenar",
+     "como funciona",
+     "ordenar",
+     "pedir",
+     "menu"
+    ],
+    "r": [
+     "¡Así funciona! Paso 1: escoja sus mariscos por libra; vienen con elote y papas. Paso 2: escoja su sabor, como Cajún o mantequilla con ajo. Paso 3: escoja su nivel de picante, desde nada picante hasta extra picante."
+    ]
+   },
+   {
+    "id": "flavor",
+    "k": [
+     "sabor*",
+     "salsa*",
+     "cajun",
+     "ajo",
+     "limon",
+     "hawaii"
+    ],
+    "r": [
+     "Los sabores son: Cajún, limón con pimienta, mantequilla con ajo, o solo mantequilla, que es margarina derretida. Puede mezclar dos de Cajún, limón con pimienta y mantequilla con ajo. ¿Los tres juntos? ¡Ese es nuestro Mighty Special! También hay Hawaii, dulce y cremoso, que no se mezcla con otros."
+    ]
+   },
+   {
+    "id": "spicy",
+    "k": [
+     "picante",
+     "pica",
+     "picoso",
+     "chile",
+     "enchilado"
+    ],
+    "r": [
+     "Los niveles de picante son: nada picante, suave, medio, picante y extra picante. Escoja solo uno. Solo mantequilla no lleva picante. ¿Primera vez? Suave o medio es buena opción."
+    ]
+   },
+   {
+    "id": "lunch",
+    "k": [
+     "almuerzo",
+     "lunch",
+     "comida del dia"
+    ],
+    "r": [
+     "Los especiales de almuerzo son de lunes a viernes, de 11 de la mañana a 3 de la tarde, excepto días festivos. Los mariscos hervidos son porciones de media libra con elote y papas: camarón con cabeza $12, camarón sin cabeza $14, almejas o mejillones $10. Las canastas fritas cuestan de $10 a $12."
+    ]
+   },
+   {
+    "id": "drinks",
+    "k": [
+     "bebida*",
+     "refresco*",
+     "soda",
+     "te dulce",
+     "te helado",
+     "agua",
+     "tomar",
+     "cerveza",
+     "vino"
+    ],
+    "r": [
+     "Los refrescos cuestan $2.95: Coca-Cola, Coca-Cola de dieta, Coca-Cola Zero, Sprite, Dr Pepper y Fanta. También tenemos té dulce y té sin azúcar. Para cerveza, vino y bebidas del bar, pregunte a su mesero."
+    ]
+   },
+   {
+    "id": "restroom",
+    "k": [
+     "bano*",
+     "sanitario*",
+     "restroom"
+    ],
+    "r": [
+     "Nuestro personal le indica dónde está el baño; pregunte a cualquiera del equipo."
+    ]
+   },
+   {
+    "id": "price",
+    "k": [
+     "precio*",
+     "cuanto cuesta",
+     "cuanto",
+     "costo",
+     "cuesta"
+    ],
+    "r": [
+     "Los precios están en el menú, y su mesero le puede confirmar el precio de hoy."
+    ]
+   },
+   {
+    "id": "birthday",
+    "k": [
+     "cumpleanos",
+     "cumple"
+    ],
+    "r": [
+     "¡Feliz cumpleaños! Avísele a su mesero para que lo celebremos."
+    ]
+   },
+   {
+    "id": "joke",
+    "k": [
+     "chiste*",
+     "broma*"
+    ],
+    "r": [
+     "¿Qué le dijo un pez a otro pez? ¡Nada!"
+    ]
+   },
+   {
+    "id": "thanks",
+    "k": [
+     "gracias"
+    ],
+    "r": [
+     "¡De nada! ¡Buen provecho!"
+    ]
+   },
+   {
+    "id": "bye",
+    "k": [
+     "adios",
+     "nos vemos",
+     "chao",
+     "bye"
+    ],
+    "r": [
+     "¡Adiós! ¡Vuelva pronto!"
+    ]
+   },
+   {
+    "id": "hello",
+    "k": [
+     "hola",
+     "buenas",
+     "buenos dias",
+     "buenas tardes",
+     "buenas noches"
+    ],
+    "r": [
+     "¡Hola! Pregúnteme por el especial de hoy, los sabores o el nivel de picante."
+    ]
+   }
+  ]
+ }
 }
