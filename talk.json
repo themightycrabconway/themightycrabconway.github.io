@@ -2285,8 +2285,9 @@
   ],
   "combo": {
    "id": "mightycombo",
-   "en": "Mighty Combo (½ lb shrimp, ½ lb snow crab, ½ lb sausage)",
-   "es": "Mighty Combo (½ lb camarón, ½ lb cangrejo de nieve, ½ lb salchicha)",
+   "code": "COMBO",
+   "en": "Mighty Combo",
+   "desc": "½ lb headless shrimp · ½ lb snow crab legs · ½ lb sausage",
    "price": 32.99
   },
   "special": {
@@ -2324,7 +2325,1042 @@
     "done": "¡Listo! Tómele una foto a su orden y muéstresela al cajero para pagar. ¡Gracias!",
     "allergy": "Si alguien tiene alergia a algún alimento, por favor avísele a nuestro cajero."
    }
-  }
+  },
+  "categories": [
+   {
+    "id": "special",
+    "en": "Today's Special",
+    "es": "Especial de hoy",
+    "items": []
+   },
+   {
+    "id": "M",
+    "en": "By the Pound · 1 lb",
+    "es": "Por libra · 1 lb",
+    "note": "Comes with corn & potato",
+    "note_es": "Incluye elote y papa",
+    "items": [
+     {
+      "code": "M1",
+      "en": "Shrimp, Imported (No Head)",
+      "kind": "boil",
+      "price": 20
+     },
+     {
+      "code": "M2",
+      "en": "Snow Crab Legs",
+      "kind": "boil",
+      "market": true
+     },
+     {
+      "code": "M3",
+      "en": "Crawfish",
+      "kind": "boil",
+      "market": true
+     },
+     {
+      "code": "M4",
+      "en": "Shrimp, Imported (Head On)",
+      "kind": "boil",
+      "price": 17
+     },
+     {
+      "code": "M5",
+      "en": "Clams",
+      "kind": "boil",
+      "price": 15
+     },
+     {
+      "code": "M6",
+      "en": "Green Mussel",
+      "kind": "boil",
+      "price": 16
+     },
+     {
+      "code": "M7",
+      "en": "Black Mussel",
+      "kind": "boil",
+      "price": 15
+     },
+     {
+      "code": "M8",
+      "en": "Calamari",
+      "kind": "boil",
+      "price": 17
+     },
+     {
+      "code": "M9",
+      "en": "King Crab Legs",
+      "kind": "boil",
+      "market": true,
+      "note": "About 2 legs per lb"
+     },
+     {
+      "code": "M10",
+      "en": "Dungeness Crab",
+      "kind": "boil",
+      "price": 38
+     },
+     {
+      "code": "M11",
+      "en": "Blue Crab (seasonal) 4 pcs",
+      "kind": "boil",
+      "price": 21
+     },
+     {
+      "code": "M12",
+      "en": "Scallop 14 pcs",
+      "kind": "boil",
+      "price": 35
+     },
+     {
+      "code": "M13",
+      "en": "Sausage",
+      "kind": "boil",
+      "price": 13
+     }
+    ]
+   },
+   {
+    "id": "C",
+    "en": "Make Your Own Combo · ½ lb",
+    "es": "Arme su combo · ½ lb",
+    "note": "Order 2 or more to get corn & potato",
+    "note_es": "Pida 2 o más para recibir elote y papa",
+    "items": [
+     {
+      "code": "C1",
+      "en": "Shrimp, Imported (No Head)",
+      "kind": "boil",
+      "price": 11
+     },
+     {
+      "code": "C2",
+      "en": "Snow Crab Legs",
+      "kind": "boil",
+      "market": true
+     },
+     {
+      "code": "C3",
+      "en": "Crawfish",
+      "kind": "boil",
+      "market": true
+     },
+     {
+      "code": "C4",
+      "en": "Shrimp, Imported (Head On)",
+      "kind": "boil",
+      "price": 9
+     },
+     {
+      "code": "C5",
+      "en": "Clams",
+      "kind": "boil",
+      "price": 8
+     },
+     {
+      "code": "C6",
+      "en": "Green Mussel",
+      "kind": "boil",
+      "price": 8
+     },
+     {
+      "code": "C7",
+      "en": "Black Mussel",
+      "kind": "boil",
+      "price": 8
+     },
+     {
+      "code": "C8",
+      "en": "Calamari",
+      "kind": "boil",
+      "price": 9
+     },
+     {
+      "code": "C9",
+      "en": "Blue Crab (seasonal) 2 pcs",
+      "kind": "boil",
+      "price": 11
+     },
+     {
+      "code": "C10",
+      "en": "Sausage",
+      "kind": "boil",
+      "price": 7
+     },
+     {
+      "code": "C11",
+      "en": "Lobster Tail",
+      "kind": "boil",
+      "price": 19,
+      "sizes": [
+       {
+        "label": "1 tail (6oz)",
+        "price": 19
+       },
+       {
+        "label": "2 tails (12oz)",
+        "price": 37
+       }
+      ]
+     },
+     {
+      "code": "C12",
+      "en": "Scallop 7 pcs",
+      "kind": "boil",
+      "price": 18
+     }
+    ]
+   },
+   {
+    "id": "B",
+    "en": "Add-ons (no sauce)",
+    "es": "Extras (sin salsa)",
+    "note": "Add-ons come without sauce. Extra sauce is sold on the side.",
+    "note_es": "Los extras no llevan salsa. La salsa extra se vende aparte.",
+    "items": [
+     {
+      "code": "B1",
+      "en": "Corn on the Cob (3)",
+      "kind": "plain",
+      "price": 4
+     },
+     {
+      "code": "B2",
+      "en": "Potato (3)",
+      "kind": "plain",
+      "price": 3
+     },
+     {
+      "code": "B3",
+      "en": "Boiled Eggs (2)",
+      "kind": "plain",
+      "price": 4
+     },
+     {
+      "code": "B4",
+      "en": "Zucchini",
+      "kind": "plain",
+      "price": 4
+     },
+     {
+      "code": "B5",
+      "en": "Mushroom",
+      "kind": "plain",
+      "price": 4
+     },
+     {
+      "code": "B6",
+      "en": "Broccoli",
+      "kind": "plain",
+      "price": 4
+     },
+     {
+      "code": "B7",
+      "en": "Noodle",
+      "kind": "plain",
+      "price": 4
+     },
+     {
+      "code": "",
+      "en": "Extra Sauce on the Side",
+      "kind": "sauce",
+      "price": 3,
+      "sizes": [
+       {
+        "label": "Small 2oz",
+        "price": 3
+       },
+       {
+        "label": "Medium 8oz",
+        "price": 8
+       },
+       {
+        "label": "Large 16oz",
+        "price": 15
+       },
+       {
+        "label": "Extra Large",
+        "price": 30
+       }
+      ],
+      "id": "sauce"
+     }
+    ]
+   },
+   {
+    "id": "A",
+    "en": "Appetizers",
+    "es": "Entradas",
+    "items": [
+     {
+      "code": "A1",
+      "en": "Hushpuppies (10)",
+      "kind": "plain",
+      "price": 4.95
+     },
+     {
+      "code": "A2",
+      "en": "Fried Cheese Sticks (6)",
+      "kind": "plain",
+      "price": 6.95
+     },
+     {
+      "code": "A3",
+      "en": "Onion Rings",
+      "kind": "plain",
+      "price": 6.95
+     },
+     {
+      "code": "A4",
+      "en": "Edamame",
+      "kind": "plain",
+      "price": 6.95
+     },
+     {
+      "code": "A5",
+      "en": "Fried Calamari",
+      "kind": "plain",
+      "price": 8.95
+     },
+     {
+      "code": "A6",
+      "en": "Crab Cake (2)",
+      "kind": "plain",
+      "price": 13.95
+     },
+     {
+      "code": "A7",
+      "en": "Fried Mushroom",
+      "kind": "plain",
+      "price": 7.99
+     },
+     {
+      "code": "A8",
+      "en": "Garlic Breadsticks (2)",
+      "kind": "plain",
+      "price": 3.5
+     },
+     {
+      "code": "A9",
+      "en": "Fried Pickle",
+      "kind": "plain",
+      "price": 6.99
+     },
+     {
+      "code": "A10",
+      "en": "Fried Okra",
+      "kind": "plain",
+      "price": 8.99
+     },
+     {
+      "code": "A11",
+      "en": "Chicken Wings",
+      "kind": "wings",
+      "price": 8.95,
+      "sizes": [
+       {
+        "label": "6 pcs",
+        "price": 8.95,
+        "flavors": 1
+       },
+       {
+        "label": "12 pcs",
+        "price": 14.95,
+        "flavors": 2
+       }
+      ]
+     },
+     {
+      "code": "A12",
+      "en": "Raw Oyster*",
+      "kind": "plain",
+      "price": 13.99,
+      "dineInOnly": true,
+      "raw": true,
+      "sizes": [
+       {
+        "label": "6 pcs",
+        "price": 13.99
+       },
+       {
+        "label": "12 pcs",
+        "price": 25.99
+       }
+      ]
+     },
+     {
+      "code": "A13",
+      "en": "Steamed Oyster",
+      "kind": "steam",
+      "price": 14.99,
+      "sizes": [
+       {
+        "label": "6 pcs",
+        "price": 14.99
+       },
+       {
+        "label": "12 pcs",
+        "price": 26.99
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "S",
+    "en": "Soup & Sides",
+    "es": "Sopa y acompañantes",
+    "items": [
+     {
+      "code": "S14",
+      "en": "Shrimp Gumbo",
+      "kind": "plain",
+      "price": 7.99
+     },
+     {
+      "code": "S15",
+      "en": "Clam Chowder",
+      "kind": "plain",
+      "price": 7.99
+     },
+     {
+      "code": "S1",
+      "en": "Cajun Fries",
+      "kind": "plain",
+      "price": 5
+     },
+     {
+      "code": "S2",
+      "en": "Sweet Potato Fries",
+      "kind": "plain",
+      "price": 5
+     },
+     {
+      "code": "S3",
+      "en": "French Fries",
+      "kind": "plain",
+      "price": 5
+     },
+     {
+      "code": "S4",
+      "en": "Steamed Rice",
+      "kind": "plain",
+      "price": 2
+     },
+     {
+      "code": "S5",
+      "en": "Macaroni & Cheese",
+      "kind": "plain",
+      "price": 3.5
+     }
+    ]
+   },
+   {
+    "id": "F",
+    "en": "Something Fried",
+    "es": "Canastas fritas",
+    "note": "Basket comes with 2 hushpuppies + Cajun or French fries",
+    "note_es": "Incluye 2 hushpuppies + papas Cajun o francesas",
+    "items": [
+     {
+      "code": "F1",
+      "en": "Fried Shrimp Basket, Imported (8)",
+      "kind": "basket",
+      "price": 14
+     },
+     {
+      "code": "F2",
+      "en": "Fried Tilapia Basket (4)",
+      "kind": "basket",
+      "price": 15
+     },
+     {
+      "code": "F3",
+      "en": "Fried Catfish Basket (4)",
+      "kind": "basket",
+      "price": 15
+     },
+     {
+      "code": "F4",
+      "en": "Fried Oyster Basket (10)",
+      "kind": "basket",
+      "price": 16
+     },
+     {
+      "code": "F5",
+      "en": "Chicken Tender Basket (4)",
+      "kind": "basket",
+      "price": 14
+     },
+     {
+      "code": "F6",
+      "en": "Fried Chicken Wings Basket (8)",
+      "kind": "basket",
+      "price": 14,
+      "wingFlavor": true
+     }
+    ]
+   },
+   {
+    "id": "K",
+    "en": "Kids Menu (under 12)",
+    "es": "Menú infantil (menores de 12)",
+    "note": "With French fries",
+    "note_es": "Con papas fritas",
+    "items": [
+     {
+      "code": "K1",
+      "en": "Chicken Tender (2)",
+      "kind": "plain",
+      "price": 11
+     },
+     {
+      "code": "K2",
+      "en": "Chicken Wings (4)",
+      "kind": "plain",
+      "price": 11
+     },
+     {
+      "code": "K3",
+      "en": "Fried Shrimp (2)",
+      "kind": "plain",
+      "price": 11
+     },
+     {
+      "code": "K4",
+      "en": "Fried Catfish (2)",
+      "kind": "plain",
+      "price": 11
+     }
+    ]
+   },
+   {
+    "id": "L",
+    "en": "Lunch Special",
+    "es": "Especial de almuerzo",
+    "lunchOnly": true,
+    "note": "Mon–Fri 11am–3pm · not on holidays · can’t be combined with other offers",
+    "note_es": "Lun–Vie 11am–3pm · no en días festivos",
+    "items": [
+     {
+      "code": "L1",
+      "en": "Shrimp, Imported (Head On) ½ lb",
+      "kind": "boil",
+      "price": 12
+     },
+     {
+      "code": "L2",
+      "en": "Shrimp, Imported (No Head) ½ lb",
+      "kind": "boil",
+      "price": 14
+     },
+     {
+      "code": "L3",
+      "en": "Clams ½ lb",
+      "kind": "boil",
+      "price": 10
+     },
+     {
+      "code": "L4",
+      "en": "Green Mussel ½ lb",
+      "kind": "boil",
+      "price": 10
+     },
+     {
+      "code": "L5",
+      "en": "Black Mussel ½ lb",
+      "kind": "boil",
+      "price": 10
+     },
+     {
+      "code": "L6",
+      "en": "Fried Shrimp Basket, Imported (6)",
+      "kind": "basket",
+      "price": 11,
+      "lunch": true
+     },
+     {
+      "code": "L7",
+      "en": "Chicken Tender Basket (3)",
+      "kind": "basket",
+      "price": 10,
+      "lunch": true
+     },
+     {
+      "code": "L8",
+      "en": "Fried Catfish Basket (3)",
+      "kind": "basket",
+      "price": 12,
+      "lunch": true
+     },
+     {
+      "code": "L9",
+      "en": "Fried Tilapia Basket (3)",
+      "kind": "basket",
+      "price": 12,
+      "lunch": true
+     },
+     {
+      "code": "L10",
+      "en": "Fried Calamari Basket (10)",
+      "kind": "basket",
+      "price": 11,
+      "lunch": true
+     },
+     {
+      "code": "L11",
+      "en": "Fried Oyster Basket (6)",
+      "kind": "basket",
+      "price": 11,
+      "lunch": true
+     },
+     {
+      "code": "L12",
+      "en": "Chicken Wing Basket (6)",
+      "kind": "basket",
+      "price": 11,
+      "lunch": true,
+      "wingFlavor": true
+     }
+    ]
+   },
+   {
+    "id": "SA",
+    "en": "Sushi Bar Appetizers",
+    "es": "Entradas de sushi",
+    "items": [
+     {
+      "code": "",
+      "en": "Edamame",
+      "kind": "plain",
+      "price": 6.95
+     },
+     {
+      "code": "",
+      "en": "Spring Roll",
+      "kind": "plain",
+      "price": 6.95
+     },
+     {
+      "code": "",
+      "en": "Kani Salad",
+      "kind": "plain",
+      "price": 6.95
+     },
+     {
+      "code": "",
+      "en": "Fried Dumpling (6 pc)",
+      "kind": "plain",
+      "price": 6.95
+     },
+     {
+      "code": "",
+      "en": "Mushroom Tempura",
+      "kind": "plain",
+      "price": 6.95
+     },
+     {
+      "code": "",
+      "en": "Broccoli Tempura",
+      "kind": "plain",
+      "price": 6.95
+     },
+     {
+      "code": "",
+      "en": "The Mighty Crab Special Salad",
+      "kind": "plain",
+      "price": 7.99
+     }
+    ]
+   },
+   {
+    "id": "SU",
+    "en": "Sushi Rolls",
+    "es": "Rollos de sushi",
+    "note": "Classic rolls $7.99 each. Sushi is available for dine-in and to go. Items marked * contain raw fish.",
+    "note_es": "Rollos clásicos $7.99. Los marcados con * contienen pescado crudo.",
+    "items": [
+     {
+      "code": "",
+      "en": "California Roll",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": false,
+      "note": "Classic roll · cooked"
+     },
+     {
+      "code": "",
+      "en": "Spicy Crawfish Roll",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": false,
+      "note": "Classic roll · cooked"
+     },
+     {
+      "code": "",
+      "en": "Crunchy Roll",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": false,
+      "note": "Classic roll · cooked"
+     },
+     {
+      "code": "",
+      "en": "Snow Crab Roll",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": false,
+      "note": "Classic roll · cooked"
+     },
+     {
+      "code": "",
+      "en": "Spicy Crab Roll",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": false,
+      "note": "Classic roll · cooked"
+     },
+     {
+      "code": "",
+      "en": "Spicy Tuna Roll*",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": true,
+      "note": "Classic roll · contains raw fish"
+     },
+     {
+      "code": "",
+      "en": "Spicy Salmon Roll*",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": true,
+      "note": "Classic roll · contains raw fish"
+     },
+     {
+      "code": "",
+      "en": "Tuna Roll*",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": true,
+      "note": "Classic roll · contains raw fish"
+     },
+     {
+      "code": "",
+      "en": "Salmon Roll*",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": true,
+      "note": "Classic roll · contains raw fish"
+     },
+     {
+      "code": "",
+      "en": "Crab Stick Roll",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": false,
+      "note": "Classic roll · cooked"
+     },
+     {
+      "code": "",
+      "en": "Eel Avocado Roll",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": false,
+      "note": "Classic roll · cooked"
+     },
+     {
+      "code": "",
+      "en": "Eel Cucumber Roll",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": false,
+      "note": "Classic roll · cooked"
+     },
+     {
+      "code": "",
+      "en": "Philadelphia Roll*",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": true,
+      "note": "Classic roll · contains raw fish"
+     },
+     {
+      "code": "",
+      "en": "Tempura Chicken Roll",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": false,
+      "note": "Classic roll · cooked"
+     },
+     {
+      "code": "",
+      "en": "Tempura Shrimp Roll",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": false,
+      "note": "Classic roll · cooked"
+     },
+     {
+      "code": "",
+      "en": "Tempura Fish Roll",
+      "kind": "plain",
+      "price": 7.99,
+      "raw": false,
+      "note": "Classic roll · cooked"
+     },
+     {
+      "code": "",
+      "en": "The Mighty Crab Roll",
+      "kind": "plain",
+      "price": 13.99,
+      "raw": false,
+      "note": "Specialty · Inside: snow crab, avocado & cream cheese · Top: spicy crabmeat, spicy mayo, eel sauce, crunchy & fish roe"
+     },
+     {
+      "code": "",
+      "en": "Dynamite Roll",
+      "kind": "plain",
+      "price": 12.99,
+      "raw": false,
+      "note": "Specialty · Deep fried · Inside: spicy fish, avocado, cream cheese · Top: spicy mayo, eel sauce, crunchy & fish roe"
+     },
+     {
+      "code": "",
+      "en": "Rock & N Roll",
+      "kind": "plain",
+      "price": 13.99,
+      "raw": false,
+      "note": "Specialty · Inside: tempura shrimp & cream cheese · Top: spicy mayo, eel sauce, crunchy & fish roe"
+     },
+     {
+      "code": "",
+      "en": "Arkansas Roll",
+      "kind": "plain",
+      "price": 13.99,
+      "raw": false,
+      "note": "Specialty · Inside: California roll · Top: spicy crabmeat, spicy mayo, eel sauce, crunchy & fish roe"
+     },
+     {
+      "code": "",
+      "en": "Conway Roll*",
+      "kind": "plain",
+      "price": 13.95,
+      "raw": true,
+      "note": "Specialty · Inside: snow crab, cream cheese · Top: tuna, salmon & avocado, spicy mayo, eel sauce & fish roe"
+     },
+     {
+      "code": "",
+      "en": "Super Volcano",
+      "kind": "plain",
+      "price": 15.95,
+      "raw": false,
+      "note": "Specialty · Inside: snow crab, cream cheese · Top: baked spicy scallops & crabmeat, spicy mayo, eel sauce, crunchy, fish roe"
+     },
+     {
+      "code": "",
+      "en": "Super Salmon Roll*",
+      "kind": "plain",
+      "price": 14.95,
+      "raw": true,
+      "note": "Specialty · Inside: snow crab, avocado & cream cheese · Top: salmon & avocado, crunchy, spicy mayo, eel sauce & fish roe"
+     },
+     {
+      "code": "",
+      "en": "Louisiana Roll",
+      "kind": "plain",
+      "price": 14.99,
+      "raw": false,
+      "note": "Specialty · Inside: spicy crawfish, avocado & cream cheese · Top: spicy crabmeat, spicy mayo, eel sauce, crunchy & fish roe"
+     },
+     {
+      "code": "",
+      "en": "Chicken Finger Roll",
+      "kind": "plain",
+      "price": 13.99,
+      "raw": false,
+      "note": "Specialty · Tempura chicken, avocado & snow crab, cream cheese, spicy mayo, eel sauce & crunchy"
+     }
+    ]
+   },
+   {
+    "id": "KF",
+    "en": "Salads & Favorites",
+    "es": "Ensaladas y favoritos",
+    "items": [
+     {
+      "code": "",
+      "en": "Cheese Hawaiian Roll",
+      "kind": "plain",
+      "price": 5.99,
+      "note": "Starter"
+     },
+     {
+      "code": "",
+      "en": "House Salad",
+      "kind": "plain",
+      "price": 4.99,
+      "sizes": [
+       {
+        "label": "Small",
+        "price": 4.99
+       },
+       {
+        "label": "Large",
+        "price": 7.99
+       }
+      ]
+     },
+     {
+      "code": "",
+      "en": "Fried Chicken Salad",
+      "kind": "plain",
+      "price": 11.99
+     },
+     {
+      "code": "",
+      "en": "Fried Catfish Salad",
+      "kind": "plain",
+      "price": 11.99
+     },
+     {
+      "code": "",
+      "en": "Fried Oreo with Ice Cream",
+      "kind": "plain",
+      "price": 8.99,
+      "note": "Dessert"
+     }
+    ]
+   },
+   {
+    "id": "D",
+    "en": "Dessert & Drinks",
+    "es": "Postres y bebidas",
+    "items": [
+     {
+      "code": "",
+      "en": "Funnel Cake",
+      "kind": "plain",
+      "price": 2.99,
+      "id": "ds1"
+     },
+     {
+      "code": "",
+      "en": "Cheesecake",
+      "kind": "plain",
+      "price": 5.99,
+      "id": "ds2"
+     },
+     {
+      "code": "",
+      "en": "Molten Chocolate",
+      "kind": "plain",
+      "price": 6.99,
+      "id": "ds3"
+     },
+     {
+      "code": "",
+      "en": "Fried Oreo",
+      "kind": "plain",
+      "price": 6.99,
+      "id": "ds4"
+     },
+     {
+      "code": "",
+      "en": "Soft Drink / Tea",
+      "kind": "drink",
+      "price": 2.95,
+      "choices": [
+       "Coke",
+       "Diet Coke",
+       "Coke Zero",
+       "Fanta",
+       "Sprite",
+       "Dr Pepper",
+       "Hi-C",
+       "Apple Juice",
+       "Orange Juice",
+       "Sweet Tea",
+       "Unsweet Tea"
+      ],
+      "id": "drink"
+     }
+    ]
+   }
+  ],
+  "specials": {
+   "1": {
+    "name": "Monday Special",
+    "price": 32.99,
+    "desc": "½ lb black mussel · ½ lb shrimp (no head) · ½ lb snow crab"
+   },
+   "2": {
+    "name": "Tuesday Special",
+    "price": 32.99,
+    "desc": "½ lb crawfish · ½ lb shrimp (no head) · ½ lb snow crab"
+   },
+   "3": {
+    "name": "Wednesday Special",
+    "price": 34.99,
+    "desc": "1 lb shrimp (no head) · ½ lb snow crab"
+   },
+   "4": {
+    "name": "Thursday Special",
+    "price": 39.99,
+    "desc": "1 lb snow crab · ½ lb shrimp (no head)"
+   },
+   "5": {
+    "name": "Weekend Special",
+    "price": 41.99,
+    "desc": "1 lobster tail · ½ lb shrimp (no head) · ½ lb snow crab"
+   },
+   "6": {
+    "name": "Weekend Special",
+    "price": 41.99,
+    "desc": "1 lobster tail · ½ lb shrimp (no head) · ½ lb snow crab"
+   },
+   "0": {
+    "name": "Weekend Special",
+    "price": 41.99,
+    "desc": "1 lobster tail · ½ lb shrimp (no head) · ½ lb snow crab"
+   }
+  },
+  "wingFlavors": [
+   "Breaded",
+   "BBQ",
+   "Buffalo",
+   "Cajun",
+   "Lemon Pepper",
+   "Sweet Thai Chili"
+  ],
+  "cookLevels": [
+   "Light",
+   "Medium",
+   "Well Done"
+  ],
+  "fries": [
+   {
+    "label": "Cajun Fries",
+    "add": 0
+   },
+   {
+    "label": "French Fries",
+    "add": 0
+   },
+   {
+    "label": "Onion Rings",
+    "add": 1
+   },
+   {
+    "label": "Sweet Potato Fries",
+    "add": 2
+   }
+  ],
+  "okra": {
+   "label": "Small fried okra on the side",
+   "add": 2
+  },
+  "schema": 2
  },
  "es": {
   "review": "待真人审核（Spanish text pending human review）",

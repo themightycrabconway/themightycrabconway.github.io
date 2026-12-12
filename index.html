@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mighty">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Mighty</title>
@@ -12,6 +14,7 @@
 <style>
 :root{--sea:#0b3d5c;--deep:#062538;--crab:#ff5a36;--crab2:#d63c1c;--sand:#ffe7b8;--ink:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{touch-action:manipulation;overscroll-behavior:none}
 html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 30%,var(--sea),var(--deep));color:var(--ink);font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;align-items:center;justify-items:center;padding:20px 24px 26px;gap:8px}
@@ -86,7 +89,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle
 #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6;transition:opacity .5s}
 #flash.on{opacity:.9;transition:none}
 #corner2{position:fixed;right:0;top:0;width:90px;height:90px;z-index:5}
-#langBtn{position:fixed;right:max(18px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:3;border:3px solid #ffd166;border-radius:22px;background:#0b3a55ee;color:#fff;font:600 clamp(20px,2.6vw,30px) Fredoka,system-ui,sans-serif;padding:16px 20px;line-height:1.15;text-align:center;box-shadow:0 0 0 0 #ffd16688;animation:lpulse 2.4s infinite}
+#faceWrap{position:relative;height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+#langBtn{position:absolute;left:calc(100% - 30px);top:2%;z-index:3;border:2px solid #ffd166;border-radius:14px;background:#0b3a55ee;color:#fff;font:600 clamp(13px,1.6vw,18px) Fredoka,system-ui,sans-serif;padding:6px 10px;line-height:1.15;text-align:center;white-space:nowrap;box-shadow:0 0 0 0 #ffd16688;animation:lpulse 2.4s infinite}
 #langBtn small{display:block;font-size:.6em;font-weight:500;opacity:.85}
 #langBtn:active{background:#ffd16655}
 #langBtn[hidden]{display:none}
@@ -97,8 +101,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle
 .oTop h2{margin:0;font-size:30px}
 #oBody{flex:1;overflow:auto;width:100%;max-width:820px;text-align:left}
 .oSec{font-size:22px;font-weight:700;margin:14px 0 6px;color:#ffd166}
+.oBox{display:block;width:100%;text-align:left;font:600 26px Fredoka,system-ui,sans-serif;padding:14px 16px;border-radius:12px;border:4px solid transparent;background:#fff;color:#13222c;min-height:64px}.oBox.on{border-color:#ffd166}.oBox.ph{color:#8a97a3}
+.oKb{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:18px}.oKb.num{grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px}
+.oKey{border:0;border-radius:12px;background:#1d5f86;color:#fff;font:700 26px Fredoka,system-ui,sans-serif;min-height:60px;touch-action:manipulation}.oKey:active{background:#ffd166;color:#13222c}.oKey.alt{background:#ff5a36}.oKey.sp3{grid-column:span 3}.oKey.full{grid-column:1/-1;font-size:22px}
 .oRow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#ffffff12;border-radius:14px;padding:12px 14px;margin:6px 0}
 .oRow .nm{font-size:21px}.oRow .pr{font-size:15px;opacity:.7}
+.oTabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.ob.tab{background:#1d5f86;font-size:17px;padding:10px 14px}.ob.tab.sel{background:#ffd166;color:#13222c}
+.warnTxt{color:#ffd166;opacity:1!important}.oType{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}.ob.big{font-size:30px;padding:28px 34px;flex:1;min-width:220px}
 .ob{border:0;border-radius:12px;background:#ff5a36;color:#fff;font:700 19px Fredoka,system-ui,sans-serif;padding:12px 16px;min-width:70px}
 .ob.alt{background:#1d5f86}.ob.sel{background:#ffd166;color:#13222c}.ob:disabled{opacity:.35}
 .oBar{width:100%;max-width:820px;display:flex;gap:12px;align-items:flex-end}
@@ -138,6 +147,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle
 <div id="flash"></div>
 <div id="app">
   <div id="top">The Mighty Crab Conway</div>
+  <div id="faceWrap">
   <svg id="face" viewBox="0 0 400 340" aria-label="Mighty the crab">
     <g class="crab"><g id="body2">
       <g stroke="#d63c1c" stroke-width="12" stroke-linecap="round" fill="none">
@@ -175,9 +185,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle
       <g id="spark" class="fx" fill="#ffd166"><path d="M60 40 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z"/><path d="M340 30 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z"/><path d="M355 230 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/></g>
     </g></g>
   </svg>
+  <button id="langBtn" hidden></button>
+  </div>
   <div id="bubble"><span id="heard"></span><span id="say">Hi! I'm Mighty.</span></div>
   <div id="chips"></div>
-  <button id="langBtn" hidden></button>
   <div style="text-align:center">
     <button id="talk" disabled>Tap to talk</button>
     <div id="note">Tap a question above, or tap the button and ask me.</div>
@@ -221,7 +232,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle
   <div class="row"><button class="sm" id="bReport">Today's report</button><button class="sm" id="bExport">Export log (CSV)</button><button class="sm" id="bClear">Clear log on iPad</button></div>
   <div id="report">Tap "Today's report".</div>
   <div class="row"><button class="big" id="close">Done</button></div>
-  <div style="opacity:.6;font-size:14px">Version 3.7 · Open this panel: tap the top-left corner 5 times quickly.</div>
+  <div style="opacity:.6;font-size:14px">Version 3.8 · Open this panel: tap the top-left corner 5 times quickly.</div>
 </div>
 
 <script>
@@ -308,7 +319,7 @@ function frame(t){
 requestAnimationFrame(frame);
 /* little idle life: snaps, hops, looks; nap when nobody is around */
 setInterval(()=>{
-  if(!started||speaking||listening)return;
+  if(!started||speaking||listening||ordering())return;
   const now=Date.now(),quiet=now-Math.max(lastActive,lastMotion);
   if(quiet>90000&&LANG==='es')setLang('en',true);
   if(quiet>90000){if(mood!=='sleepy')setMood('sleepy');return}
@@ -463,66 +474,130 @@ function stopAll(){
 let taps2=[];$('corner2').addEventListener('pointerdown',()=>{const n=Date.now();taps2=taps2.filter(t=>n-t<1500);taps2.push(n);if(taps2.length>=3){taps2=[];stopAll()}});
 
 /* ---- ORDER (麦尼点餐 v1): build order -> name/phone -> review -> print ticket -> cashier ---- */
-const OK='mighty_orders';let cart=[],oStep='menu',oInfo={name:'',phone:'',optIn:false},oIdle=null,oDoneT=null;
+const OK='mighty_orders';let cart=[],oType='dine',oCat='special',oStep='menu',oInfo={name:'',phone:'',optIn:false,field:'name'},oIdle=null,oDoneT=null;
 const money=n=>'$'+Number(n).toFixed(2);
 const OL=()=>LANG==='es'?{title:'Su orden',special:'Especial de hoy',combo:'Mighty Combo',sea:'Mariscos por libra',drinks:'Bebidas',add:'Agregar',next:'Siguiente',back:'Atrás',confirm:'Confirmar e imprimir',flavor:'Sabor',spice:'Picante',allergy:'⚠ Alguien en mi grupo tiene alergia a este platillo',qty:'Cantidad',name:'Su nombre',phone:'Su teléfono',market:'Precio del mercado',empty:'Toque algo para agregarlo.',edit:'Editar',total:'Total estimado',done:'Su número de orden',cancel:'Cancelar'}
   :{title:'Your order',special:"Today's special",combo:'Mighty Combo',sea:'Seafood by the pound',drinks:'Drinks',add:'Add',next:'Next',back:'Back',confirm:'Confirm & print',flavor:'Flavor',spice:'Spice level',allergy:'⚠ Someone in my party has an allergy for this dish',qty:'Qty',name:'Your name',phone:'Your phone number',market:'Market price',empty:'Tap something to add it.',edit:'Edit',total:'Est. total',done:'Your order number',cancel:'Cancel'};
 function oSay(k){const S=(T.order&&T.order.say&&T.order.say[LANG==='es'?'es':'en'])||{};if(S[k])speak(S[k],0,k==='done'?'happy':'love')}
-function oKick(){clearTimeout(oIdle);oIdle=setTimeout(()=>orderClose(),120000)}
-function orderOpen(){if(!started||!T.order)return;interacted=true;cart=[];oInfo={name:'',phone:'',optIn:false};oStep='menu';$('order').hidden=false;logEv('order_start');oRender();oSay('start');oKick()}
-function orderClose(){clearTimeout(oIdle);clearTimeout(oDoneT);$('order').hidden=true;cart=[];oInfo={name:'',phone:'',optIn:false};$('oBody').innerHTML=''}
+/* tax rates from MenuSifu settings (2026-12-12): food 10.75%; beer & wine 24.12%; mixed drink 28.125% */
+const TAX_FOOD=0.1075,TAX_BEER_WINE=0.2412,TAX_MIXED=0.28125;
+function withTax(x){return Math.round(x*(1+TAX_FOOD)*100)/100}
+/* 3.8: block pinch / double-tap zoom inside the page (Safari's own tab-overview pinch needs Guided Access or the Home Screen app) */
+['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+function ordering(){const o=document.getElementById('order');return !!o&&!o.hidden}
+function oKick(){lastActive=Date.now();clearTimeout(oIdle);oIdle=setTimeout(()=>orderClose(),120000)}
+function orderOpen(){if(!started||!T.order)return;interacted=true;cart=[];oInfo={name:'',phone:'',optIn:false,field:'name'};oType='dine';oCat='special';oStep='type';$('order').hidden=false;logEv('order_start');oRender();oSay('start');oKick()}
+function orderClose(){clearTimeout(oIdle);clearTimeout(oDoneT);$('order').hidden=true;cart=[];oInfo={name:'',phone:'',optIn:false,field:'name'};$('oBody').innerHTML=''}
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function btn(txt,cls,fn){const b=el('button','ob'+(cls?' '+cls:''),txt);b.addEventListener('click',fn);return b}
-function lineText(it){const L=OL();let t=it.qty+'× '+it.name+(it.size?' '+it.size:'');const o=[it.flavor,it.spice].filter(Boolean).join(', ');if(o)t+=' — '+o;return t}
+function lineText(it){let t=it.qty+'× '+(it.code?it.code+' ':'')+it.name+(it.size?' · '+it.size:'');const o=[it.flavor,it.flavor2,it.spice,it.cook,it.fries,it.okra?'+ small fried okra':'',it.drink].filter(Boolean).join(', ');if(o)t+=' — '+o;if(it.dineInOnly)t+=' [DINE-IN ONLY]';return t}
 function linePrice(it){return it.price!=null?money(it.price*it.qty)+(it.market?'*':''):OL().market}
 function oRenderCart(){
   const c=$('oCart');c.innerHTML='';const L=OL();
   if(!cart.length){c.textContent=L.empty;return}
   let tot=0,mk=false;cart.forEach((it,i)=>{const r=el('div');r.appendChild(el('span','',lineText(it)+(it.allergy?' ⚠':'')));const rt=el('span','',linePrice(it)+' ');if(oStep==='menu'){const x=el('button','','✕');x.addEventListener('click',()=>{cart.splice(i,1);oRenderCart()});rt.appendChild(x)}r.appendChild(rt);c.appendChild(r);if(it.price!=null)tot+=it.price*it.qty;if(it.market||it.price==null)mk=true});
-  const t=el('div');t.appendChild(el('b','',L.total+': '+money(tot)+(mk?' + *':'')));c.appendChild(t);
+  const tx=Math.round(tot*TAX_FOOD*100)/100;const t=el('div');t.appendChild(el('b','',L.total+' ('+(LANG==='es'?'con impuesto':'incl. tax')+'): '+money(tot+tx)+(mk?' + *':'')));c.appendChild(t);
 }
+function oItemName(x){return x.en}
 function oOptions(base){
-  const L=OL(),B=$('oBody');B.innerHTML='';const it=Object.assign({qty:1,flavor:'',spice:'',allergy:false},base);
-  B.appendChild(el('div','oSec',it.name+(it.size?' · '+it.size:'')));
-  const needSauce=it.kind!=='drink';
-  if(needSauce){
-    B.appendChild(el('div','oSec',L.flavor));const fr=el('div');T.order.flavors.forEach(f=>{const b=btn(f,'alt',()=>{it.flavor=f;if(f==='Butter Only')it.spice='';draw()});b.dataset.v=f;fr.appendChild(b);fr.appendChild(document.createTextNode(' '))});B.appendChild(fr);
-    B.appendChild(el('div','oSec',L.spice));const sr=el('div');T.order.spice.forEach(x=>{const b=btn(x,'alt',()=>{it.spice=x;draw()});b.dataset.v=x;sr.appendChild(b);sr.appendChild(document.createTextNode(' '))});B.appendChild(sr);
-    const al=btn(L.allergy,'alt',()=>{it.allergy=!it.allergy;draw()});al.style.marginTop='16px';al.style.width='100%';B.appendChild(al);
-    var draw=()=>{fr.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.v===it.flavor));sr.querySelectorAll('button').forEach(b=>{b.classList.toggle('sel',b.dataset.v===it.spice);b.disabled=it.flavor==='Butter Only'});al.classList.toggle('sel',it.allergy);addB.disabled=!it.flavor||(!it.spice&&it.flavor!=='Butter Only')};
+  /* 3.8: options by item kind — boil / sauce / wings / steam / basket / drink / plain */
+  const L=OL(),B=$('oBody'),O=T.order,es=LANG==='es';B.innerHTML='';
+  const it=Object.assign({qty:1,flavor:'',spice:'',allergy:false},base);
+  if(it.sizes&&!it.size){it.size=it.sizes[0].label;it.price=it.sizes[0].price;it.nFlav=it.sizes[0].flavors||1}
+  const draws=[];const redraw=()=>draws.forEach(f=>f());
+  B.appendChild(el('div','oSec',(it.code?it.code+' · ':'')+it.name));
+  if(it.desc)B.appendChild(el('div','pr',it.desc));
+  const pick=(title,opts,get,set,lab)=>{B.appendChild(el('div','oSec',title));const r=el('div');opts.forEach(v=>{const b=btn(lab?lab(v):v,'alt',()=>{set(v);redraw()});b.dataset.v=v;r.appendChild(b);r.appendChild(document.createTextNode(' '))});B.appendChild(r);draws.push(()=>r.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.v===get())));return r};
+  if(it.sizes)pick(es?'Tamaño':'Size',it.sizes.map(s=>s.label),()=>it.size,v=>{const s=it.sizes.find(z=>z.label===v);it.size=v;it.price=s.price;it.nFlav=s.flavors||1;if(it.nFlav<2)it.flavor2=''},v=>v+' · '+money(it.sizes.find(z=>z.label===v).price));
+  const needBoil=it.kind==='boil'||it.kind==='sauce';
+  let sr=null;
+  if(needBoil){
+    pick(L.flavor,O.flavors,()=>it.flavor,v=>{it.flavor=v;if(v==='Butter Only')it.spice=''});
+    sr=pick(L.spice,O.spice,()=>it.spice,v=>{it.spice=v});
+    draws.push(()=>sr.querySelectorAll('button').forEach(b=>b.disabled=it.flavor==='Butter Only'));
   }
+  if(it.kind==='wings'||it.wingFlavor){
+    pick(es?'Sabor de alitas':'Wing flavor',O.wingFlavors,()=>it.flavor,v=>{it.flavor=v});
+    if(it.kind==='wings'){const r2=pick(es?'Segundo sabor (12 pzs)':'2nd flavor (12 pcs only)',O.wingFlavors,()=>it.flavor2||'',v=>{it.flavor2=v});draws.push(()=>{r2.previousSibling.hidden=r2.hidden=(it.nFlav||1)<2})}
+  }
+  if(it.kind==='steam')pick(es?'Cocción':'Cooked level',O.cookLevels,()=>it.cook||'',v=>{it.cook=v});
+  if(it.kind==='basket'){
+    pick(es?'Papas':'Fries',O.fries.map(f=>f.label),()=>it.fries||'',v=>{it.fries=v},v=>{const f=O.fries.find(z=>z.label===v);return v+(f.add?' +'+money(f.add):'')});
+    const ok=btn(O.okra.label+' +'+money(O.okra.add),'alt',()=>{it.okra=!it.okra;redraw()});ok.style.marginTop='10px';B.appendChild(ok);draws.push(()=>ok.classList.toggle('sel',!!it.okra));
+  }
+  if(it.kind==='drink')pick(es?'Bebida':'Drink',it.choices,()=>it.drink||'',v=>{it.drink=v});
+  if(it.kind!=='drink'){const al=btn(L.allergy,'alt',()=>{it.allergy=!it.allergy;redraw()});al.style.marginTop='16px';al.style.width='100%';B.appendChild(al);draws.push(()=>al.classList.toggle('sel',it.allergy))}
   const q=el('div','oRow');q.appendChild(el('span','nm',L.qty));const qv=el('b','',String(it.qty));const qd=el('div');qd.appendChild(btn('−','alt',()=>{if(it.qty>1)it.qty--;qv.textContent=it.qty}));qd.appendChild(qv);qd.appendChild(btn('+','alt',()=>{if(it.qty<20)it.qty++;qv.textContent=it.qty}));q.appendChild(qd);B.appendChild(q);
-  const row=el('div','oRow');row.appendChild(btn(L.back,'alt',()=>{oStep='menu';oRender()}));var addB=btn(L.add,'',()=>{cart.push(it);if(it.allergy)oSay('allergy');oStep='menu';oRender()});row.appendChild(addB);B.appendChild(row);
-  if(needSauce)draw();
+  const row=el('div','oRow');row.appendChild(btn(L.back,'alt',()=>{oStep='menu';oRender()}));
+  const addB=btn(L.add,'',()=>{const f=it.fries&&O.fries.find(z=>z.label===it.fries);it.unit=(it.price||0)+(f?f.add:0)+(it.okra?O.okra.add:0);if(it.price!=null)it.price=it.unit;delete it.sizes;delete it.choices;cart.push(it);if(it.allergy)oSay('allergy');oStep='menu';oRender()});
+  row.appendChild(addB);B.appendChild(row);
+  draws.push(()=>{let ok=true;if(needBoil)ok=!!it.flavor&&(!!it.spice||it.flavor==='Butter Only');if(it.kind==='wings'||it.wingFlavor)ok=!!it.flavor&&(!(it.kind==='wings'&&it.nFlav>1)||!!it.flavor2);if(it.kind==='steam')ok=!!it.cook;if(it.kind==='basket')ok=ok&&!!it.fries;if(it.kind==='drink')ok=!!it.drink;addB.disabled=!ok});
+  redraw();
+}
+function oTypeStep(){
+  const B=$('oBody'),es=LANG==='es';B.innerHTML='';
+  B.appendChild(el('div','oSec',es?'¿Para comer aquí o para llevar?':'Dine in or to go?'));
+  const r=el('div','oType');
+  [['dine',es?'🍽️ Comer aquí':'🍽️ Dine in'],['togo',es?'🥡 Para llevar':'🥡 To go']].forEach(([k,t])=>{const b=btn(t,'big',()=>{oType=k;oStep='menu';oRender()});r.appendChild(b)});
+  B.appendChild(r);
 }
 function oMenu(){
   const L=OL(),B=$('oBody'),es=LANG==='es',O=T.order,d=new Date().getDay();B.innerHTML='';
-  const sec=t=>B.appendChild(el('div','oSec',t));
-  const row=(nm,pr,btns)=>{const r=el('div','oRow');const l=el('div');l.appendChild(el('div','nm',nm));if(pr)l.appendChild(el('div','pr',pr));r.appendChild(l);const bx=el('div');btns.forEach(b=>{bx.appendChild(b);bx.appendChild(document.createTextNode(' '))});r.appendChild(bx);B.appendChild(r)};
-  sec(L.special);const sp=(es&&T.es?T.es.daily[d]:T.daily[d])||'';const spName=(es?'Especial del día':"Today's special");
-  row(sp.replace(/^our |^nuestro /,''),money(O.special[d]),[btn(L.add,'',()=>oOptions({kind:'special',id:'special'+d,name:spName,price:O.special[d]}))]);
-  sec(L.combo);row(es?O.combo.es:O.combo.en,money(O.combo.price),[btn(L.add,'',()=>oOptions({kind:'combo',id:O.combo.id,name:'Mighty Combo',price:O.combo.price}))]);
-  sec(L.sea);
-  O.seafood.forEach(f=>{const nm=es?f.es:f.en;
-    if(f.each){row(nm,money(f.each)+(es?' c/u':' each'),[btn(L.add,'',()=>oOptions({kind:'seafood',id:f.id,name:nm,price:f.each}))]);return}
-    const pr=f.lb?('1 lb '+money(f.lb)+(f.half?' · ½ lb '+money(f.half):''))+(f.market?' · '+L.market+'*':''):L.market;
-    const bs=[];if(!f.lbOnly)bs.push(btn('½ lb','',()=>oOptions({kind:'seafood',id:f.id,name:nm,size:'½ lb',price:f.half!=null?f.half:null,market:!!f.market})));
-    bs.push(btn('1 lb','',()=>oOptions({kind:'seafood',id:f.id,name:nm,size:'1 lb',price:f.lb!=null?f.lb:null,market:!!f.market})));row(nm,pr,bs)});
-  sec(L.drinks);O.drinks.list.forEach(x=>row(x,money(O.drinks.price),[btn(L.add,'',()=>{cart.push({kind:'drink',id:x,name:x,qty:1,price:O.drinks.price});oRenderCart()})]));
+  const cats=O.categories.filter(c=>(c.id!=='L'||isLunch())&&(c.id==='special'||c.items.length));
+  if(!cats.find(c=>c.id===oCat))oCat=cats[0].id;
+  const tabs=el('div','oTabs');cats.forEach(c=>{const b=btn(es&&c.es?c.es:c.en,'tab'+(c.id===oCat?' sel':''),()=>{oCat=c.id;oKick();oMenu();B.scrollTop=0});tabs.appendChild(b)});B.appendChild(tabs);
+  const tline=el('div','pr',(oType==='togo'?(es?'🥡 Para llevar':'🥡 To go'):(es?'🍽️ Comer aquí':'🍽️ Dine in'))+' · ');const ch=btn(es?'Cambiar':'Change','alt',()=>{oStep='type';oRender()});ch.style.padding='4px 10px';ch.style.minWidth='0';tline.appendChild(ch);B.appendChild(tline);
+  const c=cats.find(x=>x.id===oCat);
+  if(c.note)B.appendChild(el('div','pr',es&&c.note_es?c.note_es:c.note));
+  const row=(code,nm,pr,b,sub,warn)=>{const r=el('div','oRow');const l=el('div');l.appendChild(el('div','nm',(code?code+'  ':'')+nm));if(pr)l.appendChild(el('div','pr',pr));if(sub)l.appendChild(el('div',warn?'pr warnTxt':'pr',sub));r.appendChild(l);const bx=el('div');if(b)bx.appendChild(b);r.appendChild(bx);B.appendChild(r)};
+  if(c.id==='special'){
+    const sp=O.specials[String(d)];row('',sp.name,money(sp.price)+' · '+sp.desc,btn(L.add,'',()=>oOptions({kind:'boil',code:'SPECIAL',name:sp.name,desc:sp.desc,price:sp.price})),es?'Sin sustituciones':'No substitutions',true);
+    const cb=O.combo;row('',cb.en,money(cb.price)+' · '+cb.desc+(es?' · todos los días':' · every day'),btn(L.add,'',()=>oOptions({kind:'boil',code:cb.code,name:cb.en,desc:cb.desc,price:cb.price})));
+    return;
+  }
+  c.items.forEach(x=>{
+    const pr=x.market?L.market+'*':(x.sizes?x.sizes.map(s=>s.label+' '+money(s.price)).join(' · '):money(x.price));
+    const blocked=x.dineInOnly&&oType==='togo';
+    const sub=x.dineInOnly?(es?'Solo para comer aquí':'Dine-in only'):(x.note||'');
+    const b=btn(L.add,'',()=>oOptions(Object.assign({},x,{name:x.en,price:x.market?null:x.price,market:!!x.market})));
+    if(blocked)b.disabled=true;
+    row(x.code,x.en,pr,b,sub,!!x.dineInOnly);
+  });
 }
 function oInfoForm(){
-  const L=OL(),B=$('oBody');B.innerHTML='';
-  B.appendChild(el('div','oSec',L.name));const n=el('input','oIn');n.value=oInfo.name;n.autocomplete='off';n.addEventListener('input',()=>{oInfo.name=n.value;oKick()});B.appendChild(n);
-  B.appendChild(el('div','oSec',L.phone));const ph=el('input','oIn');ph.type='tel';ph.inputMode='numeric';ph.value=oInfo.phone;ph.addEventListener('input',()=>{oInfo.phone=ph.value.replace(/\D/g,'').slice(0,10);ph.value=oInfo.phone;oKick()});B.appendChild(ph);
-  setTimeout(()=>n.focus(),300);
+  /* 3.8: own on-screen keypad — iPad's keyboard did not open in the kiosk */
+  const L=OL(),B=$('oBody');B.innerHTML='';const es=LANG==='es';
+  if(!oInfo.field)oInfo.field='name';
+  const fmtPh=v=>v.replace(/^(\d{0,3})(\d{0,3})(\d{0,4}).*/,(m,a,b,c)=>(a?'('+a+(a.length===3?') ':''):'')+(b||'')+(c?'-'+c:''));
+  const box=(lbl,key,val,ph)=>{B.appendChild(el('div','oSec',lbl));const d=el('button','oBox'+(oInfo.field===key?' on':''),val||ph);if(!val)d.classList.add('ph');d.addEventListener('click',()=>{oInfo.field=key;oKick();oInfoForm()});B.appendChild(d)};
+  box(L.name,'name',oInfo.name,es?'Toque aquí':'Tap here');
+  box(L.phone,'phone',fmtPh(oInfo.phone),'(501) 555-1234');
+  const kb=el('div','oKb');B.appendChild(kb);
+  const key=(t,fn,cls)=>{const k=el('button','oKey'+(cls?' '+cls:''),t);k.addEventListener('click',()=>{fn();oKick();oInfoForm()});kb.appendChild(k)};
+  if(oInfo.field==='phone'){
+    kb.classList.add('num');
+    ['1','2','3','4','5','6','7','8','9'].forEach(d=>key(d,()=>{if(oInfo.phone.length<10)oInfo.phone+=d}));
+    key(es?'Borrar':'Clear',()=>{oInfo.phone=''},'alt');
+    key('0',()=>{if(oInfo.phone.length<10)oInfo.phone+='0'});
+    key('⌫',()=>{oInfo.phone=oInfo.phone.slice(0,-1)},'alt');
+  }else{
+    const letter=c=>key(c,()=>{if(oInfo.name.length<24){const n=oInfo.name;oInfo.name+=(!n||n.endsWith(' '))?c:c.toLowerCase()}});
+    'QWERTYUIOPASDFGHJKL'.split('').forEach(letter);
+    key('⌫',()=>{oInfo.name=oInfo.name.slice(0,-1)},'alt');
+    'ZXCVBNM'.split('').forEach(letter);
+    key(es?'Espacio':'Space',()=>{if(oInfo.name&&!oInfo.name.endsWith(' '))oInfo.name+=' '},'sp3');
+    key(es?'Siguiente: teléfono ›':'Next: phone number ›',()=>{oInfo.field='phone'},'alt full');
+  }
 }
 function ticketText(o){
   const L=[],d=new Date(o.time);
   L.push('The Mighty Crab Conway');L.push('Order #'+o.no+'   '+d.toLocaleDateString()+' '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}));
-  L.push('Name: '+o.name);L.push('Phone: '+o.phone.replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2-$3'));if(o.lang==='es')L.push('Language: SPANISH');L.push('--------------------------------');
+  L.push('Name: '+o.name);L.push('Phone: '+o.phone.replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2-$3'));L.push('Type: '+(o.type==='togo'?'TO GO':'DINE IN'));if(o.lang==='es')L.push('Language: SPANISH');L.push('--------------------------------');
   o.items.forEach(it=>{L.push(lineText(it)+'   '+(it.price!=null?money(it.price*it.qty)+(it.market?'*':''):'Market price'));if(it.allergy)L.push('   >>> ALLERGY – ASK GUEST <<<')});
-  L.push('--------------------------------');L.push('Est. total: '+money(o.est)+(o.market?'  (* market price)':''));L.push('Prices confirmed at cashier. Tax not included.');
+  L.push('--------------------------------');L.push('Est. total incl. 10.75% tax: '+money(o.est)+(o.market?'  (+ market price items *)':''));L.push('Prices confirmed at cashier.');
   if(o.items.some(i=>i.allergy))L.push('!! ALLERGY ON THIS ORDER – CONFIRM WITH GUEST !!');
+  if(o.items.some(i=>i.raw))L.push('*Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.');
   return L.join('\n');
 }
 function ticketHTML(o,scr){const box=el('div','ticket');const w=el('b','warn',scr?'NOT PAID – NOT SENT TO KITCHEN\nSHOW THIS TO THE CASHIER':'NOT PAID – NOT SENT TO KITCHEN\nPLEASE BRING TO CASHIER');box.appendChild(w);box.appendChild(document.createTextNode(ticketText(o)));return box}
@@ -530,9 +605,9 @@ function ticketHTML(o,scr){const box=el('div','ticket');const w=el('b','warn',sc
 /* ---- cashier alert via ntfy (no phone number is sent) ---- */
 const NTFY_DEFAULT='mightycrab-conway-orders-d3c2a99b0250';
 function ntfyTopic(){return (store.get('ntfyTopic','')||NTFY_DEFAULT).trim()}
-function alertText(o){const L=[];if(o.lang==='es')L.push('SPANISH speaker');
+function alertText(o){const L=[];L.push(o.type==='togo'?'TO GO':'DINE IN');if(o.lang==='es')L.push('SPANISH speaker');
   o.items.forEach(it=>{L.push('• '+lineText(it)+(it.price!=null?'  '+money(it.price*it.qty)+(it.market?'*':''):'  market price'));if(it.allergy)L.push('   ⚠ ALLERGY – ASK GUEST')});
-  L.push('Est. '+money(o.est)+' + tax'+(o.market?' (* market price)':''));L.push('Not paid. Enter in MenuSifu.');return L.join('\n')}
+  L.push('Est. '+money(o.est)+' incl. tax'+(o.market?' (+ market price *)':''));L.push('Not paid. Enter in MenuSifu.');return L.join('\n')}
 async function ntfyPost(title,message,prio,tags){
   const r=await fetch('https://ntfy.sh/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({topic:ntfyTopic(),title,message,priority:prio,tags})});
   if(!r.ok)throw new Error('HTTP '+r.status);return true}
@@ -543,8 +618,8 @@ async function sendAlert(o,tries=0){
 function markSent(no,ok){try{const all=JSON.parse(localStorage.getItem(OK)||'[]');const today=new Date().toDateString();for(let i=all.length-1;i>=0;i--){if(all[i].no===no&&new Date(all[i].time).toDateString()===today){all[i].alert=ok;break}}localStorage.setItem(OK,JSON.stringify(all))}catch(e){}}
 function nextNo(){const today=new Date().toDateString();let c=store.get('ordno',{d:'',n:0});if(c.d!==today)c={d:today,n:0};c.n++;store.set('ordno',c);return c.n}
 function oReview(){
-  const B=$('oBody');B.innerHTML='';const est=cart.reduce((a,it)=>a+(it.price!=null?it.price*it.qty:0),0);
-  const o={no:'—',time:new Date().toISOString(),name:oInfo.name.trim(),phone:oInfo.phone,lang:LANG,items:cart,est,market:cart.some(i=>i.market||i.price==null)};
+  const B=$('oBody');B.innerHTML='';const est=withTax(cart.reduce((a,it)=>a+(it.price!=null?it.price*it.qty:0),0));
+  const o={no:'—',type:oType,time:new Date().toISOString(),name:oInfo.name.trim(),phone:oInfo.phone,lang:LANG,items:cart,est,market:cart.some(i=>i.market||i.price==null)};
   B.appendChild(ticketHTML(o));oSay('review');
 }
 function printTicket(o){
@@ -554,8 +629,8 @@ function printTicket(o){
     doc.querySelector('pre').textContent=ticketText(o);setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),60000)},300);return true}catch(e){vlog('print failed: '+e.message);return false}
 }
 function oConfirm(){
-  const est=cart.reduce((a,it)=>a+(it.price!=null?it.price*it.qty:0),0);
-  const o={no:nextNo(),time:new Date().toISOString(),name:oInfo.name.trim(),phone:oInfo.phone,lang:LANG,items:cart.slice(),est,market:cart.some(i=>i.market||i.price==null)};
+  const est=withTax(cart.reduce((a,it)=>a+(it.price!=null?it.price*it.qty:0),0));
+  const o={no:nextNo(),type:oType,time:new Date().toISOString(),name:oInfo.name.trim(),phone:oInfo.phone,lang:LANG,items:cart.slice(),est,market:cart.some(i=>i.market||i.price==null)};
   try{const all=JSON.parse(localStorage.getItem(OK)||'[]');all.push(o);if(all.length>20000)all.splice(0,all.length-20000);localStorage.setItem(OK,JSON.stringify(all))}catch(e){}
   logEv('order','#'+o.no,o.items.length+' items');const printed=printTicket(o);
   sendAlert(o);
@@ -566,7 +641,8 @@ function oConfirm(){
 }
 function oRender(){
   const L=OL();$('oTitle').textContent=L.title;$('oNext').disabled=false;
-  if(oStep==='menu'){oMenu();$('oNext').textContent=L.next;$('oNext').disabled=!cart.length}
+  if(oStep==='type'){oTypeStep();$('oNext').textContent=L.next;$('oNext').disabled=true}
+  else if(oStep==='menu'){oMenu();$('oNext').textContent=L.next;$('oNext').disabled=!cart.length}
   else if(oStep==='info'){oInfoForm();$('oNext').textContent=L.next}
   else if(oStep==='review'){oReview();$('oNext').textContent=L.confirm}
   oRenderCart();
@@ -578,7 +654,7 @@ $('oNext').addEventListener('click',()=>{oKick();
   else if(oStep==='done')orderClose();
 });
 function alertField(m){const B=$('oBody');let w=$('oWarn');if(!w){w=el('div','oSec');w.id='oWarn';w.style.color='#ff8a70';B.prepend(w)}w.textContent=m}
-$('oCancel').addEventListener('click',()=>{if(oStep==='review'||oStep==='info'){oStep=oStep==='review'?'info':'menu';oRender()}else orderClose()});
+$('oCancel').addEventListener('click',()=>{if(oStep==='review'||oStep==='info'){oStep=oStep==='review'?'info':'menu';oRender()}else if(oStep==='menu'&&!cart.length){oStep='type';oRender()}else orderClose()});
 $('order').addEventListener('pointerdown',oKick);
 function ordersToday(){const day=new Date().toDateString();let all=[];try{all=JSON.parse(localStorage.getItem(OK)||'[]')}catch(e){}return {all,today:all.filter(o=>new Date(o.time).toDateString()===day)}}
 
@@ -659,7 +735,7 @@ function tick(){
     const pct=ch/g.length*100;$('lvl').style.width=Math.min(100,pct*4)+'%';
     const now=Date.now();
     if(pct>12-cfg.sens){hits++;lastMotion=now;wakeUp()}else hits=0;
-    const busy=speaking||listening||(now-lastActive<8000);
+    const busy=speaking||listening||ordering()||(now-lastActive<8000);
     if(cfg.on&&now>pauseUntil&&hits>=3&&!busy&&now-lastGreet>cfg.cool*1000){greet();hits=0}
     // follow-up: guest still around 20s after greeting and hasn't asked anything
     if(cfg.on&&now>pauseUntil&&LANG==='en'&&!followed&&!interacted&&!busy&&now-lastGreet>20000&&now-lastGreet<40000&&now-lastMotion<3000){followed=true;speak(pick('follow',T.followUps),0,'wink');if(/say yes/i.test(say.textContent))pendingOffer='today'}
