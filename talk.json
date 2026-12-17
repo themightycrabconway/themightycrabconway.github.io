@@ -1,5 +1,5 @@
 {
- "version": "3.40 (2026-12-11)",
+ "version": "3.41 (2026-12-17)",
  "priceNote": " Prices can change, so your server has the final word.",
  "specialNote": "Every daily special comes with 1 corn and 3 potatoes. No substitutions, but you can swap corn and potatoes: 1 corn for 2 potatoes.",
  "daily": {
@@ -1250,7 +1250,7 @@
   {
    "id": "hours",
    "cat": "店务",
-   "zh": "营业时间：只知道午市时间，其他请问员工或看官网",
+   "zh": "营业时间（Ray 2026-12-12 提供）：周一至周四 11am–10pm，周五周六 11am–11pm，周日 12–10pm",
    "k": [
     "hour",
     "open",
@@ -1259,7 +1259,7 @@
     "holiday"
    ],
    "r": [
-    "Lunch specials run weekdays 11 to 3. For today's full hours, please ask our staff or check our website."
+    "We're open Monday to Thursday 11 to 10, Friday and Saturday 11 to 11, and Sunday 12 to 10. Lunch specials run weekdays 11 to 3."
    ],
    "np": 1
   },
@@ -1423,7 +1423,7 @@
   {
    "id": "language",
    "cat": "店务",
-   "zh": "会不会说中文/西班牙语：目前只会英语",
+   "zh": "会不会说西班牙语：点右上角 Español 按钮；中文等请找员工",
    "k": [
     "spanish",
     "chinese",
@@ -1432,7 +1432,7 @@
     "language"
    ],
    "r": [
-    "I only speak English for now, but I'm learning! Our staff can help you."
+    "I speak English and Spanish! Tap the Español button next to me to switch. For other languages, our staff can help."
    ],
    "np": 1
   },
@@ -3569,7 +3569,32 @@
     "No sauce",
     "Sauce on the side"
    ]
-  ]
+  ],
+  "upsell": {
+   "note": "3.10: offered once per order, on screen only (Mighty stays quiet). First match wins: no drink -> drink; else no hushpuppies -> hushpuppies; else nothing. Sold-out items are skipped.",
+   "list": [
+    {
+     "if_missing_kind": "drink",
+     "item": "drink",
+     "en": "Anything to drink with that?",
+     "es": "¿Algo de tomar con su orden?"
+    },
+    {
+     "if_missing_code": "A1",
+     "item": "A1",
+     "en": "Want some hushpuppies on the side? 10 for $4.95.",
+     "es": "¿Le agregamos unos hushpuppies? 10 por $4.95."
+    }
+   ],
+   "yes": {
+    "en": "Yes, add it",
+    "es": "Sí, agréguelo"
+   },
+   "no": {
+    "en": "No thanks",
+    "es": "No, gracias"
+   }
+  }
  },
  "es": {
   "review": "待真人审核（Spanish text pending human review）",
@@ -3811,6 +3836,19 @@
     ]
    },
    {
+    "id": "hours",
+    "k": [
+     "horario*",
+     "abren",
+     "cierran",
+     "abierto",
+     "hora de cerrar"
+    ],
+    "r": [
+     "Abrimos de lunes a jueves de 11 a 10, viernes y sábado de 11 a 11, y domingo de 12 a 10. Los especiales de almuerzo son entre semana de 11 a 3."
+    ]
+   },
+   {
     "id": "joke",
     "k": [
      "chiste*",
@@ -3855,5 +3893,192 @@
     ]
    }
   ]
+ },
+ "soldOut": {
+  "en": {
+   "tag": "Sold out today",
+   "say": "Sorry, we're out of {item} today! Our staff can suggest something just as tasty.",
+   "recommend": "Our crew can tell you what's extra good today. Just ask!"
+  },
+  "es": {
+   "tag": "Agotado hoy",
+   "say": "¡Lo siento, hoy se nos acabó {item}! Nuestro personal le puede sugerir algo igual de rico.",
+   "recommend": "Nuestro personal le puede decir qué está más rico hoy. ¡Pregúnteles!"
+  },
+  "intents": {
+   "snowcrab": [
+    "M2",
+    "C2"
+   ],
+   "kingcrab": [
+    "M9"
+   ],
+   "crawfish": [
+    "M3",
+    "C3"
+   ],
+   "dungeness": [
+    "M10"
+   ],
+   "bluecrab": [
+    "M11",
+    "C9"
+   ],
+   "lobster": [
+    "C11"
+   ],
+   "scallop": [
+    "M12",
+    "C12"
+   ],
+   "crabcake": [
+    "A6"
+   ],
+   "calamari": [
+    "M8",
+    "C8"
+   ],
+   "clam": [
+    "M5",
+    "C5"
+   ],
+   "sausage": [
+    "M13",
+    "C10"
+   ],
+   "mussel": [
+    "M6",
+    "C6",
+    "M7",
+    "C7"
+   ],
+   "hushpuppy": [
+    "A1"
+   ],
+   "cheesestick": [
+    "A2"
+   ],
+   "onionring": [
+    "A3"
+   ],
+   "pickle": [
+    "A9"
+   ],
+   "okra": [
+    "A10"
+   ],
+   "friedmushroom": [
+    "A7"
+   ],
+   "breadstick": [
+    "A8"
+   ],
+   "edamame": [
+    "A4"
+   ],
+   "chowder": [
+    "S15"
+   ],
+   "gumbo": [
+    "S14"
+   ],
+   "catfish": [
+    "F3"
+   ]
+  },
+  "names": {
+   "snowcrab": [
+    "snow crab",
+    "cangrejo de nieve"
+   ],
+   "kingcrab": [
+    "king crab",
+    "king crab"
+   ],
+   "crawfish": [
+    "crawfish",
+    "crawfish"
+   ],
+   "dungeness": [
+    "Dungeness crab",
+    "cangrejo Dungeness"
+   ],
+   "bluecrab": [
+    "blue crab",
+    "cangrejo azul"
+   ],
+   "lobster": [
+    "lobster tail",
+    "cola de langosta"
+   ],
+   "scallop": [
+    "scallops",
+    "vieiras"
+   ],
+   "crabcake": [
+    "crab cakes",
+    "pastelitos de cangrejo"
+   ],
+   "calamari": [
+    "calamari",
+    "calamar"
+   ],
+   "clam": [
+    "clams",
+    "almejas"
+   ],
+   "sausage": [
+    "sausage",
+    "salchicha"
+   ],
+   "mussel": [
+    "mussels",
+    "mejillones"
+   ],
+   "hushpuppy": [
+    "hushpuppies",
+    "hushpuppies"
+   ],
+   "cheesestick": [
+    "cheese sticks",
+    "palitos de queso"
+   ],
+   "onionring": [
+    "onion rings",
+    "aros de cebolla"
+   ],
+   "pickle": [
+    "fried pickles",
+    "pepinillos fritos"
+   ],
+   "okra": [
+    "fried okra",
+    "okra frita"
+   ],
+   "friedmushroom": [
+    "fried mushrooms",
+    "champiñones fritos"
+   ],
+   "breadstick": [
+    "garlic breadsticks",
+    "palitos de pan con ajo"
+   ],
+   "edamame": [
+    "edamame",
+    "edamame"
+   ],
+   "chowder": [
+    "clam chowder",
+    "crema de almejas"
+   ],
+   "gumbo": [
+    "shrimp gumbo",
+    "gumbo de camarón"
+   ],
+   "catfish": [
+    "catfish",
+    "bagre"
+   ]
+  }
  }
 }

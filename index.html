@@ -129,6 +129,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle
 #oNext[hidden]{display:none}
 #oNum{font:700 120px Fredoka,system-ui,sans-serif;color:#ffd166;text-align:center}
 .oPhoto{font:600 clamp(22px,3vw,32px) Fredoka,system-ui,sans-serif;color:#fff;background:#ff5a3655;border:2px solid #ff8a65;border-radius:18px;padding:12px 18px;text-align:center;margin:6px 0 10px}
+/* 3.10: dish photos, sold out, one-time upsell card, staff sold-out list */
+.oRow .thumb{width:76px;height:76px;object-fit:cover;border-radius:12px;flex:none;background:#ffffff18}
+.oRow .lft{display:flex;align-items:center;gap:12px;min-width:0}
+.oHero{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:16px;margin:6px 0 10px}
+.oRow.out{opacity:.45}.soTag{display:inline-block;background:#b3261e;color:#fff;border-radius:8px;padding:2px 8px;font-size:15px;margin-left:6px}
+.upCard{background:#ffd16620;border:3px solid #ffd166;border-radius:20px;padding:22px 20px;margin:24px auto;max-width:620px;text-align:center}
+.upCard .q{font-size:30px;font-weight:700;margin-bottom:8px}
+#soList{max-width:640px;width:100%;text-align:left}
+#soList .soCat{font-weight:700;color:#ffd166;margin:10px 0 4px}
+#soList button{margin:3px}#soList button.sel{background:#b3261e}
 </style>
 </head>
 <body>
@@ -237,11 +247,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle
   <div class="row"><label>Printer</label><select id="printer" class="sm"><option value="none">No printer (show number on screen)</option><option value="browser">iPad print dialog (AirPrint)</option></select></div>
   <div class="row"><label>Cashier alerts (ntfy topic)</label><input id="ntfyTopic" class="sm" style="min-width:330px"><button class="sm" id="bNtfyTest">Send test alert</button></div>
   <div class="row"><button class="sm" id="bOrders">Today's orders</button><button class="sm" id="bOrdExport">Export orders (CSV)</button></div>
+  <h2>Sold out today</h2>
+  <div style="opacity:.75;font-size:15px;max-width:640px">Tap a dish when the kitchen runs out (red = sold out). Mighty stops offering it and guests can't order it here. Resets by itself tomorrow.</div>
+  <div class="row"><button class="sm" id="bSoClear">Everything is back (clear all)</button></div>
+  <div id="soList"></div>
   <h2>Guest log</h2>
   <div class="row"><button class="sm" id="bReport">Today's report</button><button class="sm" id="bExport">Export log (CSV)</button><button class="sm" id="bClear">Clear log on iPad</button></div>
   <div id="report">Tap "Today's report".</div>
   <div class="row"><button class="big" id="close">Done</button></div>
-  <div style="opacity:.6;font-size:14px">Version 3.9 · Open this panel: tap the top-left corner 5 times quickly.</div>
+  <div style="opacity:.6;font-size:14px">Version 3.10 · Open this panel: tap the top-left corner 5 times quickly.</div>
 </div>
 
 <script>
@@ -252,6 +266,16 @@ const say=$('say'),heard=$('heard'),talk=$('talk'),mouth=$('mouth'),face=$('face
 const store={get(k,d){try{const v=localStorage.getItem('mighty_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mighty_'+k,JSON.stringify(v))}catch(e){}}};
 const cfg={on:store.get('on',true),sens:store.get('sens',5),cool:store.get('cool',30),vol:store.get('vol',1),rate:store.get('rate',1),voice:store.get('voice','')};
 const vlog=m=>{$('vlog').textContent='Voice check: '+m};
+/* 3.10: sold out today — kept on this iPad, clears itself the next day */
+function soGet(){const d=new Date().toDateString(),s=store.get('soldout',{d:'',ids:[]});return s.d===d?s:{d,ids:[]}}
+function isOut(k){return !!k&&soGet().ids.includes(k)}
+function soToggle(k){const s=soGet();s.ids=s.ids.includes(k)?s.ids.filter(x=>x!==k):s.ids.concat(k);store.set('soldout',s);logEv('soldout',k,s.ids.includes(k)?'out':'back')}
+const soKey=x=>x.id||x.code||x.en;
+/* 3.10: dish photos — put the file in img/ and add its name to img/photos.json (name = code or dish name, e.g. m2.jpg, california-roll.jpg) */
+let PHOTOS=new Set();
+const photoName=x=>String(soKey(x)).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
+function photoOf(x){const n=photoName(x);return PHOTOS.has(n)?'img/'+n:''}
+fetch('img/photos.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(a=>{PHOTOS=new Set((a||[]).map(s=>String(s).toLowerCase()))}).catch(()=>{});
 
 /* ---- conversation library ---- */
 let T={priceNote:"",daily:{},lunchNote:"",fallback:["Sorry, I'm having trouble right now. Please ask our staff!"],noHear:["I didn't catch that. Please ask our staff!"],yes:["Okay!"],no:["Okay!"],greetings:{evening:["Hi! I'm Mighty."]},greetOffer:{},followUps:[],chips:[],intents:[]};
@@ -272,7 +296,15 @@ const NO=/^(no|nope|nah|no thanks|no thank you|not now|maybe later|i'm good|im g
 let pendingOffer=null;
 function byId(id){return T.intents.find(x=>x.id===id)}
 function reply(it,t){lastId=it.id;let a=fill(pick(it.id,it.r));if(!it.np&&PRICE_Q.test(t))a+=T.priceNote;pendingOffer=it.offer||null;return a}
+/* 3.10: if the dish asked about is sold out today, say so instead of offering it */
 function answer(q){
+  const a=answerRaw(q),S=T.soldOut;if(!S)return a;const es=LANG==='es',W=es?S.es:S.en;
+  if(lastId==='recommend'&&isOut('M2')&&isOut('C2')){pendingOffer=null;return W.recommend}
+  const codes=S.intents&&S.intents[lastId];
+  if(codes&&codes.length&&codes.every(isOut)){pendingOffer=null;const nm=(S.names[lastId]||[lastId,lastId])[es?1:0];lastId='soldout_'+lastId;return W.say.replace('{item}',nm)}
+  return a;
+}
+function answerRaw(q){
   if(LANG==='es'&&T.es)return answerES(q);
   const t=q.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
   if(pendingOffer&&YES.test(t)){const it=byId(pendingOffer);if(it)return reply(it,t)}
@@ -436,9 +468,31 @@ function report(){
     'By hour: '+hrs.map(([k,v])=>k+' '+v).join(' | '),
     '','Top topics (voice + buttons):',...cnt(L.filter(e=>e.type==='voice'||e.type==='chip'),e=>e.id||'?').slice(0,12).map(([k,v])=>'  '+v+'×  '+k),
     '','Mighty could NOT answer: '+L.filter(e=>e.id==='fallback').length+' times (guest words are not saved — ask staff what guests asked)',
+    '',...answerRate(all),
     '','Spanish used: '+L.filter(e=>e.lang==='es').length+'   Photos: '+L.filter(e=>e.type==='photo').length+'   Touches: '+L.filter(e=>e.type==='touch').length,
     'Last export: '+(store.get('lastExport','never'))];
   $('report').textContent=lines.join('\n');
+}
+/* 3.10: how often Mighty answered by itself (like Wendy's "orders with no crew help") */
+const HANDOFF=/^(fallback|staff|manager|complaint|allergy|diet|emergency|restroom|wifi|parking|reservation|howmuchfood|pay|job|soldout_.*)$/;
+function answerRate(all){
+  const now=Date.now(),day=new Date().toDateString();
+  const Q=all.filter(e=>(e.type==='voice'||e.type==='chip')&&e.id);
+  const rate=arr=>{const n=arr.length,h=arr.filter(e=>HANDOFF.test(e.id)).length;return n?(n-h)+' of '+n+' ('+Math.round((n-h)/n*100)+'%)':'no questions yet'};
+  const today=Q.filter(e=>new Date(e.t).toDateString()===day),week=Q.filter(e=>now-new Date(e.t)<7*864e5);
+  const hand={};week.filter(e=>HANDOFF.test(e.id)).forEach(e=>{hand[e.id]=(hand[e.id]||0)+1});
+  const up=all.filter(e=>e.type==='upsell'&&now-new Date(e.t)<7*864e5);
+  const so=soGet().ids;
+  return ['Mighty answered on its own — today: '+rate(today)+'   last 7 days: '+rate(week),
+    'Sent to staff (7 days): '+(Object.entries(hand).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).join(', ')||'none'),
+    'Order suggestion (7 days): shown '+up.filter(e=>e.id==='shown').length+', yes '+up.filter(e=>e.id==='yes').length+', added '+up.filter(e=>e.id==='added').length+', no '+up.filter(e=>e.id==='no').length,
+    'Sold out today: '+(so.length?so.join(', '):'nothing')];
+}
+function soRender(){
+  const box=$('soList');if(!box)return;box.innerHTML='';if(!T.order){box.textContent='Menu not loaded yet.';return}
+  const ids=soGet().ids;
+  T.order.categories.forEach(c=>{if(!c.items.length)return;box.appendChild(el('div','soCat',c.en));
+    c.items.forEach(x=>{const k=soKey(x),b=el('button','sm'+(ids.includes(k)?' sel':''),(x.code?x.code+' ':'')+x.en);b.addEventListener('click',()=>{soToggle(k);soRender()});box.appendChild(b)})});
 }
 function exportLog(){
   const L=readLog();if(!L.length){$('report').textContent='Log is empty.';return}
@@ -486,7 +540,7 @@ let taps2=[];$('corner2').addEventListener('pointerdown',()=>{const n=Date.now()
    3.9: seafood is ordered by the bag (one sauce + spice per bag, many seafoods + sides in one bag);
         every dish has a note box; boil options (corn / potato / sauce); Spanish mode shows Spanish only;
         Mighty does not talk on its own while a guest is ordering (only the final "all set" line). */
-const OK='mighty_orders';let cart=[],oType='dine',oCat='special',oStep='menu',oInfo={name:'',phone:'',optIn:false,field:'name'},oIdle=null,oDoneT=null,openBag=null,lastBag=null;
+const OK='mighty_orders';let cart=[],oType='dine',oCat='special',oStep='menu',oInfo={name:'',phone:'',optIn:false,field:'name'},oIdle=null,oDoneT=null,openBag=null,lastBag=null,upsold=false,oAfter=null;
 const money=n=>'$'+Number(n).toFixed(2);
 const OL=()=>LANG==='es'?{title:'Su orden',add:'Agregar',next:'Siguiente',back:'Atrás',confirm:'Confirmar orden',flavor:'Salsa (sabor)',spice:'Picante',allergy:'⚠ Alguien en mi grupo tiene alergia a este platillo',allergyMsg:'Por favor dígale también al cajero sobre la alergia.',qty:'Cantidad',name:'Su nombre',phone:'Su teléfono',market:'Precio del mercado',empty:'Toque algo para agregarlo.',total:'Total estimado',done:'Su número de orden',
     note:'Nota (opcional): ¿sin algo o algo extra?',notePh:'Toque aquí para escribir',kbDone:'Listo',space:'Espacio',clear:'Borrar',
@@ -515,7 +569,7 @@ function withTax(x){return Math.round(x*(1+TAX_FOOD)*100)/100}
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 function ordering(){const o=document.getElementById('order');return !!o&&!o.hidden}
 function oKick(){lastActive=Date.now();clearTimeout(oIdle);oIdle=setTimeout(()=>orderClose(),120000)}
-function orderOpen(){if(!started||!T.order)return;interacted=true;if(synth)synth.cancel();stopAudio();speaking=false;cart=[];openBag=null;lastBag=null;oInfo={name:'',phone:'',optIn:false,field:'name'};oType='dine';oCat='special';oStep='type';$('order').hidden=false;logEv('order_start');oRender();oKick()}
+function orderOpen(){if(!started||!T.order)return;interacted=true;if(synth)synth.cancel();stopAudio();speaking=false;cart=[];openBag=null;lastBag=null;upsold=false;oAfter=null;oInfo={name:'',phone:'',optIn:false,field:'name'};oType='dine';oCat='special';oStep='type';$('order').hidden=false;logEv('order_start');oRender();oKick()}
 function orderClose(){clearTimeout(oIdle);clearTimeout(oDoneT);$('order').hidden=true;cart=[];openBag=null;lastBag=null;oInfo={name:'',phone:'',optIn:false,field:'name'};$('oBody').innerHTML=''}
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function btn(txt,cls,fn){const b=el('button','ob'+(cls?' '+cls:''),txt);b.addEventListener('click',fn);return b}
@@ -601,6 +655,7 @@ function oOptions(base){
   if(it.sizes&&!it.size){it.size=it.sizes[0].label;it.price=it.sizes[0].price;it.nFlav=it.sizes[0].flavors||1}
   const draws=[];const redraw=()=>draws.forEach(f=>f());const pick=(...a)=>pickRow(B,draws,redraw,...a);
   B.appendChild(el('div','oSec',(it.code?it.code+' · ':'')+tL(it.name)));
+  const hero=photoOf(it);if(hero){const im=el('img','oHero');im.src=hero;im.alt='';im.onerror=()=>im.remove();B.appendChild(im)}
   if(it.desc)B.appendChild(el('div','pr',tL(it.desc)));
   if(it.note0)B.appendChild(el('div','pr',tL(it.note0)));
   if(it.sizes)pick(L.size,it.sizes.map(s=>s.label),()=>it.size,v=>{const s=it.sizes.find(z=>z.label===v);it.size=v;it.price=s.price;it.nFlav=s.flavors||1;if(it.nFlav<2)it.flavor2=''},v=>tL(v)+' · '+money(it.sizes.find(z=>z.label===v).price));
@@ -623,8 +678,8 @@ function oOptions(base){
   if(it.kind!=='drink'){const al=btn(L.allergy,'alt',()=>{it.allergy=!it.allergy;redraw()});al.style.marginTop='16px';al.style.width='100%';B.appendChild(al);const am=el('div','pr warnTxt',L.allergyMsg);B.appendChild(am);draws.push(()=>{al.classList.toggle('sel',it.allergy);am.hidden=!it.allergy})}
   noteField(B,()=>it.note,v=>{it.note=v});
   const q=el('div','oRow');q.appendChild(el('span','nm',L.qty));const qv=el('b','',String(it.qty));const qd=el('div');qd.appendChild(btn('−','alt',()=>{if(it.qty>1)it.qty--;qv.textContent=it.qty}));qd.appendChild(qv);qd.appendChild(btn('+','alt',()=>{if(it.qty<20)it.qty++;qv.textContent=it.qty}));q.appendChild(qd);B.appendChild(q);
-  const row=el('div','oRow');row.appendChild(btn(L.back,'alt',()=>{oStep='menu';oRender()}));
-  const addB=btn(L.add,'',()=>{const f=it.fries&&O.fries.find(z=>z.label===it.fries);it.unit=(it.price||0)+(f?f.add:0)+(it.okra?O.okra.add:0);if(it.price!=null)it.price=it.unit;it.note=(it.note||'').trim();delete it.sizes;delete it.choices;delete it.note0;cart.push(it);oStep='menu';oRender()});
+  const row=el('div','oRow');row.appendChild(btn(L.back,'alt',()=>{oStep=oAfter||'menu';oAfter=null;oRender()}));
+  const addB=btn(L.add,'',()=>{const f=it.fries&&O.fries.find(z=>z.label===it.fries);it.unit=(it.price||0)+(f?f.add:0)+(it.okra?O.okra.add:0);if(it.price!=null)it.price=it.unit;it.note=(it.note||'').trim();delete it.sizes;delete it.choices;delete it.note0;cart.push(it);if(oAfter)logEv('upsell',soKey(it),'added');oStep=oAfter||'menu';oAfter=null;oRender()});
   row.appendChild(addB);B.appendChild(row);
   draws.push(()=>{let ok=true;if(needBoil)ok=!!it.flavor&&(!!it.spice||it.flavor==='Butter Only');if(it.kind==='wings'||it.wingFlavor)ok=!!it.flavor&&(!(it.kind==='wings'&&it.nFlav>1)||!!it.flavor2);if(it.kind==='steam')ok=!!it.cook;if(it.kind==='basket')ok=ok&&!!it.fries;if(it.kind==='drink')ok=!!it.drink;addB.disabled=!ok});
   redraw();
@@ -666,11 +721,12 @@ function oMenu(){
   if(c.note)B.appendChild(el('div','pr',es&&c.note_es?c.note_es:c.note));
   const boilCat=isBoilCat(c),bagN=()=>openBag?openBag.n:cart.filter(x=>x.bag).length+1;
   if(boilCat||(c.id==='B'&&openBag))bagPanel(B);
-  const row=(code,nm,pr,btns,sub,warn)=>{const r=el('div','oRow');const l=el('div');l.appendChild(el('div','nm',(code?code+'  ':'')+nm));if(pr)l.appendChild(el('div','pr',pr));if(sub)l.appendChild(el('div',warn?'pr warnTxt':'pr',sub));r.appendChild(l);const bx=el('div','oBtns');(Array.isArray(btns)?btns:[btns]).forEach(b=>b&&bx.appendChild(b));r.appendChild(bx);B.appendChild(r)};
+  const row=(code,nm,pr,btns,sub,warn,img,out)=>{const r=el('div','oRow'+(out?' out':''));const l=el('div');const n=el('div','nm',(code?code+'  ':'')+nm);if(out)n.appendChild(el('span','soTag',soTxt()));l.appendChild(n);if(pr)l.appendChild(el('div','pr',pr));if(sub)l.appendChild(el('div',warn?'pr warnTxt':'pr',sub));
+    if(img){const w=el('div','lft'),im=el('img','thumb');im.src=img;im.alt='';im.loading='lazy';im.onerror=()=>im.remove();w.appendChild(im);w.appendChild(l);r.appendChild(w)}else r.appendChild(l);const bx=el('div','oBtns');(Array.isArray(btns)?btns:[btns]).forEach(b=>b&&bx.appendChild(b));r.appendChild(bx);B.appendChild(r)};
   const bagBtn=fn=>btn(L.intoBag+' '+bagN(),'',()=>{fn();keepScroll(oMenu);oRenderCart()});
   if(c.id==='special'){
     const sp=O.specials[String(d)];row('',tL(sp.name),money(sp.price)+' · '+tL(sp.desc),bagBtn(()=>addToBag({code:'',name:sp.name,price:sp.price})),L.noSub,true);
-    const cb=O.combo;row('',tL(cb.en),money(cb.price)+' · '+tL(cb.desc)+L.everyDay,bagBtn(()=>addToBag({code:cb.code,name:cb.en,price:cb.price})));
+    const cb=O.combo;row('',tL(cb.en),money(cb.price)+' · '+tL(cb.desc)+L.everyDay,bagBtn(()=>addToBag({code:cb.code,name:cb.en,price:cb.price})),'',false,photoOf(cb));
     return;
   }
   c.items.forEach(x=>{
@@ -682,8 +738,9 @@ function oMenu(){
     if(x.kind==='boil')bs=x.sizes?btn(L.intoBag+' '+bagN(),'',()=>{oStep='part';oPart(x);$('oNext').disabled=true}):bagBtn(()=>addToBag({code:x.code,name:x.en,price:x.market?null:x.price,market:!!x.market}));
     else if(c.id==='B'&&openBag&&x.kind==='plain')bs=[bagBtn(()=>addToBag({code:x.code,name:x.en,price:x.price})),btn(L.onSide,'alt',opt)];
     else bs=btn(L.add,'',opt);
-    if(blocked)[].concat(bs).forEach(b=>b.disabled=true);
-    row(x.code,tL(x.en),pr,bs,sub,!!x.dineInOnly);
+    const out=isOut(soKey(x));
+    if(blocked||out)[].concat(bs).forEach(b=>b.disabled=true);
+    row(x.code,tL(x.en),pr,bs,sub,!!x.dineInOnly,photoOf(x),out);
   });
 }
 function oBagOpts(){
@@ -714,8 +771,33 @@ function oBagNext(){
   const r=el('div','oType col');
   r.appendChild(btn('➕ '+L.nextBag+(es?nextBagName(true).toLowerCase():nextBagName(false)),'big',()=>{newBag();oStep='menu';const m=T.order.categories.find(c=>c.id==='M');oCat=m?'M':'special';oRender()}));
   r.appendChild(btn('🍽️ '+L.backMenu,'big alt',()=>{oStep='menu';oRender()}));
-  r.appendChild(btn('✅ '+L.checkout,'big go',()=>{oStep='info';oRender()}));
+  r.appendChild(btn('✅ '+L.checkout,'big go',()=>{if(!upsold&&upsellPick()){upsold=true;oStep='upsell';logEv('upsell','','shown')}else oStep='info';oRender()}));
   B.appendChild(r);
+}
+/* 3.10: one suggestion per order, on screen only — Mighty stays quiet. Guest says no -> never asked again in this order */
+function soTxt(){const S=T.soldOut;return S?(LANG==='es'?S.es.tag:S.en.tag):'Sold out'}
+function findItem(f){for(const c of T.order.categories){const x=c.items.find(f);if(x)return x}return null}
+function inCart(code){return cart.some(i=>i.code===code||(i.bag&&i.parts.some(p=>p.code===code)))}
+function upsellPick(){
+  const U=T.order&&T.order.upsell;if(!U)return null;
+  for(const u of U.list){
+    let x=null;
+    if(u.if_missing_kind&&!cart.some(i=>i.kind===u.if_missing_kind))x=findItem(z=>z.id===u.item||z.code===u.item);
+    else if(u.if_missing_code&&!inCart(u.if_missing_code))x=findItem(z=>z.code===u.item||z.id===u.item);
+    if(x&&!isOut(soKey(x)))return {u,x};
+  }
+  return null;
+}
+function oUpsell(){
+  const B=$('oBody'),U=T.order.upsell,es=LANG==='es',p=upsellPick();B.innerHTML='';
+  if(!p){oStep='info';oRender();return}
+  const card=el('div','upCard');card.appendChild(el('div','q',es?p.u.es:p.u.en));
+  const img=photoOf(p.x);if(img){const im=el('img','oHero');im.src=img;im.alt='';im.onerror=()=>im.remove();card.appendChild(im)}
+  card.appendChild(el('div','pr',tL(p.x.en)+' · '+money(p.x.price)));
+  const r=el('div','oType');
+  r.appendChild(btn(es?U.yes.es:U.yes.en,'big go',()=>{logEv('upsell',soKey(p.x),'yes');oStep='menu';oAfter='info';oOptions(Object.assign({},p.x,{name:p.x.en,price:p.x.price,market:false,note:'',note0:p.x.note||''}));$('oNext').hidden=true}));
+  r.appendChild(btn(es?U.no.es:U.no.en,'big alt',()=>{logEv('upsell',soKey(p.x),'no');oStep='info';oRender()}));
+  card.appendChild(r);B.appendChild(card);
 }
 function oInfoForm(){
   /* 3.8: own on-screen keypad — iPad's keyboard did not open in the kiosk */
@@ -805,9 +887,10 @@ function oConfirm(){
 function oRender(){
   const L=OL();$('oTitle').textContent=L.title;$('oNext').disabled=false;$('oNext').hidden=false;renumber();
   if(oStep==='type'){oTypeStep();$('oNext').textContent=L.next;$('oNext').disabled=true}
-  else if(oStep==='menu'){oMenu();$('oNext').textContent=L.next;$('oNext').disabled=!cart.length}
+  else if(oStep==='menu'){oAfter=null;oMenu();$('oNext').textContent=L.next;$('oNext').disabled=!cart.length}
   else if(oStep==='bag'){oBagOpts();$('oNext').hidden=true}
   else if(oStep==='bagnext'){oBagNext();$('oNext').hidden=true}
+  else if(oStep==='upsell'){$('oNext').hidden=true;oUpsell()}
   else if(oStep==='info'){oInfoForm();$('oNext').textContent=L.next}
   else if(oStep==='review'){oReview();$('oNext').textContent=L.confirm}
   oRenderCart();
@@ -815,7 +898,7 @@ function oRender(){
 $('oNext').addEventListener('click',()=>{oKick();const L=OL();
   if(oStep==='menu'){
     if(openBag){if(!openBag.parts.length)dropBag(openBag);else{oStep='bag';oRender();alertField(L.pickSauceFirst);return}}
-    if(cart.length){oStep='info';oRender()}else oRender()}
+    if(cart.length){if(!upsold&&upsellPick()){upsold=true;oStep='upsell';logEv('upsell','','shown')}else oStep='info';oAfter=null;oRender()}else oRender()}
   else if(oStep==='info'){if(!oInfo.name.trim()){alertField(LANG==='es'?'Escriba su nombre.':'Please type your name.');return}if(oInfo.phone.length!==10){alertField(LANG==='es'?'Escriba un teléfono de 10 dígitos.':'Please type a 10-digit phone number.');return}oStep='review';oRender()}
   else if(oStep==='review')oConfirm();
   else if(oStep==='done')orderClose();
@@ -823,7 +906,7 @@ $('oNext').addEventListener('click',()=>{oKick();const L=OL();
 function alertField(m){const B=$('oBody');let w=$('oWarn');if(!w){w=el('div','oSec');w.id='oWarn';w.style.color='#ff8a70';B.prepend(w)}w.textContent=m;B.scrollTop=0}
 $('oCancel').addEventListener('click',()=>{oKick();
   if(oStep==='review'||oStep==='info'){oStep=oStep==='review'?'info':'menu';oRender()}
-  else if(oStep==='bag'||oStep==='bagnext'||oStep==='part'){oStep='menu';oRender()}
+  else if(oStep==='bag'||oStep==='bagnext'||oStep==='part'||oStep==='upsell'){oStep='menu';oAfter=null;oRender()}
   else if(oStep==='menu'&&!cart.length){oStep='type';oRender()}
   else orderClose()});
 $('order').addEventListener('pointerdown',oKick);
@@ -938,7 +1021,8 @@ $('go').addEventListener('click',()=>{
 });
 
 /* ---- staff panel ---- */
-let taps=[];$('corner').addEventListener('pointerdown',()=>{const n=Date.now();taps=taps.filter(t=>n-t<2000);taps.push(n);if(taps.length>=5){taps=[];$('panel').hidden=false}});
+let taps=[];$('corner').addEventListener('pointerdown',()=>{const n=Date.now();taps=taps.filter(t=>n-t<2000);taps.push(n);if(taps.length>=5){taps=[];$('panel').hidden=false;soRender()}});
+$('bSoClear').addEventListener('click',()=>{store.set('soldout',{d:new Date().toDateString(),ids:[]});logEv('soldout','','clear');soRender()});
 $('close').addEventListener('click',()=>$('panel').hidden=true);
 function bind(id,key,fmt){const el=$(id),lab=$(id+'V');el.value=cfg[key];const sh=()=>{lab.textContent=fmt(cfg[key])};sh();el.addEventListener('input',()=>{cfg[key]=Number(el.value);store.set(key,cfg[key]);sh()})}
 bind('sens','sens',v=>v+' / 10');bind('cool','cool',v=>v+' sec');bind('vol','vol',v=>Math.round(v*100)+'%');$('vol').addEventListener('input',setGain);bind('rate','rate',v=>v.toFixed(2)+'x');
