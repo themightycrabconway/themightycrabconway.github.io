@@ -1,5 +1,5 @@
 {
- "version": "3.41 (2026-12-17)",
+ "version": "3.42 (2026-12-17)",
  "priceNote": " Prices can change, so your server has the final word.",
  "specialNote": "Every daily special comes with 1 corn and 3 potatoes. No substitutions, but you can swap corn and potatoes: 1 corn for 2 potatoes.",
  "daily": {
@@ -3594,6 +3594,60 @@
     "en": "No thanks",
     "es": "No, gracias"
    }
+  },
+  "pos": {
+   "note": "3.11 cashier sheet: MenuSifu tap order. cats = our menu section -> MenuSifu category button. names = MenuSifu button text when it differs. mods = our option -> MenuSifu modifier button. 'unverified' = not seen in Ray's 2026-12-17 video yet; please check on the register.",
+   "cats": {
+    "special": "Daily Specials",
+    "M": "Get Your Hands",
+    "C": "Make Your Own",
+    "B": "Side order",
+    "A": "Appetizers",
+    "S": "Sides/Soup",
+    "F": "Something Fried",
+    "K": "Kids Meal",
+    "L": "Lunch",
+    "SA": "Sushi Menu",
+    "SU": "Sushi Menu",
+    "KF": "Salad/Soup",
+    "D": "Dessert",
+    "drink": "Soft Drink",
+    "drinkTogo": "To Go Drink",
+    "sauce": "Side order"
+   },
+   "names": {
+    "B1": "Corn on cob 3",
+    "B2": "Potato 3",
+    "B3": "Boiled Egg 2",
+    "B4": "Zucchini",
+    "B5": "Mushroom",
+    "B6": "Broccoli",
+    "B7": "Noodle",
+    "COMBO": "Mighty Combo"
+   },
+   "mods": {
+    "Non-spicy": "None Spicy",
+    "No corn": "No Corn",
+    "No potato": "No Potato",
+    "All corn": "All Corn",
+    "All potato": "AllPotato",
+    "No sauce": "No Sauce",
+    "Sauce on the side": "NOTE: sauce on the side"
+   },
+   "unverified": [
+    "Kids Meal",
+    "Lunch",
+    "Sushi Menu",
+    "Salad/Soup",
+    "Dessert",
+    "Sides/Soup",
+    "Something Fried",
+    "Appetizers item names",
+    "Zucchini",
+    "No Potato",
+    "extra sauce -> Side order",
+    "Mighty Combo name"
+   ]
   }
  },
  "es": {
